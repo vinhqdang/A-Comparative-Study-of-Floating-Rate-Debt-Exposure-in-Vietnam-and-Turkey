@@ -21,7 +21,7 @@ Sole author: Quang-Vinh Dang (British University Vietnam).
 ## Repository structure
 
 ```
-paper/tex/       LaTeX source (SAGE sagej class), bibliography, figures, compiled PDF
+paper/tex/       LaTeX source (Elsevier elsarticle class), bibliography, figures, compiled PDF
 src/             Data-construction and analysis pipeline (Python)
 data/            Raw and processed panel data
 results/         Analysis outputs (tables, CSVs) produced by src/
@@ -45,15 +45,15 @@ pdflatex manuscript.tex
 pdflatex manuscript.tex
 ```
 
-Requires `sagej.cls` and `SageH.bst` (vendored in `paper/tex/`, from SAGE
-Publications' LaTeX template) and a standard TeX Live installation with
-`natbib`, `amsthm`, `booktabs` and `graphicx`. The manuscript is prepared for
-double-blind review: author information is intentionally omitted from the main
-file.
+Requires `elsarticle.cls` and `elsarticle-num-names.bst` (vendored in
+`paper/tex/`, from Elsevier's LaTeX template) and a standard TeX Live
+installation with `natbib`, `amsthm`, `amssymb`, `booktabs` and `graphicx`.
+The manuscript is prepared for double-anonymized review: author information
+is intentionally omitted from the main file.
 
 ## Submission status
 
-Currently targeting the *Journal of Emerging Market Finance* (SAGE).
+Currently targeting the *Journal of Empirical Finance* (Elsevier).
 
 ## License
 

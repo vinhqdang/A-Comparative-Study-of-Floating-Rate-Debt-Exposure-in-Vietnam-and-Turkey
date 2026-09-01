@@ -1,10 +1,14 @@
-\documentclass[Afour,sageh,times,doublespace]{sagej}
+\documentclass[review,12pt]{elsarticle}
 
+\journal{Journal of Empirical Finance}
+
+\usepackage{amssymb}
 \usepackage{mathtools}
-\usepackage{longtable,array,multirow}
+\usepackage{longtable,array,multirow,booktabs}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
-\usepackage{lineno}
-\modulolinenumbers[5]
+\usepackage{natbib}
+\usepackage{amsthm}
 
 \theoremstyle{plain}
 \newtheorem{proposition}{Proposition}
@@ -24,11 +28,13 @@
 
 \begin{document}
 
+\begin{frontmatter}
+
 \title{What Financial Statements Can and Cannot Reveal About Monetary
 Transmission to Corporate Balance Sheets: A Five-Country Emerging-Market Test}
 
-%% Double-blind review: author information is in the separate title page.
-%% \author, \affiliation, \corrauth and \email are intentionally omitted.
+%% Double-anonymized review: author information is in the separate title page.
+%% \author and \address are intentionally omitted.
 
 \begin{abstract}
 Firms holding floating-rate debt bear the brunt of monetary tightening---a
@@ -55,14 +61,13 @@ with dose mechanically. The contractual object these designs require is absent
 from the accounting record.
 \end{abstract}
 
-\keywords{monetary transmission, corporate default, measurement error,
-inflation accounting, emerging markets, financial statements}
+\begin{keyword}
+monetary transmission \sep corporate default \sep measurement error \sep
+inflation accounting \sep emerging markets \sep financial statements \sep
+JEL classification: E52 \sep G32 \sep M41 \sep C23
+\end{keyword}
 
-\maketitle
-
-JEL classification: E52, G32, M41, C23
-
-\linenumbers
+\end{frontmatter}
 
 \section{Introduction}
 \label{sec:intro}
@@ -841,7 +846,7 @@ is near-complete from 2015. Because identification uses within-firm variation
 with firm fixed effects, this entry does not bias the estimates, though earlier
 years rest on a smaller Turkish cross-section.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Firms per year}
 \label{tab:coverage}
@@ -857,7 +862,7 @@ Year & T\"{u}rkiye & Vietnam & Year & T\"{u}rkiye & Vietnam \\
 2020 & 508 & 690 &      &     &     \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Entry is not the whole story, and we state the remaining threat plainly
 rather than let the firm-fixed-effects argument above stand in for it. Both
@@ -886,7 +891,7 @@ we estimate among firms that did not.
 
 Table~\ref{tab:desc} summarises the two anchor panels over 2015--2025.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Descriptive statistics, 2015--2025}
 \label{tab:desc}
@@ -903,7 +908,7 @@ Interest coverage        & 5{,}340 & 9.225 & 3.290 & 15.698 & 4{,}673 & 2.680 & 
 Return on assets         & 5{,}698 & 0.065 & 0.053 & 0.065 & 4{,}783 & 0.080 & 0.070 & 0.105 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Leverage is comparable across markets at 20--25\% of assets, and both corporate
 sectors fund themselves predominantly at short maturity; the Vietnamese median
@@ -917,7 +922,7 @@ to the covenant-relevant threshold \citet{greenwald2019} identifies.
 Because the subject is measurement, we test rather than assume our panels.
 Table~\ref{tab:xval} reports the reconciliation.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Reconciliation with an independent source}
 \label{tab:xval}
@@ -935,7 +940,7 @@ EBIT                      & 0.7657 & $+0.2339$ & 0.8499 & $+0.0798$ \\
 Interest expense (abs.)   & 0.9913 & 0.0000 & \textbf{0.4950} & $\mathbf{-0.5955}$ \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Total assets and revenue reconcile at a median relative difference of zero in
 both countries, though the correlation is tighter in Vietnam (1.0000, 0.9999)
@@ -971,7 +976,7 @@ additive time effect under restatement, and we use logs throughout.
 The measure is not calibrated to any policy series, so recovering one is a
 genuine test. Table~\ref{tab:validate} reports it.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Median implied borrowing cost and the policy path}
 \label{tab:validate}
@@ -996,19 +1001,19 @@ peak was 50.0\%, sustained from March through November 2024, before a
 December cut to the 47.5\% shown; Section~\ref{sec:price} uses the true peak,
 not the year-end reading, wherever pass-through is quantified.
 \end{minipage}
-\end{table*}
+\end{table}
 
 Figure~\ref{fig:validation} plots the implied borrowing cost against each
 country's policy path directly.
 
-\begin{figure*}[htbp]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/validation.pdf}
 \caption{Median implied borrowing cost against the policy path. The measure is
 constructed from firm financial statements alone and is not calibrated to any
 policy series.}
 \label{fig:validation}
-\end{figure*}
+\end{figure}
 
 Figure~\ref{fig:validation} plots the comparison. The Turkish series peaks in
 2024, the year policy peaks. The Vietnamese series
@@ -1075,7 +1080,7 @@ in Table~\ref{tab:split} below, since the two are computed on windows of
 different length. Propositions~\ref{prop:split}--\ref{prop:r2} supply the
 tests these diagnostics cannot pass, reported in Table~\ref{tab:split}.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Split-half reliability of candidate exposure measures}
 \label{tab:split}
@@ -1094,7 +1099,7 @@ Short-term debt share                    & $+0.828$ & $+0.903$ \\
 Export share                             & $+0.935$ & --- \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 By Proposition~\ref{prop:split} these correlations \emph{are} the reliability
 ratio $\lambda$. Both are within 0.06 of zero, so by
@@ -1104,7 +1109,7 @@ balance-sheet characteristics in the lower rows behave as far more stable
 traits, so the failure is specific to regression-estimated quantities.
 Table~\ref{tab:decomp} reports the resulting variance decomposition.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Variance decomposition of estimated repricing sensitivities}
 \label{tab:decomp}
@@ -1121,7 +1126,7 @@ Transitory component $\sigma^2_\nu$            & $4.96\times10^{-4}$ & $1.24\tim
 Transitory share of dispersion                 & \textbf{94.6\%} & \textbf{95.5\%} \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Table~\ref{tab:decomp} applies Proposition~\ref{prop:decomp} and delivers the
 paper's sharpest methodological finding. Sampling noise alone implies
@@ -1145,7 +1150,7 @@ constraint.
 The decisive test asks whether $\widehat{\theta}$ predicts what it purports to,
 reported in Table~\ref{tab:firststage}.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Does estimated exposure predict the actual change in borrowing cost?}
 \label{tab:firststage}
@@ -1160,7 +1165,7 @@ Change, lowest tercile                           & $+0.19$ & $+0.006$ \\
 Change, highest tercile                          & $\mathbf{+0.04}$ & $+0.010$ \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 In T\"{u}rkiye the most-exposed tercile records the \emph{smallest} increase in
 realised cost. Median in-sample fit on the split-half windows is 0.66 in
@@ -1196,7 +1201,7 @@ markets is not measuring a single construct.
 
 Table~\ref{tab:restate} reports the Turkish median balance-sheet aggregates.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Turkish median balance-sheet aggregates}
 \label{tab:restate}
@@ -1213,7 +1218,7 @@ Year & Equity / assets & Debt / assets \\
 2025 & 0.619 & 0.117 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Median leverage more than halves between 2019 and 2024 while equity-to-assets
 rises by over twenty points, in a period of severe tightening and depreciation
@@ -1261,7 +1266,7 @@ pre-trend test statistic.
 
 Table~\ref{tab:main} reports the main estimates.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Main estimates: exposure $\times$ post, flow outcomes}
 \label{tab:main}
@@ -1283,12 +1288,12 @@ VN & Short-term share / EBIT margin     & 522 & $-0.016$ & 0.004 & 0.00 \\
 VN & Short-term share / debt growth     & 522 & $0.059$  & 0.019 & 0.00 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Four coefficients reach conventional significance. The event studies show none
 is a treatment effect; Table~\ref{tab:event} reports the sharpest case.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Event study: Turkish short-maturity share on debt growth (base 2022)}
 \label{tab:event}
@@ -1304,12 +1309,12 @@ Year & Coef. & SE & Year & Coef. & SE \\
 2020 & $-0.211^{***}$ & 0.057 &      &  &  \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Figure~\ref{fig:events} plots these coefficients across the full event-study
 window.
 
-\begin{figure*}[htbp]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figs/event_studies.pdf}
 \caption{Event studies of exposure interacted with year, with firm and year
@@ -1317,7 +1322,7 @@ effects and 95\% confidence intervals clustered by firm. The dashed line marks
 the treatment date. Coefficients are non-zero well before treatment and do not
 shift at it.}
 \label{fig:events}
-\end{figure*}
+\end{figure}
 
 Figure~\ref{fig:events} makes the point visually. Firms with more short-term
 debt grow debt more slowly in every year from 2015
@@ -1341,7 +1346,7 @@ five-country, 2021--2025 sample described in Section~\ref{sec:dataonly}, spannin
 tightening doses from T\"{u}rkiye's 36.0 percentage points to Vietnam's 1.5.
 Table~\ref{tab:dose} reports the resulting cross-country comparison.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Dose-response across five countries, 2022 to 2023--24}
 \label{tab:dose}
@@ -1356,21 +1361,21 @@ South Korea &  2.50 & 290 &  1.56 & 6.19 & 4.16 \\
 Vietnam     &  1.51 & 570 &  0.13 & 2.91 & 2.23 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 The change in implied borrowing cost correlates with policy dose at
 $r=0.995$ across the five countries, and median interest coverage falls in
 every single one, from T\"{u}rkiye's 36.0-point tightening down to Vietnam's
 1.5. Figure~\ref{fig:dose} plots the relationship.
 
-\begin{figure*}[htbp]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figs/dose_response.pdf}
 \caption{Change in median implied borrowing cost against policy tightening
 dose, five countries, 2022 to 2023--24. The measure is constructed from firm
 statements alone.}
 \label{fig:dose}
-\end{figure*}
+\end{figure}
 
 A correlation of $0.995$ on five points warrants an immediate caveat rather
 than a boast, and we give it here rather than let the reader discover it
@@ -1401,7 +1406,7 @@ Section~\ref{sec:mainresults}'s two-country test, $\beta_2$ should be positive a
 significant on distress outcomes as dose rises. Table~\ref{tab:dosegrad}
 reports the estimates.
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{Pooled exposure $\times$ dose interaction, five countries}
 \label{tab:dosegrad}
@@ -1414,7 +1419,7 @@ EBIT margin        & 598 & $-0.008$ (0.136) & $-0.009$ (0.414) \\
 Implied rate       & 604 & $\phantom{-}0.008$ (0.073) & $\phantom{-}0.032$ (0.047) \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 The dose interaction is null on both distress outcomes: interest coverage
 ($p=0.840$) and EBIT margin ($p=0.414$) show no evidence that the exposure
@@ -1639,7 +1644,7 @@ support the writing of the manuscript. The author reviewed, revised and
 rewrote all AI-assisted content as necessary and takes full responsibility for
 the content of the published article.
 
-\bibliographystyle{SageH}
+\bibliographystyle{elsarticle-num-names}
 \bibliography{refs}
 
 \end{document}
