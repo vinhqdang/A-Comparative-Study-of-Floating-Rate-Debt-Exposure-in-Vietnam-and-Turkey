@@ -56,9 +56,10 @@ file.
 
 ## Submission status
 
-Currently targeting the *International Journal of Central Banking* (a
-no-fee journal sponsored by 54 central banks, including the BIS, ECB, Federal
-Reserve and Central Bank of the Republic of Türkiye).
+Submitted to the *International Journal of Central Banking* (a no-fee
+journal sponsored by 54 central banks, including the BIS, ECB, Federal
+Reserve and Central Bank of the Republic of Türkiye) on 2026-09-01. Awaiting
+editorial decision.
 
 ## License
 
