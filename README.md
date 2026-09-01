@@ -21,7 +21,7 @@ Sole author: Quang-Vinh Dang (British University Vietnam).
 ## Repository structure
 
 ```
-paper/tex/       LaTeX source (Elsevier elsarticle class), bibliography, figures, compiled PDF
+paper/tex/       LaTeX source (plain article class), bibliography, figures, compiled PDF
 src/             Data-construction and analysis pipeline (Python)
 data/            Raw and processed panel data
 results/         Analysis outputs (tables, CSVs) produced by src/
@@ -45,15 +45,20 @@ pdflatex manuscript.tex
 pdflatex manuscript.tex
 ```
 
-Requires `elsarticle.cls` and `elsarticle-num-names.bst` (vendored in
-`paper/tex/`, from Elsevier's LaTeX template) and a standard TeX Live
-installation with `natbib`, `amsthm`, `amssymb`, `booktabs` and `graphicx`.
-The manuscript is prepared for double-anonymized review: author information
-is intentionally omitted from the main file.
+Requires a standard TeX Live installation with `natbib`, `amsthm`, `amssymb`,
+`setspace`, `booktabs` and `graphicx` (no journal-specific class file; the
+target journal specifies no LaTeX template). The manuscript is double-spaced
+throughout except references, footnotes and table/figure content, which are
+single-spaced, per the target journal's submission guidelines, and is capped
+at 40 pages including references, tables and figures. It is prepared for
+anonymised review: author information is intentionally omitted from the main
+file.
 
 ## Submission status
 
-Currently targeting the *Journal of Empirical Finance* (Elsevier).
+Currently targeting the *International Journal of Central Banking* (a
+no-fee journal sponsored by 54 central banks, including the BIS, ECB, Federal
+Reserve and Central Bank of the Republic of Türkiye).
 
 ## License
 
