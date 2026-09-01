@@ -118,26 +118,10 @@ is right to ask whether either country's null is idiosyncratic. We therefore
 extend the design to three further emerging markets---Poland, Israel and South
 Korea---spanning tightening doses of 5.0, 4.65 and 2.5 percentage points and
 chosen, among a broader set of markets assembled during scoping, for the
-largest and most reliable firm counts.\footnote{Four further markets were
-assembled on the same basis during scoping and are not carried into the
-reported five-country test, and we name all four rather than a convenient
-subset. Chile (7.25pp dose, 80 firms) sits squarely on the same dose-response
-line as the five reported countries; its exclusion is for parsimony alone.
-Brazil (5.75pp dose, 215 firms) is the one clear outlier in the full assembled
-set, with a change in implied borrowing cost of only 0.48 percentage points
-against a pass-through ratio roughly a quarter of every other country's---
-0.48/5.75 against a range of 0.16 to 0.62 elsewhere. We report this so the
-reader can judge for themselves: the five-country correlation below is not
-conditioned on having found and discarded an inconvenient point after the
-fact, but its absence should be read as a reduction in scope, not as evidence
-that Brazil disproves the pattern. Hungary (24 firms) and Mexico (19 firms)
-were excluded for the reason given in the text: samples thinner than the
-83-firm Turkish sample already shown, in Section~\ref{sec:robust}, to produce
-a false positive before the sample expanded. A sixth market, Thailand, was
-attempted on the same basis and yielded no usable data at all---every ticker
-returned an empty statement, evidently a data-vendor outage rather than a
-substantive gap---and is recorded here for completeness rather than omitted
-from the account of what was tried.}
+largest and most reliable firm counts.\footnote{A broader set of markets was
+assembled on the same basis during scoping; four further countries were not
+carried into the reported five-country test, for reasons given in
+Section~\ref{sec:dataonly}.}
 Across the five countries the change in
 implied borrowing cost correlates with tightening dose at $r=0.995$
 (Section~\ref{sec:dose}), and the exposure-by-dose interaction is null on
@@ -213,17 +197,12 @@ demonstrate the former empirically: a standard specification returns highly
 significant wrong-signed coefficients on a monotonically growing post-treatment
 path.
 
-\subsection{Why a null of this kind is informative}
-
-Null results invite the suspicion of low power, and we address it directly.
-Over the analysis three separate significant results appeared and each was shown
-to be an artefact: a Turkish effect of $+0.886$ ($p=0.045$) that vanished when
-the sample doubled; the FX results, which were accounting restatement; and the
-final flow-based coefficients, which were pre-existing trend. Each was caught by
-a diagnostic---sample expansion, an accounting-mechanics argument, an extended
-event window---that a conventional specification would not have run. A design
-generating three false positives before generating a null is informative about
-the design.
+Null results invite the suspicion of low power. We address it directly in
+Section~\ref{sec:conclusion}, after the robustness checks that ground the
+argument have been reported: over the analysis three separate significant
+results appeared, each was caught by a diagnostic a conventional specification
+would not have run, and each was shown to be an artefact rather than a
+treatment effect.
 
 \subsection{Contribution}
 
@@ -237,14 +216,11 @@ split-half reliability and first-stage prediction as cheap, decisive tests that
 any paper using an estimated firm characteristic as a regressor should report,
 and we give them a formal justification.
 
-\section{Related literature and analytical framework}
+\section{Related literature}
 \label{sec:lit}
 
-\subsection{Related literature}
-\label{sec:relatedlit}
 
-
-\subsubsection{Firm heterogeneity in monetary transmission}
+\subsection{Firm heterogeneity in monetary transmission}
 
 That monetary policy affects firms unequally is long established.
 \citet{gertler1994} documented that small manufacturing firms bear a
@@ -284,7 +260,7 @@ with rich contractual disclosure. We ask what remains when neither is available,
 and Section~\ref{sec:framework} shows the answer is not simply ``a noisier
 version of the same design''.
 
-\subsubsection{Firm-level evidence on T\"{u}rkiye and comparable markets}
+\subsection{Firm-level evidence on T\"{u}rkiye and comparable markets}
 
 A body of firm-level work situates our exercise in the Turkish setting.
 \citet{bilgin2023} study Borsa Istanbul firms directly and, importantly for us,
@@ -312,7 +288,7 @@ what it asks of accounting data---studying maturity composition, credit type and
 financing structure, all of which are disclosed---and that the floating-rate
 question is different in kind because its treatment variable is not.
 
-\subsubsection{Currency mismatch in emerging markets}
+\subsection{Currency mismatch in emerging markets}
 
 Because T\"{u}rkiye's episode combines tightening with severe depreciation, the
 FX-mismatch literature bears directly on our measurement problem.
@@ -347,7 +323,7 @@ financial-expense field of Section~\ref{sec:price} is so damaging: in a currency
 crisis revaluation losses dwarf interest, and a measure conflating them
 attributes currency effects to monetary policy.
 
-\subsubsection{Accounting measurement under inflation}
+\subsection{Accounting measurement under inflation}
 
 Our identification problem is at bottom an accounting one, and there is a
 literature on it that monetary economics rarely cites. \citet{gordon2001}
@@ -367,7 +343,7 @@ literature what we believe is a novel application: an accounting transition
 coinciding with a treatment date and interacting with the treatment variable is
 not a nuisance to be absorbed but a threat to identification.
 
-\subsubsection{Measurement error and generated regressors}
+\subsection{Measurement error and generated regressors}
 
 Our exposure results connect to a developed econometric literature.
 \citet{pagan1984} established the consequences of using a regression-generated
@@ -397,7 +373,7 @@ applied to firm-level exposure: separating estimation error from genuine
 impermanence of the underlying characteristic. The distinction is consequential
 because the two failure modes call for opposite responses.
 
-\subsection{An analytical framework for estimated exposure}
+\section{A measurement framework for estimated exposure}
 \label{sec:framework}
 
 
@@ -405,8 +381,10 @@ This section formalises what is at stake when the exposure variable of a
 difference-in-differences design is estimated from accounting data rather than
 observed contractually. The framework is deliberately spare, and each result
 generates a statistic we compute in Sections~\ref{sec:price}--\ref{sec:ident}.
+Proposition and corollary statements appear here; proofs are collected in
+Appendix~\ref{app:proofs}.
 
-\subsubsection{Setup}
+\subsection{Setup}
 
 Index firms by $i=1,\dots,N$ and years by $t=1,\dots,T$. Let $\pi_t$ denote the
 policy rate and $f_t$ the log exchange rate. Let $P_t=\one\{t\ge t^{*}\}$ be the
@@ -439,7 +417,7 @@ Define the \emph{reliability ratio}
 \label{eq:lambda}
 \end{equation}
 
-\subsubsection{Attenuation of the treatment estimand}
+\subsection{Attenuation of the treatment estimand}
 
 \begin{proposition}[Attenuation]
 \label{prop:atten}
@@ -451,18 +429,8 @@ obtained by replacing $\theta_i$ with $\widehat{\theta}_i$. Then
 \end{proposition}
 
 \begin{proof}
-Write the regressor as $X_{it}=\widehat{\theta}_iP_t$ and let $\tilde{X}$ denote
-its residual after projecting out firm and year effects. Because $P_t$ varies
-only over time and $\widehat{\theta}_i$ only across firms, the within
-transformation yields
-$\tilde{X}_{it}=(\widehat{\theta}_i-\bar{\theta})(P_t-\bar{P})$. Using
-\eqref{eq:proxy} and $u_i\perp\theta_i$,
-\[
-\Cov(\tilde{Y},\tilde{X})=\beta\,\sigma_\theta^2\,\Var(P),
-\qquad
-\Var(\tilde{X})=(\sigma_\theta^2+\sigma_u^2)\,\Var(P).
-\]
-The ratio is $\lambda\beta$. \end{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
 
 Proposition~\ref{prop:atten} is the classical attenuation result
 \citep{pagan1984} transposed to an interaction term, and it has an
@@ -470,7 +438,7 @@ uncomfortable implication: a statistically insignificant $\widehat{\beta}$ is
 consistent with \emph{any} value of $\beta$ once $\lambda$ is small. A null is
 therefore uninterpretable without an estimate of $\lambda$.
 
-\subsubsection{Identifying the reliability ratio}
+\subsection{Identifying the reliability ratio}
 
 The natural objection is that $\lambda$ is unobservable because $\theta_i$ is.
 It is not, provided two independent proxies can be constructed.
@@ -488,9 +456,7 @@ $\Var(u^{(1)})=\Var(u^{(2)})=\sigma^2_u$. Then
 \end{proposition}
 
 \begin{proof}
-$\Cov(\widehat{\theta}^{(1)},\widehat{\theta}^{(2)})
-=\Var(\theta)=\sigma_\theta^2$ since the errors are mutually independent and
-independent of $\theta$. Each variance is $\sigma_\theta^2+\sigma_u^2$.
+See Appendix~\ref{app:proofs}.
 \end{proof}
 
 \begin{corollary}
@@ -521,7 +487,7 @@ to demonstrate reliability---it affirmatively rejects it at any level that
 would license treating $\widehat{\theta}$ as informative.
 \end{remark}
 
-\subsubsection{Feasibility: how long a panel is required?}
+\subsection{Feasibility: how long a panel is required?}
 
 Corollary~\ref{cor:uninformative} raises the question of whether a longer panel
 would rescue the design. It can be answered analytically.
@@ -555,8 +521,7 @@ T \;\ge\; \frac{\lambda^{*}}{1-\lambda^{*}}\,
 \end{proposition}
 
 \begin{proof}
-Substitute \eqref{eq:sampvar} into \eqref{eq:lambda} and solve the inequality
-$\sigma^2_\theta/(\sigma^2_\theta+\sigma^2_u)\ge\lambda^{*}$ for $T$.
+See Appendix~\ref{app:proofs}.
 \end{proof}
 
 Every quantity on the right is estimable, so \eqref{eq:feas} can be taken to
@@ -572,7 +537,7 @@ zero (Section~\ref{sec:exposure} reports $+0.054$ and $+0.045$). The
 contradiction is informative, and resolving it requires enriching
 \eqref{eq:proxy}.
 
-\subsubsection{Permanent, transitory and sampling components}
+\subsection{Permanent, transitory and sampling components}
 
 Suppose the quantity a firm-level regression recovers is not a fixed trait but a
 window-specific realisation,
@@ -606,9 +571,8 @@ treatment occurring after the estimation window.
 \end{proposition}
 
 \begin{proof}
-The variance decomposition is immediate from independence. The covariance across
-windows is $\Var(\theta)=\sigma^2_\theta$ because both $\nu$ and $u$ are
-window-specific. Rearranging gives $\sigma^2_\nu$. \end{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
 
 Proposition~\ref{prop:decomp} separates two failure modes that are easily
 conflated. \emph{Imprecision} ($\sigma^2_u$ large) is remediable by more data.
@@ -619,7 +583,7 @@ decomposition in Section~\ref{sec:exposure} attributes 94.6\% of Vietnamese and
 only a small remainder to the permanent one---so the binding problem is
 impermanence, and quarterly estimation would not solve it.
 
-\subsubsection{In-sample fit is not evidence}
+\subsection{In-sample fit is not evidence}
 
 A researcher inspecting \eqref{eq:beta} would observe a respectable $R^2$ and
 might conclude the specification has content. It does not.
@@ -637,17 +601,15 @@ R^2 \sim \mathrm{Beta}\!\left(\tfrac{k}{2},\ \tfrac{T-k-1}{2}\right),
 \end{proposition}
 
 \begin{proof}
-Standard: under the null the explained and residual sums of squares are
-independent $\chi^2$ variates with $k$ and $T-k-1$ degrees of freedom, so their
-normalised ratio is Beta distributed with the stated parameters, whose mean is
-$k/(T-1)$. \end{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
 
 With $k=2$ and a median of $T=5$ usable observations on the split-half windows
 this benchmark defines, $\E[R^2]=0.50$. Any reported fit near this value is
 uninformative. Section~\ref{sec:exposure} reports observed medians of $0.66$ in
 Vietnam and $0.71$ in T\"{u}rkiye.
 
-\subsubsection{Inflation restatement as an exposure-by-post confound}
+\subsection{Inflation restatement as an exposure-by-post confound}
 
 We now formalise the accounting problem described in
 Section~\ref{sec:setting}. Let $A_{it}$ denote true non-monetary assets and
@@ -681,13 +643,7 @@ the bias is not removed by firm or year effects.
 \end{proposition}
 
 \begin{proof}
-Substituting \eqref{eq:restate},
-$\ell^{*}_{it}=\ell_{it}-c_t\one\{t\ge t_0\}-\delta_i c_t\one\{t\ge t_0\}$. The
-second term varies only with $t$ and is absorbed by $\lambda_t$. The third term
-varies across firms and only after $t_0$; it is therefore collinear with the
-regressor $\theta_iP_t$ to the extent that $\delta_i$ covaries with $\theta_i$,
-and projecting it onto $\theta_iP_t$ yields the stated bias. Firm effects
-$\alpha_i$ cannot absorb it because it is zero before $t_0$ and non-zero after.
+See Appendix~\ref{app:proofs}.
 \end{proof}
 
 Proposition~\ref{prop:restate} is the paper's central identification result and
@@ -698,7 +654,7 @@ each of which correlates with financing structure and hence with any
 balance-sheet exposure measure. The usual defence---country-by-year fixed
 effects---absorbs $c_t$ exactly and $\delta_ic_t$ not at all.
 
-\subsubsection{Flow ratios are invariant}
+\subsection{Flow ratios are invariant}
 
 The corresponding positive result identifies what survives.
 
@@ -718,7 +674,8 @@ absorbed by $\lambda_t$.
 \end{proposition}
 
 \begin{proof}
-Immediate from $X^{*}=\psi_tX$, $Z^{*}=\psi_tZ$ and $D^{*}=D$. \end{proof}
+See Appendix~\ref{app:proofs}.
+\end{proof}
 
 \begin{remark}
 Proposition~\ref{prop:flow} is why our outcome set is restricted to the EBIT
@@ -746,7 +703,7 @@ implied borrowing cost is unaffected, since interest expense and average debt
 are both defined independently of the net monetary position.
 \end{remark}
 
-\subsubsection{Reading pass-through structurally}
+\subsection{Reading pass-through structurally}
 
 Finally, the framework gives the aggregate pass-through estimate an
 interpretation. Let the firm's realised average cost be a maturity-weighted
@@ -837,6 +794,27 @@ Vietnam; and by the feasibility condition of Section~\ref{sec:framework}, a
 four-year window is in any case well short of what firm-level
 repricing-sensitivity estimation needs, so no attempt is made to extend the
 beta estimation of Section~\ref{sec:measure} to them.
+
+A broader set of markets was assembled on the same basis during scoping, and
+four further countries are not carried into the reported five-country test; we
+name all four rather than a convenient subset. Chile (7.25pp dose, 80 firms)
+sits squarely on the same dose-response line as the five reported countries,
+and its exclusion is for parsimony alone. Brazil (5.75pp dose, 215 firms) is
+the one clear outlier in the full assembled set, with a change in implied
+borrowing cost of only 0.48 percentage points against a pass-through ratio
+roughly a quarter of every other country's---0.48/5.75 against a range of
+0.16 to 0.62 elsewhere. We report this so the reader can judge for
+themselves: the five-country correlation reported in Section~\ref{sec:dose}
+is not conditioned on having found and discarded an inconvenient point after
+the fact, but Brazil's absence should be read as a reduction in scope, not as
+evidence that Brazil disproves the pattern. Hungary (24 firms) and Mexico (19
+firms) were excluded because their samples are thinner than the 83-firm
+Turkish sample shown in Section~\ref{sec:robust} to produce a false positive
+before the sample expanded. A sixth market, Thailand, was attempted on the
+same basis and yielded no usable data at all---every ticker returned an empty
+statement, evidently a data-vendor outage rather than a substantive gap---and
+is recorded here for completeness rather than omitted from the account of
+what was tried.
 
 
 The Vietnamese panel derives from an item-level dataset of statements filed by
@@ -1403,7 +1381,7 @@ regardless of the details of the middle three. We therefore read
 Table~\ref{tab:dose} qualitatively---interest coverage deteriorates in every
 country, in rough proportion to tightening severity, and the pattern is
 consistent with the four additional markets assembled but not carried into
-this table (see the footnote to Section~\ref{sec:intro})---rather than
+this table (Section~\ref{sec:dataonly})---rather than
 treating $0.995$ as a precisely estimated population parameter. The
 qualitative claim is the one this design can support; the correlation
 coefficient illustrates it and should not be read as more than that.
@@ -1496,6 +1474,19 @@ remove the problem entirely.
 \section{Discussion and conclusion}
 \label{sec:conclusion}
 
+\subsection{Why a null of this kind is informative}
+\label{sec:whyinformative}
+
+Null results invite the suspicion of low power, and we address it directly.
+Over the analysis three separate significant results appeared and each was shown
+to be an artefact: a Turkish effect of $+0.886$ ($p=0.045$) that vanished when
+the sample doubled; the FX results, which were accounting restatement; and the
+final flow-based coefficients, which were pre-existing trend. Each was caught by
+a diagnostic---sample expansion, an accounting-mechanics argument, an extended
+event window---that a conventional specification would not have run. A design
+generating three false positives before generating a null is informative about
+the design.
+
 \subsection{Implications for practice}
 \label{sec:implications}
 
@@ -1582,6 +1573,63 @@ logs. We regard this as the paper's most exportable methodological result,
 independent of what a reader concludes about the exposure-measurement question
 above, and applicable well beyond the two countries and the specific channel
 studied here.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:atten}]
+Write the regressor as $X_{it}=\widehat{\theta}_iP_t$ and let $\tilde{X}$ denote
+its residual after projecting out firm and year effects. Because $P_t$ varies
+only over time and $\widehat{\theta}_i$ only across firms, the within
+transformation yields
+$\tilde{X}_{it}=(\widehat{\theta}_i-\bar{\theta})(P_t-\bar{P})$. Using
+\eqref{eq:proxy} and $u_i\perp\theta_i$,
+\[
+\Cov(\tilde{Y},\tilde{X})=\beta\,\sigma_\theta^2\,\Var(P),
+\qquad
+\Var(\tilde{X})=(\sigma_\theta^2+\sigma_u^2)\,\Var(P).
+\]
+The ratio is $\lambda\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:split}]
+$\Cov(\widehat{\theta}^{(1)},\widehat{\theta}^{(2)})
+=\Var(\theta)=\sigma_\theta^2$ since the errors are mutually independent and
+independent of $\theta$. Each variance is $\sigma_\theta^2+\sigma_u^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:feas}]
+Substitute \eqref{eq:sampvar} into \eqref{eq:lambda} and solve the inequality
+$\sigma^2_\theta/(\sigma^2_\theta+\sigma^2_u)\ge\lambda^{*}$ for $T$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:decomp}]
+The variance decomposition is immediate from independence. The covariance across
+windows is $\Var(\theta)=\sigma^2_\theta$ because both $\nu$ and $u$ are
+window-specific. Rearranging gives $\sigma^2_\nu$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:r2}]
+Standard: under the null the explained and residual sums of squares are
+independent $\chi^2$ variates with $k$ and $T-k-1$ degrees of freedom, so their
+normalised ratio is Beta distributed with the stated parameters, whose mean is
+$k/(T-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:restate}]
+Substituting \eqref{eq:restate},
+$\ell^{*}_{it}=\ell_{it}-c_t\one\{t\ge t_0\}-\delta_i c_t\one\{t\ge t_0\}$. The
+second term varies only with $t$ and is absorbed by $\lambda_t$. The third term
+varies across firms and only after $t_0$; it is therefore collinear with the
+regressor $\theta_iP_t$ to the extent that $\delta_i$ covaries with $\theta_i$,
+and projecting it onto $\theta_iP_t$ yields the stated bias. Firm effects
+$\alpha_i$ cannot absorb it because it is zero before $t_0$ and non-zero after.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flow}]
+Immediate from $X^{*}=\psi_tX$, $Z^{*}=\psi_tZ$ and $D^{*}=D$.
+\end{proof}
 
 \section*{Declaration of generative AI and AI-assisted technologies in the
 manuscript preparation process}
