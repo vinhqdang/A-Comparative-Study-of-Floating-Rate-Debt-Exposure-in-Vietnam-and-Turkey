@@ -62,3 +62,48 @@ commit messages; append an entry here whenever submission status changes.
   the three extension countries) -- the review itself flags these as
   requiring the author's own judgement, not a unilateral fix.
 - Still not submitted to Empirical Economics.
+
+## 2026-09-03 (P2/P3, author delegated the judgement calls)
+
+Asked to act on the remaining P2/P3 items from the review at my own
+discretion rather than leave them open. Results:
+
+- **P3, credit-quality residualisation (real test, not a text edit):** wrote
+  `src/analysis_residualized.py`, which residualises standardised short-term
+  debt share against each firm's pre-period (2021) Altman Z''-score (already
+  in the panels; using its pre-period value as a covariate does not
+  reintroduce the inflation-restatement confound) and re-runs the exact DiD/
+  event-study specifications of `src/analysis_flow.py` on the residual.
+  Result: the correlation between short-term debt share and Altman Z is
+  -0.020 (Turkiye) / +0.039 (Vietnam) -- essentially zero, so residualising
+  removes almost nothing (first-stage R^2 ~ 0.000 both countries) and does
+  not rescue the proxy. Reported honestly in the manuscript
+  (Section~6.4/\ref{sec:balanceproxies}) as a negative result that
+  strengthens rather than weakens the case against the proxy, since the
+  natural fix was tried and did not work.
+- **P3, structural comparability of the three extension countries:**
+  checked directly against BIS assessments (web search) that South Korea's
+  and Israel's corporate bond markets are materially deeper than Turkiye's
+  or Vietnam's, so a null in those markets is not fully distinguishable
+  from external invalidity. Separately found, checking the actual data,
+  that South Korea's ~1.0 median short-term debt share in the pooled panel
+  is mostly a construction artefact (missing long-term-debt field in the
+  Yahoo-sourced multi-country build: 18/28 non-missing 2021 observations
+  are exactly 1.0), not a verified institutional fact. Both added as an
+  explicit limitation in Section 5.3.
+- **P3, folding Propositions 1-4:** did not do the full restructuring the
+  review floated (compressing into cited prose) -- decided the risk of
+  breaking the paper's own cross-referencing scheme (15+ in-text
+  references to these propositions) outweighed the benefit given proofs
+  are already deferred to an appendix. Instead added one explicit framing
+  sentence at the start of Section 3 stating plainly that Propositions
+  1-4 adapt established results while the restatement/flow propositions
+  (5-6) are the section's original contribution.
+- **P2, practitioner-facing rewrite:** added four new bullets to
+  "Implications for practice" addressed to a supervisor/financial-stability
+  reader specifically (not researchers), tied to this paper's own findings,
+  citing AnaCredit, Basel IRRBB and the IMF GFSR debt-at-risk methodology
+  as existing institutional precedent per the review's suggestion.
+
+Recompiled clean (pdflatex/bibtex/pdflatex/pdflatex, zero errors, zero
+undefined references) at 50 pages.

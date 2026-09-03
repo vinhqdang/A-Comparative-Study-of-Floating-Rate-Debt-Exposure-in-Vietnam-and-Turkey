@@ -444,7 +444,15 @@ difference-in-differences design is estimated from accounting data rather than
 observed contractually. The framework is deliberately spare, and each result
 generates a statistic we compute in Sections~\ref{sec:price}--\ref{sec:ident}.
 Proposition and corollary statements appear here; proofs are collected in
-Appendix~\ref{app:proofs}.
+Appendix~\ref{app:proofs}. We are explicit about where the novelty in this
+section actually lies. Propositions~\ref{prop:atten}--\ref{prop:r2} adapt
+results already established elsewhere---classical attenuation
+\citep{pagan1984}, split-half reliability, and the null distribution of
+$R^2$---to this setting; we state them formally because each licenses a
+specific statistic we then compute, not because the results themselves are
+new. Propositions~\ref{prop:restate} and~\ref{prop:flow}, on when
+inflation-restatement is and is not absorbed by fixed effects, are this
+section's original contribution and the paper's most exportable result.
 
 \subsection{Setup}
 
@@ -1319,6 +1327,26 @@ most short-funded tercile being the healthiest in most years ($5.02$ against
 $3.45$ in 2021). A proxy whose sign flips across two structurally similar
 markets is not measuring a single construct.
 
+A natural question is whether this is fixable rather than fatal: if the
+confound is credit quality specifically, residualising the short-term debt
+share against a credit-quality index should isolate the repricing component
+and restore a common sign across countries. We test this directly using
+each firm's pre-period (2021) Altman $Z''$-score---already computed in our
+panels and used elsewhere in this paper only as a discarded post-treatment
+\emph{outcome}, so using its pre-period cross-sectional value here as a
+covariate does not reintroduce the restatement confound of
+Proposition~\ref{prop:restate}. The correlation between standardised
+short-term debt share and standardised Altman $Z''$ is $-0.020$ in
+T\"{u}rkiye and $+0.039$ in Vietnam: statistically and economically
+indistinguishable from zero, so the residualisation removes almost nothing
+(first-stage $R^2\approx0.000$ in both countries) and the tercile-coverage
+pattern is essentially unchanged after residualising. Whatever drives the
+short-term debt share's cross-country instability, it is not well captured
+by the standard credit-quality index; we regard the construct-invalidity
+problem as unresolved rather than fixable by this route, which if anything
+strengthens rather than weakens the case against using this proxy as a
+cross-country exposure or stress measure.
+
 \section{Identification, results and robustness}
 \label{sec:results}
 
@@ -1588,6 +1616,31 @@ Section~\ref{sec:measure}'s reconciliation exercise, which was performed only
 for Vietnam and T\"{u}rkiye; their statement quality is assumed rather than
 independently verified, a limitation the two-country panels do not share.
 
+A further limitation concerns whether the three extension countries share the
+structural preconditions---bank-dominated corporate finance, thin corporate
+bond markets---that motivate expecting a floating-rate channel in T\"{u}rkiye
+and Vietnam at all. They plausibly do not to the same degree: South Korea in
+particular has a corporate bond market that BIS assessments of Asia-Pacific
+fixed-income markets describe as comparable in depth to advanced economies',
+materially deeper than T\"{u}rkiye's or Vietnam's, and Israel's is likewise
+more developed than either anchor country's. Firms with ready bond-market
+access can term out interest-rate risk that a bank-dependent firm cannot,
+so if the channel is structurally weaker in these markets for reasons
+unrelated to measurement, the pooled five-country null is consistent with
+external invalidity in three of five countries as well as with the
+measurement failure this paper documents; the two are not distinguishable
+from the aggregate test alone, and only the two-country decade-long design
+(where both countries are surveyed to share the relevant structural
+features) speaks to measurement failure specifically. We also flag a data
+quality concern in the same spirit as Section~\ref{sec:dataonly}'s: the
+short-term debt share used as the pooled proxy has a South Korean median of
+essentially $1.0$ in the reported panel, and closer inspection shows most of
+that mass is firms with a missing long-term-debt field rather than firms
+genuinely carrying no long-term debt---a construction artefact of the
+Yahoo-sourced multi-country build, not a verified institutional fact, and a
+further reason to read the three-country extension as corroborating rather
+than adding independent countries' worth of evidence.
+
 \subsection{Robustness}
 \label{sec:robust}
 
@@ -1663,6 +1716,43 @@ partially protected.
 Restricting to outcomes with long history revealed that our significant
 coefficients were decade-long trends; a two-year window would have produced a
 publishable false positive.
+
+The four points above address researchers designing statement-based studies.
+A supervisor or financial-stability unit asking a related question---how
+exposed is my banking system's corporate borrower base to further
+tightening?---needs a different translation of the same findings.
+
+\emph{Do not build a firm-level early-warning ranking from an estimated
+repricing beta.} Section~\ref{sec:exposure}'s decomposition shows the
+dispersion in $\widehat{\theta}$ is overwhelmingly transitory: a supervisor
+ranking firms by this quarter's estimated sensitivity would be ranking mostly
+noise, and the ranking would not survive to the next quarter it was meant to
+inform.
+
+\emph{Do not use the short-term debt share alone as a cross-country stress
+proxy.} Section~\ref{sec:balanceproxies} shows it conflates repricing
+exposure with credit quality and residualising against a standard
+credit-quality index (Altman $Z''$) does not fix this; a high short-term
+share can mean rollover risk or can mean a strong borrower rolling cheap
+paper, and the two markets in our sample sit on opposite sides of that
+ambiguity.
+
+\emph{Use the validated implied borrowing cost as a surveillance indicator
+where registry data is unavailable.} It is the one measure in this paper
+that recovers a known aggregate from statements alone, and does so cheaply,
+across countries, and without requiring supervisory access.
+
+\emph{Treat repricing-basis disclosure as a data gap worth closing, not an
+unusual ask.} The European Central Bank's AnaCredit credit-registry
+framework and the Basel Committee's interest-rate-risk-in-the-banking-book
+(IRRBB) standard both already require or enable exactly this
+breakdown---by regulatory reporting and by supervisory return
+respectively---for the banking systems that hold this debt; extending an
+equivalent disclosure to the borrowing firms themselves, or compiling a
+debt-at-risk metric from it in the manner surveyed in the IMF's Global
+Financial Stability Report, would close the gap this paper's null
+identifies directly, and cheaply relative to building a registry from
+scratch.
 
 \subsection{Conclusion}
 \label{sec:concl}
