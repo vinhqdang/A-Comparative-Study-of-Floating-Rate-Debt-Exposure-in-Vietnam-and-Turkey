@@ -47,19 +47,25 @@ pdflatex manuscript.tex
 
 Requires a standard TeX Live installation with `natbib`, `amsthm`, `amssymb`,
 `setspace`, `booktabs` and `graphicx` (no journal-specific class file; the
-target journal specifies no LaTeX template). The manuscript is double-spaced
-throughout except references, footnotes and table/figure content, which are
-single-spaced, per the target journal's submission guidelines, and is capped
-at 40 pages including references, tables and figures. It is prepared for
-anonymised review: author information is intentionally omitted from the main
-file.
+target journal specifies no mandatory LaTeX template, and accepts Word files
+too). The manuscript is double-spaced throughout except references,
+footnotes and table/figure content, which are single-spaced. Author
+information is kept on a separate `title-page.tex`/`.pdf`, per the target
+journal's requested submission structure (its review is single-blind, so
+this split is a filing convention rather than an anonymisation requirement);
+the manuscript's own "Statements and Declarations" section (competing
+interests, funding, data/code availability, generative AI) duplicates the
+title page's declarations, as the journal's author guidelines require both.
 
 ## Submission status
 
-Submitted to the *International Journal of Central Banking* (a no-fee
-journal sponsored by 54 central banks, including the BIS, ECB, Federal
-Reserve and Central Bank of the Republic of Türkiye) on 2026-09-01. Awaiting
-editorial decision.
+Desk-rejected, without comment, by *International Journal of Central
+Banking* (2026-09-03); previously desk-rejected by *Journal of Emerging
+Market Finance* (SAGE) and *Journal of International Financial Management &
+Accounting* (Wiley), and by *Borsa Istanbul Review*; see `SUBMISSION_LOG.md`
+for the full history. Currently being prepared for *Empirical Economics*
+(Springer): no submission fee, single-blind review, scope covers applied
+econometrics as much as regional/emerging-markets economics.
 
 ## License
 
