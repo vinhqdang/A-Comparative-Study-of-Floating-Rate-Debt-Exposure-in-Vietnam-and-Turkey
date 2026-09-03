@@ -594,10 +594,12 @@ Proposition~\ref{prop:decomp} separates two failure modes that are easily
 conflated. \emph{Imprecision} ($\sigma^2_u$ large) is remediable by more data.
 \emph{Impermanence} ($\sigma^2_\nu$ large) is not: no amount of additional data
 makes a transitory quantity a usable pre-determined regressor. The empirical
-decomposition in Section~\ref{sec:exposure} attributes 94.6\% of Vietnamese and
-95.5\% of Turkish dispersion in estimated slopes to the transitory component and
-only a small remainder to the permanent one---so the binding problem is
-impermanence, and quarterly estimation would not solve it.
+decomposition in Section~\ref{sec:exposure} attributes 86.9\% of Vietnamese
+and 61.9\% of Turkish dispersion in estimated slopes to the transitory
+component, against a permanent share of 5.4\% and 4.5\%---so impermanence is
+the dominant problem in both countries, though for T\"{u}rkiye a genuine
+sampling component (33.6\% of dispersion) means quarterly estimation would
+help at the margin without resolving the underlying failure.
 
 \subsection{In-sample fit is not evidence}
 
@@ -1146,8 +1148,8 @@ Sampling component $\sigma^2_u$                & $4.03\times10^{-5}$ & $4.35\tim
 Reliability implied by sampling noise alone    & 0.923 & 0.664 \\
 Measured split-half correlation                & $+0.054$ & $+0.045$ \\
 Permanent component $\sigma^2_\theta$          & $2.85\times10^{-5}$ & $5.88\times10^{-6}$ \\
-Transitory component $\sigma^2_\nu$            & $4.96\times10^{-4}$ & $1.24\times10^{-4}$ \\
-Transitory share of dispersion                 & \textbf{94.6\%} & \textbf{95.5\%} \\
+Transitory component $\sigma^2_\nu$            & $4.56\times10^{-4}$ & $8.03\times10^{-5}$ \\
+Transitory share of dispersion                 & \textbf{86.9\%} & \textbf{61.9\%} \\
 \bottomrule
 \end{tabular}
 \end{singlespace}
@@ -1158,17 +1160,26 @@ paper's sharpest methodological finding. Sampling noise alone implies
 reliabilities of 0.923 and 0.664: a conventional power calculation, or an
 inspection of standard errors, would have judged the Vietnamese design
 comfortably feasible and the Turkish one feasible or close to it. The
-split-half correlations nonetheless leave almost none of that
-dispersion permanent, attributing 94.6\% of Vietnamese and 95.5\% of Turkish
-dispersion to a transitory component.
+split-half correlations nonetheless leave almost none of the dispersion
+permanent, and---netting out the sampling component so the three shares sum
+to the total, as Proposition~\ref{prop:decomp} requires---attribute 86.9\% of
+Vietnamese and 61.9\% of Turkish dispersion to a transitory component, with
+the remainder split between the permanent share (5.4\% and 4.5\%) and
+sampling noise (7.7\% and 33.6\%).
 
-The distinction matters for what one should do about it. Imprecision is
-remediable with more data; impermanence is not. A firm's estimated repricing
-sensitivity is real within the window in which it is measured and does not
-persist beyond it, so it cannot serve as a pre-determined regressor for a
-treatment occurring later. Quarterly estimation would raise $T$ and shrink
-$\sigma^2_u$, which Table~\ref{tab:decomp} shows was never the binding
-constraint.
+The distinction matters for what one should do about it, and the two
+countries now tell partly different stories. Imprecision is remediable with
+more data; impermanence is not. A firm's estimated repricing sensitivity is
+real within the window in which it is measured and does not persist beyond
+it, so it cannot serve as a pre-determined regressor for a treatment
+occurring later. For Vietnam, Table~\ref{tab:decomp} shows imprecision was
+never close to the binding constraint: quarterly estimation, which raises
+$T$ and shrinks $\sigma^2_u$, would leave the picture essentially unchanged.
+For T\"{u}rkiye the case is weaker but not reversed---sampling noise
+accounts for a third of the dispersion, so a longer or higher-frequency
+panel would recover some real reliability, yet the transitory component
+still dominates the total at 61.9\% against a permanent share of only
+4.5\%, so quarterly estimation would narrow the gap without closing it.
 
 \subsubsection{First-stage prediction}
 
@@ -1511,11 +1522,13 @@ the 2020--21 mean; exclusion of the smallest asset tercile; and exclusion of
 2022 to guard against restated comparatives.
 
 \paragraph{What would overturn the null.} Table~\ref{tab:decomp} is explicit
-that quarterly estimation would shrink $\sigma^2_u$, which was not the binding
-constraint, and would leave $\sigma^2_\nu$ untouched. Portfolio sorting would
-average away the transitory component at the cost of the heterogeneity that
-motivates the exercise. Machine-readable disclosure of repricing basis would
-remove the problem entirely.
+that quarterly estimation would shrink $\sigma^2_u$ and leave $\sigma^2_\nu$
+untouched; for Vietnam that component was never close to the binding
+constraint, and for T\"{u}rkiye it is a third of dispersion but still the
+minority share, so a higher-frequency panel would narrow the gap without
+closing it. Portfolio sorting would average away the transitory component at
+the cost of the heterogeneity that motivates the exercise. Machine-readable
+disclosure of repricing basis would remove the problem entirely.
 
 \section{Discussion and conclusion}
 \label{sec:conclusion}
@@ -1575,8 +1588,10 @@ repricing. Our framework explains why in a form that is testable rather than
 rhetorical: the estimand is attenuated by the reliability of the exposure
 proxy, that reliability is identified by a split-half correlation which is
 indistinguishable from zero in both countries, and the dispersion in estimated
-sensitivities is overwhelmingly transitory rather than permanent---so the
-failure is impermanence, which more data cannot cure.
+sensitivities is overwhelmingly transitory rather than permanent in both
+countries (87\% and 62\%)---so the failure is predominantly impermanence,
+which more data narrows only partially and, for Vietnam, essentially not at
+all.
 
 A sceptical reading of this null deserves airing rather than dismissal. The
 panel we estimate exposure from is not a random sample of firms subject to

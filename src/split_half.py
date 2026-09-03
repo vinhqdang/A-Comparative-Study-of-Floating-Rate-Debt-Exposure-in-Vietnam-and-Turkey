@@ -256,8 +256,14 @@ def decomposition_table(full: pd.DataFrame, sp: pd.DataFrame) -> pd.DataFrame:
 
         s = sp[sp.country == country]
         rho = _corr(sp, "theta_1", "theta_2", {country: s})[country]
+        # Proposition prop:decomp: Var = permanent + transitory + sampling,
+        # so transitory = Var(1-rho) - sampling, NOT Var(1-rho) alone --
+        # omitting the "- sampling" term (as an earlier version of this
+        # function did) silently folds all of the sampling-noise variance
+        # into "transitory," overstating impermanence, most severely for
+        # Turkiye where sampling is a third of total dispersion.
         permanent = max(0.0, rho) * var_total
-        transitory = var_total - permanent
+        transitory = var_total * (1 - max(0.0, rho)) - sampling
         rows.append({
             "country": country, "var_total": var_total,
             "sampling_component": sampling,
