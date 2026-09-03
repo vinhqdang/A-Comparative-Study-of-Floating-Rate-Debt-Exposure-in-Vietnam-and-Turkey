@@ -61,11 +61,15 @@ debt proves recoverable: a simple implied borrowing cost tracks each
 country's policy path, and its change tracks tightening dose across the
 sample---a pattern we read qualitatively given only five countries---with
 pass-through of roughly one-third in T\"{u}rkiye and coverage halving.
-Exposure does not. Split-half reliabilities of $+0.045$ and $+0.054$ in the
-two countries with decade-long history are indistinguishable from zero,
-implying an attenuation factor of essentially zero, T\"{u}rkiye's
-inflation-accounting restatement enters as an exposure-by-post interaction
-fixed effects cannot absorb, and pooling all five countries the
+Exposure does not. Vietnam's split-half reliability---the paper's primary
+evidence, drawn from an interest-expense series we can validate throughout
+its history---is $+0.054$, indistinguishable from zero; T\"{u}rkiye's
+matching estimate ($+0.045$) points the same way but is corroborating
+rather than primary, since it necessarily draws on a history we separately
+show is partly FX-contaminated. Both imply an attenuation factor of
+essentially zero, T\"{u}rkiye's inflation-accounting restatement enters as
+an exposure-by-post interaction fixed effects cannot absorb, and pooling
+all five countries the
 exposure-by-dose interaction is null on interest coverage and profitability
 ($p=0.84$, $p=0.41$) while significant only on the price measure already
 shown to move with dose mechanically. The contractual object these designs
@@ -1093,6 +1097,28 @@ The FX term is included jointly rather than as a nuisance control, because
 Section~\ref{sec:price} established that much of the movement in Turkish
 realised cost is currency revaluation.
 
+\begin{remark}[A data-quality asymmetry between the two countries]
+\label{rem:datacaveat}
+This regression's dependent variable is realised borrowing cost, and for
+T\"{u}rkiye no clean, decade-long alternative to the İş Yatırım history
+exists: Section~\ref{sec:price} shows that history's \emph{Financial
+Expenses} field bundles foreign-exchange revaluation and correlates only
+0.495 with an independent source, precisely because it is contaminated over
+much of the window this estimation spans. The paper's main
+difference-in-differences tests (Section~\ref{sec:mainresults}) do not
+share this problem---they use a clean, independently sourced series for
+Turkish flow outcomes and reserve the İş Yatırım history only for outcomes
+that do not involve interest expense---but no such clean series exists with
+enough history to redo \emph{this} estimation, which by construction needs
+a decade, not the four years the clean source covers. We therefore treat
+Vietnam's estimate, built on an unbundled series throughout, as the primary
+evidence for what follows in this section; T\"{u}rkiye's points the same
+way but should be read with the caveat that some of its measured
+instability may reflect this documented contamination rather than purely a
+structural property of contractual exposure. We have not found a way to
+separate the two with the data at hand.
+\end{remark}
+
 On conventional diagnostics the estimates behave: 71\% of Vietnamese firms and
 67\% of Turkish firms return a positive $\widehat{\theta}$, the mean Vietnamese
 estimate implies that a one-point rise in the lending rate raises a firm's cost
@@ -1112,7 +1138,10 @@ tests these diagnostics cannot pass, reported in Table~\ref{tab:split}.
 halves 200 times, independently at random; the table reports the
 correlation between the two halves' estimates, averaged across the 200
 partitions, by country. The computation is scripted in full in the
-accompanying replication code.\par\vspace{0.4em}
+accompanying replication code. The T\"{u}rkiye column for $\widehat{\theta}$
+and $\widehat{\gamma}$ carries the data-quality caveat of
+Remark~\ref{rem:datacaveat}; Vietnam's is the primary
+evidence.\par\vspace{0.4em}
 \begin{tabular}{lrr}
 \toprule
 Measure & T\"{u}rkiye & Vietnam \\
@@ -1155,17 +1184,22 @@ Transitory share of dispersion                 & \textbf{86.9\%} & \textbf{61.9\
 \end{singlespace}
 \end{table}
 
-Table~\ref{tab:decomp} applies Proposition~\ref{prop:decomp} and delivers the
-paper's sharpest methodological finding. Sampling noise alone implies
-reliabilities of 0.923 and 0.664: a conventional power calculation, or an
-inspection of standard errors, would have judged the Vietnamese design
-comfortably feasible and the Turkish one feasible or close to it. The
-split-half correlations nonetheless leave almost none of the dispersion
-permanent, and---netting out the sampling component so the three shares sum
-to the total, as Proposition~\ref{prop:decomp} requires---attribute 86.9\% of
-Vietnamese and 61.9\% of Turkish dispersion to a transitory component, with
-the remainder split between the permanent share (5.4\% and 4.5\%) and
-sampling noise (7.7\% and 33.6\%).
+Table~\ref{tab:decomp} applies Proposition~\ref{prop:decomp} and delivers what
+we regard, for Vietnam, as the paper's sharpest methodological finding, with
+T\"{u}rkiye corroborating it subject to Remark~\ref{rem:datacaveat}. Sampling
+noise alone implies reliabilities of 0.923 and 0.664: a conventional power
+calculation, or an inspection of standard errors, would have judged the
+Vietnamese design comfortably feasible and the Turkish one feasible or close
+to it. The split-half correlations nonetheless leave almost none of the
+dispersion permanent, and---netting out the sampling component so the three
+shares sum to the total, as Proposition~\ref{prop:decomp} requires---attribute
+86.9\% of Vietnamese and 61.9\% of Turkish dispersion to a transitory
+component, with the remainder split between the permanent share (5.4\% and
+4.5\%) and sampling noise (7.7\% and 33.6\%). T\"{u}rkiye's sampling component
+is more than four times Vietnam's, and we cannot rule out that the
+FX-contaminated interest-expense history of Remark~\ref{rem:datacaveat}
+inflates it beyond what a clean series would show; we report the number as
+computed rather than adjust it, since we have no principled correction.
 
 The distinction matters for what one should do about it, and the two
 countries now tell partly different stories. Imprecision is remediable with
@@ -1586,12 +1620,15 @@ that conflates currency shocks with interest costs.
 Statements do not support a measure of which firms are contractually exposed to
 repricing. Our framework explains why in a form that is testable rather than
 rhetorical: the estimand is attenuated by the reliability of the exposure
-proxy, that reliability is identified by a split-half correlation which is
-indistinguishable from zero in both countries, and the dispersion in estimated
-sensitivities is overwhelmingly transitory rather than permanent in both
-countries (87\% and 62\%)---so the failure is predominantly impermanence,
-which more data narrows only partially and, for Vietnam, essentially not at
-all.
+proxy, and that reliability is identified by a split-half correlation
+indistinguishable from zero. We take Vietnam as the primary evidence for this,
+since its estimate is built on an interest-expense history we can validate
+throughout; T\"{u}rkiye's matching result corroborates it but carries the data
+caveat of Remark~\ref{rem:datacaveat}, and we report it as such rather than
+as independent confirmation. In both countries the dispersion in estimated
+sensitivities is overwhelmingly transitory rather than permanent (87\% and
+62\%)---so the failure is predominantly impermanence, which more data narrows
+only partially in T\"{u}rkiye and, for Vietnam, essentially not at all.
 
 A sceptical reading of this null deserves airing rather than dismissal. The
 panel we estimate exposure from is not a random sample of firms subject to
