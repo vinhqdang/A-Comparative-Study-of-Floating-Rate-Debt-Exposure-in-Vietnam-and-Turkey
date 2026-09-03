@@ -150,3 +150,31 @@ Springer house style.
 - Submitted to *Empirical Economics* (Springer). Awaiting editorial
   decision.
 - Processed at Claude RMIT.
+
+## 2026-09-03 (sent back for correction)
+
+- Editorial office (Editorial Manager) sent the submission back: "Please
+  provide author information in title page of the manuscript file." My
+  earlier reading of the journal's "title page" instructions -- that a
+  separate title-page.tex satisfied this, since review is single-blind
+  and the split was framed as a filing convention rather than an
+  anonymisation requirement -- was wrong. The manuscript *file itself*
+  needs the author block on its own title page.
+- Fixed: added `\author*[1]{...}\email{...}` and `\affil*[1]{...}` (name,
+  British University Vietnam, Hung Yen, Vietnam, corresponding email) to
+  manuscript.tex's frontmatter, using sn-jnl's own macros. Hit the same
+  "stray text between frontmatter macros breaks the layout" bug
+  encountered twice before (elsarticle, IJCB): a standalone ORCID line
+  placed between `\affil*{}` and `\abstract{}` pushed the entire
+  title/author/abstract block to page 2, leaving page 1 blank. Removed
+  it -- sn-jnl has no native ORCID macro (confirmed against the template
+  and user manual) -- rather than fight the bug for a field the
+  portal's own author-metadata form likely also captures separately.
+  ORCID remains on title-page.tex.
+- Recompiled clean (pdflatex/bibtex/pdflatex/pdflatex, zero errors, zero
+  undefined references) at 54 pages; visually confirmed the corrected
+  title page renders name, affiliation and corresponding-author email
+  correctly on page 1.
+- Next: re-upload `manuscript.pdf` via Editorial Manager (Submissions
+  Sent Back to Author -> Edit Submission -> attach files -> build PDF ->
+  approve). Not yet done -- requires the author to log in.
