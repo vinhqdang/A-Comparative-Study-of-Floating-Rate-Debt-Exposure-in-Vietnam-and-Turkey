@@ -8,3 +8,8 @@ commit messages; append an entry here whenever submission status changes.
 - Submitted to *International Journal of Central Banking* (no submission
   fee, no APC). Awaiting editorial decision.
 - Processed at Claude RMIT.
+
+## 2026-09-03
+
+- Desk-rejected by *International Journal of Central Banking*, no comment
+  or reason given.
