@@ -144,3 +144,9 @@ Verified full compile (pdflatex/bibtex/pdflatex/pdflatex) with zero
 errors and zero undefined references at 54 pages, and visually confirmed
 the rendered title page, citation format and a table page match genuine
 Springer house style.
+
+## 2026-09-03 (submitted)
+
+- Submitted to *Empirical Economics* (Springer). Awaiting editorial
+  decision.
+- Processed at Claude RMIT.

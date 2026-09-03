@@ -62,13 +62,12 @@ the journal's author guidelines require both.
 
 ## Submission status
 
-Desk-rejected, without comment, by *International Journal of Central
-Banking* (2026-09-03); previously desk-rejected by *Journal of Emerging
-Market Finance* (SAGE) and *Journal of International Financial Management &
-Accounting* (Wiley), and by *Borsa Istanbul Review*; see `SUBMISSION_LOG.md`
-for the full history. Currently being prepared for *Empirical Economics*
-(Springer): no submission fee, single-blind review, scope covers applied
-econometrics as much as regional/emerging-markets economics.
+Submitted to *Empirical Economics* (Springer) on 2026-09-03. Awaiting
+editorial decision. Previously desk-rejected, without comment, by
+*International Journal of Central Banking*; before that by *Journal of
+Emerging Market Finance* (SAGE), *Journal of International Financial
+Management & Accounting* (Wiley), and *Borsa Istanbul Review*; see
+`SUBMISSION_LOG.md` for the full history.
 
 ## License
 
