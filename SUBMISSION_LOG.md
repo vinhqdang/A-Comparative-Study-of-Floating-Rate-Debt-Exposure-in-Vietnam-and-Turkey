@@ -107,3 +107,40 @@ discretion rather than leave them open. Results:
 
 Recompiled clean (pdflatex/bibtex/pdflatex/pdflatex, zero errors, zero
 undefined references) at 50 pages.
+
+## 2026-09-03 (Springer LaTeX template)
+
+Caught that the manuscript was still using a plain `article` class carried
+over from the International Journal of Central Banking conversion --
+nobody had switched it to Springer's own template when retargeting to
+Empirical Economics, despite the journal's submission guidelines
+explicitly recommending it. User supplied the official Springer Nature
+template package (sn-jnl.cls, December 2024 version) directly. Converted:
+
+- Vendored `sn-jnl.cls` and `sn-basic.bst` (the author-year reference
+  style: confirmed against an independent citation-style reference --
+  "Author F (Year) Title. Journal Vol:pages" with parenthetical
+  "(Author Year)" in-text citations -- matching Empirical Economics'
+  actual house style) into `paper/tex/`.
+- `\documentclass[referee,pdflatex,sn-basic]{sn-jnl}`; the `referee`
+  option gives proper double-spacing natively, replacing the manual
+  `setspace`/`\doublespacing` combination.
+- Removed the manuscript's own `natbib` and `hyperref` package loads --
+  both caused "Option clash" errors since sn-jnl loads them internally;
+  `\citet`/`\citep` work unchanged once the class's own copies are used.
+- Moved title/abstract/keywords to the class's own `\title`/`\abstract`/
+  `\keywords` macros (author still omitted, matching the existing
+  title-page.tex split -- confirmed sn-jnl tolerates no `\author` at all).
+  JEL codes appended to `\keywords{}` as plain text after the `\pacs`
+  macro (the template's suggested mechanism) produced a LaTeX error
+  unrelated to the JEL content itself.
+- Reordered the back matter to match the template's own structure exactly
+  (`\backmatter` -> Statements and Declarations -> `\begin{appendices}`
+  proofs `\end{appendices}` -> `\bibliography{}`), which had been in the
+  wrong order (appendix before declarations) under the old setup.
+- Updated README's build instructions accordingly.
+
+Verified full compile (pdflatex/bibtex/pdflatex/pdflatex) with zero
+errors and zero undefined references at 54 pages, and visually confirmed
+the rendered title page, citation format and a table page match genuine
+Springer house style.

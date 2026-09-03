@@ -1,18 +1,13 @@
-\documentclass[12pt]{article}
+\documentclass[referee,pdflatex,sn-basic]{sn-jnl}
 
-\usepackage[letterpaper,margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{setspace}
-\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{mathtools}
 \usepackage{longtable,array,multirow,booktabs}
-\usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
-\usepackage[round,authoryear]{natbib}
+\usepackage{setspace}
 \usepackage{amsthm}
+\usepackage[title]{appendix}
 
-\doublespacing
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.07}
@@ -34,22 +29,16 @@
 
 \setcounter{secnumdepth}{3}
 
+%% Author information is on the separate title page, per this journal's
+%% requested submission structure (title page + manuscript as separate files).
+
+\begin{document}
+
 \title{What Financial Statements Can and Cannot Reveal About Monetary
 Transmission to Corporate Balance Sheets: Evidence from T\"{u}rkiye and
 Vietnam}
 
-%% Author information is on the separate title page, per this journal's
-%% requested submission structure (title page + manuscript as separate files).
-\author{}
-\date{}
-
-\begin{document}
-
-\maketitle
-\thispagestyle{empty}
-
-\begin{abstract}
-\noindent Firms holding floating-rate debt bear the brunt of monetary
+\abstract{Firms holding floating-rate debt bear the brunt of monetary
 tightening---a finding built almost entirely on supervisory credit
 registries. Most emerging markets have none; they have published financial
 statements. Can these substitute? We develop a measurement framework in
@@ -77,16 +66,13 @@ tightening doses from 2.5 to 36.0 percentage points, the change in implied
 borrowing cost tracks dose closely ($r=0.995$, read qualitatively given
 five points) while the exposure-by-dose interaction remains null on
 interest coverage and profitability ($p=0.84$, $p=0.41$). The contractual
-object these designs require is absent from the accounting record.
-\end{abstract}
+object these designs require is absent from the accounting record.}
 
-\noindent\textbf{JEL classification:} E52, G32, M41, C23
+\keywords{monetary transmission, corporate default, measurement error,
+inflation accounting, emerging markets, financial statements; JEL
+classification: E52, G32, M41, C23}
 
-\noindent\textbf{Keywords:} monetary transmission, corporate default,
-measurement error, inflation accounting, emerging markets, financial
-statements
-
-\clearpage
+\maketitle
 
 \section{Introduction}
 \label{sec:intro}
@@ -1819,7 +1805,31 @@ independent of what a reader concludes about the exposure-measurement question
 above, and applicable well beyond the two countries and the specific channel
 studied here.
 
-\appendix
+\backmatter
+
+\section*{Statements and Declarations}
+
+\noindent\textbf{Competing Interests.} The author declares no competing
+interests.
+
+\noindent\textbf{Funding.} This research received no specific grant from any
+funding agency in the public, commercial, or not-for-profit sectors.
+
+\noindent\textbf{Data and code availability.} The data and code that support
+the findings of this study are available in a public replication repository,
+cited here in masked form pending acceptance: \emph{[repository link
+redacted for review; will be provided on acceptance or to editors/reviewers
+on request]}.
+
+\noindent\textbf{Declaration of generative AI and AI-assisted technologies
+in the manuscript preparation process.} During the preparation of this work
+the author used generative AI tools to support the writing of the
+manuscript. The author reviewed, revised and rewrote all AI-assisted content
+as necessary and takes full responsibility for the content of the published
+article.
+
+\begin{appendices}
+
 \section{Proofs}
 \label{app:proofs}
 
@@ -1876,30 +1886,8 @@ $\alpha_i$ cannot absorb it because it is zero before $t_0$ and non-zero after.
 Immediate from $X^{*}=\psi_tX$, $Z^{*}=\psi_tZ$ and $D^{*}=D$.
 \end{proof}
 
-\section*{Statements and Declarations}
+\end{appendices}
 
-\noindent\textbf{Competing Interests.} The author declares no competing
-interests.
-
-\noindent\textbf{Funding.} This research received no specific grant from any
-funding agency in the public, commercial, or not-for-profit sectors.
-
-\noindent\textbf{Data and code availability.} The data and code that support
-the findings of this study are available in a public replication repository,
-cited here in masked form pending acceptance: \emph{[repository link
-redacted for review; will be provided on acceptance or to editors/reviewers
-on request]}.
-
-\noindent\textbf{Declaration of generative AI and AI-assisted technologies
-in the manuscript preparation process.} During the preparation of this work
-the author used generative AI tools to support the writing of the
-manuscript. The author reviewed, revised and rewrote all AI-assisted content
-as necessary and takes full responsibility for the content of the published
-article.
-
-\begin{singlespace}
-\bibliographystyle{plainnat}
 \bibliography{refs}
-\end{singlespace}
 
 \end{document}

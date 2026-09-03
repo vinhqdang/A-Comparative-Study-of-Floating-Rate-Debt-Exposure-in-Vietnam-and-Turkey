@@ -48,17 +48,17 @@ pdflatex manuscript.tex
 pdflatex manuscript.tex
 ```
 
-Requires a standard TeX Live installation with `natbib`, `amsthm`, `amssymb`,
-`setspace`, `booktabs` and `graphicx` (no journal-specific class file; the
-target journal specifies no mandatory LaTeX template, and accepts Word files
-too). The manuscript is double-spaced throughout except references,
-footnotes and table/figure content, which are single-spaced. Author
-information is kept on a separate `title-page.tex`/`.pdf`, per the target
-journal's requested submission structure (its review is single-blind, so
-this split is a filing convention rather than an anonymisation requirement);
-the manuscript's own "Statements and Declarations" section (competing
-interests, funding, data/code availability, generative AI) duplicates the
-title page's declarations, as the journal's author guidelines require both.
+Requires `sn-jnl.cls` and `sn-basic.bst` (vendored in `paper/tex/`, from
+Springer Nature's official LaTeX article template, `sn-basic` reference
+style, `referee` class option for double-spacing) plus a standard TeX Live
+installation with `amsthm`, `amssymb`, `setspace`, `booktabs`, `graphicx`
+and the `appendix` package. Author information is kept on a separate
+`title-page.tex`/`.pdf`, per the target journal's requested submission
+structure (its review is single-blind, so this split is a filing convention
+rather than an anonymisation requirement); the manuscript's own "Statements
+and Declarations" section (competing interests, funding, data/code
+availability, generative AI) duplicates the title page's declarations, as
+the journal's author guidelines require both.
 
 ## Submission status
 
