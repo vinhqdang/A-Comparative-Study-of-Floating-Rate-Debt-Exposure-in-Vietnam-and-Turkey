@@ -24,3 +24,41 @@ commit messages; append an entry here whenever submission status changes.
   reference list; reverted margins from 0.8in back to a standard 1in, since
   International Journal of Central Banking's 40-page cap no longer applies;
   updated title page and cover letter accordingly. Not yet submitted.
+
+## 2026-09-03 (later)
+
+- Acted on the review committee's P1 findings (see
+  `results/review-2026-09-03/editorial-decision.md`), all confirmed
+  high-confidence and actionable regardless of venue:
+  - Retitled the paper "...Evidence from Türkiye and Vietnam" (was
+    "...A Five-Country Emerging-Market Test") and reframed the
+    introduction, abstract, cover letter and README so the three-country
+    extension is presented as corroborating the price result's external
+    validity only, not as a fifth independent test of the exposure claim
+    (which its shorter, uncross-validated panels cannot support).
+  - Reframed the Contribution section honestly as formalising a limitation
+    the field's own practice already reveals it suspected, rather than
+    discovering it, citing two real disclosure-based papers that answer a
+    related question where registry/disclosure data exists (Faulkender
+    2005; Chava and Purnanandam 2007) to make the contrast concrete.
+  - Added explicit text disentangling the two distinct failure modes in
+    the exposure section (regression attenuation for the estimated
+    theta-hat vs. construct-invalidity for the balance-sheet proxies),
+    since Corollary cor:uninformative was previously read as licensing
+    conclusions about both.
+  - Added five real, individually verified citations: Blume (1971),
+    Vasicek (1973), Shanken (1992) and Ang, Liu and Schwarz (2020) connect
+    Proposition prop:decomp to the beta-shrinkage literature in empirical
+    asset pricing; Cronbach (1951) sources the psychometric reliability
+    threshold cited in Remark rem:test. One citation's DOI could not be
+    verified from any source and was omitted rather than guessed.
+  - Recompiled clean (pdflatex/bibtex/pdflatex/pdflatex, zero errors, zero
+    undefined references) at 47 pages; title page and cover letter also
+    recompiled clean.
+- Not acted on: P2 (practitioner-facing "Implications for Practice"
+  rewrite -- lower priority for this venue) and P3 items (folding
+  Propositions 1-4 into compact text, a credit-quality-residualized
+  robustness check, verifying structural-precondition comparability across
+  the three extension countries) -- the review itself flags these as
+  requiring the author's own judgement, not a unilateral fix.
+- Still not submitted to Empirical Economics.

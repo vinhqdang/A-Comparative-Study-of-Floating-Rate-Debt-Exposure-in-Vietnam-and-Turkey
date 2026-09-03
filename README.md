@@ -1,13 +1,16 @@
 # What Financial Statements Can and Cannot Reveal About Monetary Transmission to Corporate Balance Sheets
 
-A five-country emerging-market test of whether published financial statements can
-substitute for supervisory credit-registry data when studying how monetary
-tightening transmits to corporate balance sheets. The literature on floating-rate
-debt exposure rests almost entirely on registry data unavailable in most emerging
-markets; this paper develops a measurement framework in which exposure is
-estimated rather than observed, and tests it on harmonised panels of listed
-non-financial firms in Türkiye, Vietnam, Poland, Israel and South Korea
-(2010–2025, 2021–2025 for the latter three).
+A test of whether published financial statements can substitute for supervisory
+credit-registry data when studying how monetary tightening transmits to
+corporate balance sheets. The literature on floating-rate debt exposure rests
+almost entirely on registry data unavailable in most emerging markets; this
+paper develops a measurement framework in which exposure is estimated rather
+than observed, and tests it on decade-long harmonised panels of listed
+non-financial firms in Türkiye and Vietnam (2010–2025), the two countries
+whose panel history is long enough to identify both the price result and the
+exposure null. A shorter-panel extension to three further markets (Poland,
+Israel and South Korea, 2021–2025) corroborates the price result's external
+validity across a wider range of tightening severity.
 
 The price of corporate debt proves recoverable from statements alone. Firm-level
 exposure to repricing does not: split-half reliability of the estimated exposure
