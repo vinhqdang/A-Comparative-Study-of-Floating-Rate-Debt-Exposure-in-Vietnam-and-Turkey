@@ -332,7 +332,7 @@ Submission version
   versions named one author. Dang is first and corresponding author.
 
 Before pressing submit
-0. Fill in the author contributions on the title page. Both authors must have read and
+0. Both authors must have read and
    approved the paper; confirm the second author has no competing interests or funding.
 1. Read the whole paper; the AI statement says the authors reviewed and edited it.
 2. Build with `AI_TOOL="name and version" sh paper/tex/make_upload.sh`.
