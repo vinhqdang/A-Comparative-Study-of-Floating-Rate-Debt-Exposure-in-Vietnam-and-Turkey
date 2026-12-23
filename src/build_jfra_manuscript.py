@@ -106,9 +106,9 @@ def add_page_number_footer(doc: Document) -> None:
         run._r.append(fld_end)
 
 
-def add_rich_runs(p, text: str, font_size: int = 12) -> None:
+def add_rich_runs(p, text: str, font_size: int = 12, bold: bool = False, italic: bool = False) -> None:
     """
-    Lightweight inline markup parser:
+    Recursive inline markup parser supporting nested bold/italic/sub/sup:
       **bold**  -> bold
       *italic*  -> italic
       _{sub}    -> subscript
@@ -119,21 +119,29 @@ def add_rich_runs(p, text: str, font_size: int = 12) -> None:
         if not tok:
             continue
         if tok.startswith("**") and tok.endswith("**"):
-            r = p.add_run(tok[2:-2])
-            r.bold = True
+            add_rich_runs(p, tok[2:-2], font_size=font_size, bold=True, italic=italic)
         elif tok.startswith("*") and tok.endswith("*"):
-            r = p.add_run(tok[1:-1])
-            r.italic = True
+            add_rich_runs(p, tok[1:-1], font_size=font_size, bold=bold, italic=True)
         elif tok.startswith("_{") and tok.endswith("}"):
             r = p.add_run(tok[2:-1])
+            r.bold = bold
+            r.italic = italic
             r.font.subscript = True
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(font_size)
         elif tok.startswith("^{") and tok.endswith("}"):
             r = p.add_run(tok[2:-1])
+            r.bold = bold
+            r.italic = italic
             r.font.superscript = True
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(font_size)
         else:
             r = p.add_run(tok)
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(font_size)
+            r.bold = bold
+            r.italic = italic
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(font_size)
 
 
 def add_para(
@@ -442,19 +450,19 @@ def build_main_manuscript() -> dict[str, int]:
 
     abstract_items = [
         (
-            "**Purpose** – Under IAS 29, firms in hyperinflationary economies restate comparative figures into current-period purchasing power. Databases that retain the latest version of each year therefore join years stated in different price levels without disclosure. This paper develops a data-only test to detect and correct mixed measuring units and quantifies their impact on financial reporting analysis."
+            "**Purpose** – Under IAS 29, firms in hyperinflationary economies restate comparative figures into current-period purchasing power. Databases retaining the latest version of each year therefore splice different price levels without disclosure. This paper develops a data-only method to detect and correct mixed units and quantifies their impact on financial reporting analysis."
         ),
         (
-            "**Design/methodology/approach** – Using the cash-flow identity that opening cash equals prior-year closing cash, the paper identifies measuring-unit shifts from published consumer price index ratios across 585 Turkish listed non-financial firms (2015–2025), validates units against corporate filings and a second vendor, and tests external validity in Argentina (IAS 29), Poland (placebo) and Vietnam (low-inflation benchmark)."
+            "**Design/methodology/approach** – Using the cash-flow identity that opening cash equals prior closing cash, we identify measuring-unit shifts from published consumer price index ratios across 585 Turkish listed non-financial firms (2015–2025), validate units against filings and a second vendor, test external validity in Argentina (IAS 29) and Poland (placebo), and use Vietnam as a low-inflation borrowing-cost benchmark."
         ),
         (
-            "**Findings** – Cash roll-forward ratios equal 1 for 96–98% of Turkish firms in 2017–2021, whereas 88% match published price-index ratios in 2022 (versus ~2% by chance). Own-year CPI deflation indicates median real debt rose 34% in 2022, when in consistent units it fell 11%. Borrowing-cost increases (2022–2024) are understated by 31%. Fixed-effects regressions remain robust unless treatment correlates with restatement (bias up to 0.46 log points)."
+            "**Findings** – Cash roll-forward ratios equal 1 for 96–98% of Turkish firms in 2017–2021, whereas 88% match published price-index ratios in 2022 (versus ~2% by chance). Own-year CPI deflation implies median real debt rose 34% in 2022, when in consistent units it fell 11%. Borrowing-cost increases (2022–2024) are understated by 31%. Fixed-effects regressions remain robust unless treatment correlates with restatement (bias up to 0.46 log points)."
         ),
         (
-            "**Practical implications** – Researchers, analysts, auditors and data vendors should run the cash roll-forward test, log download vintages, convert units before deflating and report unit-bias diagnostics."
+            "**Practical implications** – Researchers, analysts and data vendors should run the cash test, log download vintages, convert units before deflating and report unit-bias diagnostics."
         ),
         (
-            "**Originality/value** – This is the first empirical study to document, decode and correct undisclosed mixed purchasing-power units created by IAS 29 comparative restatements in corporate financial databases."
+            "**Originality/value** – To the author's knowledge, this is the first empirical study to document, decode and correct undisclosed mixed purchasing-power units created by IAS 29 comparatives in corporate databases."
         ),
         (
             "**Keywords** – Inflation accounting, IAS 29, Financial reporting comparability, Corporate databases, Emerging markets, Türkiye"
@@ -483,7 +491,7 @@ def build_main_manuscript() -> dict[str, int]:
     )
     add_para(
         doc,
-        "Turkish listed companies first applied IAS 29 (locally TMS 29) for periods ending on or after 31 December 2023, including 2022 comparatives (Public Oversight, Accounting and Auditing Standards Authority (KGK), 2023). Immediately thereafter, the Central Bank of the Republic of Türkiye raised its policy rate from 9% at end-2022 to 50% in March 2024. Researchers, analysts and credit officers downloading corporate panels to study this episode receive undisclosed mixed price levels.",
+        "Turkish listed companies first applied IAS 29 (locally TMS 29) for periods ending on or after 31 December 2023, including the restated 2022 comparative column (Public Oversight, Accounting and Auditing Standards Authority (KGK), 2023). This period overlaps directly with the monetary-tightening episode that researchers and analysts most wish to study: beginning in mid-2023, the Central Bank of the Republic of Türkiye raised its policy rate from 9% at end-2022 to 50% in March 2024. Researchers, analysts and credit officers downloading corporate panels to study this episode receive undisclosed mixed price levels.",
     )
     add_para(
         doc,
@@ -495,7 +503,7 @@ def build_main_manuscript() -> dict[str, int]:
     )
     add_para(
         doc,
-        "Third, we document two related financial-statement hazards: a major Turkish vendor's \"financial expenses\" line averages 1.8–3.2 times standalone interest expense and reacts to exchange-rate depreciation, and ten-year annual statements are too noisy to classify firms by floating-rate debt exposure. The mixed-unit mechanism is general: it recurs in Argentina (Yahoo Finance), is absent in Poland (placebo) and will arise wherever jurisdictions enter or exit hyperinflationary reporting. Section 2 reviews related literature; Section 3 develops the methodology; Section 4 describes the data; Section 5 presents empirical evidence; Section 6 measures consequences; Section 7 examines bundled expenses and exposure noise; Section 8 outlines practical protocols for researchers, practitioners, vendors and standard-setters, discusses limitations and concludes.",
+        "Third, we document two related financial-statement hazards: a major Turkish vendor's \"financial expenses\" line has a median of 1.8 to 3.2 times standalone interest expense and reacts to exchange-rate depreciation, and ten-year annual statements are too noisy to classify firms by floating-rate debt exposure. The mixed-unit mechanism is general: it recurs in Argentina (Yahoo Finance), is absent in Poland (placebo) and will arise wherever jurisdictions enter or exit hyperinflationary reporting. Section 2 reviews related literature; Section 3 develops the methodology; Section 4 describes the data; Section 5 presents empirical evidence; Section 6 measures consequences; Section 7 examines bundled expenses and exposure noise; Section 8 outlines practical protocols for researchers, practitioners, vendors and standard-setters, discusses limitations and concludes.",
     )
 
     # Section 2: Literature review
@@ -508,13 +516,17 @@ def build_main_manuscript() -> dict[str, int]:
     )
     add_para(
         doc,
-        "Those studies compare adjusted and unadjusted figures for the same firm-period. We address a distinct comparability breakdown grounded in the IASB's *Conceptual Framework for Financial Reporting*, which defines comparability as the qualitative characteristic enabling users to identify similarities in, and differences among, items both across entities and across reporting periods. IAS 29 achieves single-report comparability by restating prior-year comparatives into current purchasing power, yet when an accounting information system splices successive restated columns into one longitudinal panel, inter-temporal and cross-sectional comparability break down simultaneously. Comprehensive December 2026 searches [1] found technical guidance on restating IAS 29 comparatives, but no empirical study of how restated comparatives enter commercial research databases or bias empirical accounting research.",
+        "Those studies compare adjusted and unadjusted figures for the same firm-period. We address a distinct comparability breakdown grounded in the IASB's *Conceptual Framework for Financial Reporting*, which defines comparability as the qualitative characteristic enabling users to identify similarities in, and differences among, items both across entities and across reporting periods. IAS 29 achieves single-report comparability by restating prior-year comparatives into current purchasing power, yet when an accounting information system splices successive restated columns into one longitudinal panel, inter-temporal and cross-sectional comparability break down simultaneously. Searches of Crossref and the web in December 2026 [1] found technical guidance on restating IAS 29 comparatives, but no empirical study of how restated comparatives enter commercial research databases or bias empirical accounting research.",
     )
 
     add_h2(doc, "2.2 Database integrity, reporting vintages and vendor coding")
     add_para(
         doc,
-        "Scrutiny of commercial databases spans CRSP and Compustat (Rosenberg and Houglet, 1974), Thomson Datastream (Ince and Porter, 2006), XBRL-versus-Compustat discrepancies (Chychyla and Kogan, 2015), Orbis sampling protocols (Kalemli-Özcan *et al.*, 2024) and vendor miscoding of IFRS compliance (Alsarghali *et al.*, 2025). Closest in spirit are Ljungqvist *et al.* (2009) on retrospective alterations in analyst recommendations and Croushore and Stark (2001) on macroeconomic data vintages. Crucially, the IAS 29 mixed-unit problem involves no transcription errors: every 2022 value verified against Turkish annual reports agrees to the last lira. The distortion lies purely in combining vintages with different measuring units, so routine filing spot-checks will not expose it.",
+        "Scrutiny of commercial databases spans CRSP and Compustat (Rosenberg and Houglet, 1974), Thomson Datastream (Ince and Porter, 2006), XBRL-versus-Compustat discrepancies (Chychyla and Kogan, 2015), Orbis sampling protocols (Kalemli-Özcan *et al.*, 2024) and vendor miscoding of IFRS compliance (Alsarghali *et al.*, 2025). Closest in spirit are Ljungqvist *et al.* (2009) on retrospective alterations in analyst recommendations and Croushore and Stark (2001) on macroeconomic data vintages.",
+    )
+    add_para(
+        doc,
+        "Crucially, the IAS 29 mixed-unit problem involves no transcription errors: every 2022 value verified against Turkish annual reports agrees with the published filings to their reporting precision (thousands of lira, and millions for Ford Otosan). The distortion lies purely in combining vintages with different measuring units, so routine filing spot-checks will not expose it.",
     )
 
     add_h2(doc, "2.3 Corporate financial statements and monetary transmission")
@@ -637,17 +649,21 @@ def build_main_manuscript() -> dict[str, int]:
     add_marker(doc, "Table I")
     add_para(
         doc,
-        "Thus, 2022 is stored in December 2023 purchasing power, 2023 in December 2024 money, 2024 in December 2025 money and 2025 in March or June 2026 money depending on each firm's latest interim report—so units even differ across restating firms within 2025. Because a June 2026 interim income statement compares only H1 2025 rather than full-year 2025, the brokerage must scale annual columns by CPI itself. Tüpraş confirms this: its database 2025 assets (697.099 billion lira) equal its originally filed December 2025 figure (591.974 billion) times 1.1776 to the last lira, differing marginally from its June 2026 restated filing (697.097 billion). The cash test detects preparer and vendor restatement identically.",
+        "Thus, 2022 is stored in December 2023 purchasing power, 2023 in December 2024 money, 2024 in December 2025 money and 2025 in March or June 2026 money depending on each firm's latest interim report—so units even differ across restating firms within 2025. Because a June 2026 interim income statement compares only H1 2025 rather than full-year 2025, the brokerage must scale annual columns by CPI itself. Tüpraş confirms this: its database 2025 assets (697.099 billion lira) equal its originally filed December 2025 figure (591.974 billion) multiplied by the published index ratio (1.1776), differing marginally from its June 2026 restated filing (697.097 billion). The cash test detects preparer and vendor restatement identically.",
     )
 
     add_h2(doc, "5.2 Reliability and external validation of recovered units")
     add_para(
         doc,
-        "Under the 0.4% rule, 484 of 550 Turkish ratios in 2022 (88.0%) match a permitted CPI ratio (versus 1.5% by chance on [0.5, 4]); tightening four-fold to 0.1% yields 82.7% (chance: 0.4%). Because cumulative Turkish inflation shifted sharply across calendar and interim dates—producing well-separated candidate ratios (2.7067, 1.4438, 1.3089, 1.1776 and 1.1004)—there is virtually no ambiguity between candidate dates. Cumulative decoded shares decline to 69% by 2025 primarily because the recursive decoder halts conservatively after any unmatched year rather than guessing across gaps; unmatched observations include firms with non-December fiscal year-ends, major cash-definition reclassifications or corporate restructurings.",
+        "Under the 0.4% matching rule of Section 3.3, 484 of 550 Turkish ratios in 2022 (88.0%) match a permitted CPI ratio (versus 1.5% expected by chance on [0.5, 4]); tightening four-fold to 0.1% reduces the match rate only to 82.7% (chance: 0.4%). Cumulative decoded shares decline to 69% by 2025 primarily because the recursive decoder halts conservatively after any unmatched year rather than guessing across gaps; unmatched observations include firms with non-December fiscal year-ends.",
     )
     add_para(
         doc,
-        "Two out-of-sample checks validate recovered units using information untouched by the decoder. First, Table II (Panel A) confirms that every 2022 revenue, asset and opening-cash figure checked for Tüpraş, Arçelik, BİM and Ford Otosan matches the 2023 annual report's December 2023-stated comparative column (ratio 1.0000). Second, Table II (Panel B) tests whether cash-recovered units predict brokerage-to-Yahoo *revenue* ratios. Because Yahoo updates only from annual reports, brokerage 2025 revenue should exceed Yahoo's by 10.0% or 17.8%: this holds for 94.0% of restated firms (96.9% of index-scaled firms), with 0.0% matching 1. In 2024, 88.7% of restated firms match at 1.000 across vendors, whereas index-scaled firms exhibit a median ratio of 1.309 (92.3% matching prediction versus 3.8% matching 1).",
+        "Two out-of-sample checks validate recovered units using information untouched by the decoder. First, Table II (Panel A) confirms that every 2022 revenue, asset and opening-cash figure checked for Tüpraş, Arçelik, BİM and Ford Otosan matches the 2023 annual report's December 2023-stated comparative column (ratio 1.0000). Second, Table II (Panel B) tests whether cash-recovered units predict brokerage-to-Yahoo *revenue* ratios. Because Yahoo appears to update only from annual reports whereas the brokerage updates with interim reports, brokerage 2025 revenue should exceed Yahoo's by 10.0% or 17.8%: this holds for 94.0% of restated firms (96.9% of index-scaled firms), with 0.0% matching 1.",
+    )
+    add_para(
+        doc,
+        "The cross-vendor check is informative for 2025 and for index-scaled firms in 2024 (median ratio 1.309; 92.3% matching prediction versus 3.8% matching 1). For restated firms in 2022–2024, both vendors draw from the same report or restate to the same date (88.7% matching at 1.000 in 2024), so agreement there says little. For 2022, the evidence therefore rests on the cash test itself and the company reports.",
     )
     add_marker(doc, "Table II")
 
@@ -669,20 +685,28 @@ def build_main_manuscript() -> dict[str, int]:
     add_h2(doc, "6.1 Firm growth and cross-country level comparisons")
     add_para(
         doc,
-        "Table III and Figure 2 compare median Turkish growth as delivered, deflated by own-year CPI and in consistent units. In 2022, own-year CPI deflation implies median real debt surged 34.3%, when consistent units show an 11.3% contraction; real revenue appears to jump 124.8% versus 22.8%, and real assets 98.1% versus 22.7% (assets also reflect indexed cost). After 2022, disinflation reverses the bias: own-year deflation understates real debt growth (−19.9% versus −10.3% in 2023; −3.6% versus +11.1% in 2025), fabricating a spurious 2022 credit boom and post-2023 slump coinciding with monetary tightening. Mean log gaps between delivered units and calendar-year CPI are 0.43 (2022), 0.33 (2023), 0.27 (2024) and 0.14 (2025), transmitting directly into cross-country comparisons.",
+        "Table III and Figure 2 compare median Turkish growth as delivered, deflated by own-year CPI and in consistent units. In 2022, own-year CPI deflation implies median real debt surged 34.3%, when consistent units show an 11.3% contraction; real revenue appears to jump 124.8% versus 22.8%, and real assets 98.1% versus 22.7% (assets also reflect indexed cost).",
     )
     add_marker(doc, "Table III")
     add_marker(doc, "Figure 2")
+    add_para(
+        doc,
+        "After 2022, disinflation reverses the bias: own-year deflation understates real debt growth (−19.9% versus −10.3% in 2023; −3.6% versus +11.1% in 2025), fabricating a spurious 2022 credit boom and post-2023 slump coinciding with monetary tightening. Mean log gaps between delivered units and calendar-year CPI are 0.43 (2022), 0.33 (2023), 0.27 (2024) and 0.14 (2025), transmitting directly into cross-country comparisons.",
+    )
 
     add_h2(doc, "6.2 Within-country fixed-effects regressions and event studies")
     add_para(
         doc,
-        "Table IV (Panel A) estimates Equation (2) for log debt and log assets over 2017–2025 (Post_{t} = 1 from 2022) to compare delivered and consistent-unit estimators. Across five standardised pre-period characteristics (FX debt exposure, export share, short-term debt share, leverage and size), exact Proposition 2 bias never exceeds 0.011 log points because these traits correlate weakly with restatement status—an empirical fact that must be checked rather than assumed.",
+        "Table IV (Panel A) estimates Equation (2) for log debt and log assets over 2017–2025 (Post_{t} = 1 from 2022) to compare delivered and consistent-unit estimators. Across five standardised pre-period characteristics (FX debt exposure, export share, short-term debt share, leverage and size), exact Proposition 2 bias never exceeds 0.011 log points. None of the qualitative conclusions change, because in this sample these traits correlate only weakly with restatement status—an empirical fact that must be verified rather than assumed.",
     )
     add_marker(doc, "Table IV")
     add_para(
         doc,
-        "Conversely, for the 34 firms remaining nominal in 2022–2023, delivered data show a significant −0.292 log-point drop in total assets (*p* = 0.012) versus −0.080 (*p* = 0.498) in consistent units (pure unit bias −0.213; debt bias −0.209). Panel B's event study shows a −0.636 collapse in 2022 relative to 2021, of which −0.460 log points (72%) is unit bias (−0.349 in 2023), vanishing once vendor scaling starts in 2024 (0.010). Although pre-trends and indexed-cost remeasurement also matter, treating foreign-currency reporting as an event-study treatment mistakes the 2022 unit jump for an abrupt economic shock.",
+        "The final two rows of Panel A show what happens when treatment aligns with restatement. For the 34 firms remaining nominal in 2022–2023, delivered data show a statistically significant −0.292 log-point drop in total assets (*p* = 0.012), whereas consistent units yield −0.080 (*p* = 0.498), revealing a pure unit bias of −0.213 (debt exhibits a similar −0.209 bias, though neither debt estimate is significant).",
+    )
+    add_para(
+        doc,
+        "Panel B disaggregates total assets by year. Delivered data show a sharp −0.636 log-point collapse in 2022 relative to 2021, of which −0.460 log points (72%) is unit bias (and −0.349 in 2023). Once vendor scaling begins in 2024, the unit bias vanishes (0.010). Although pre-trends and indexed-cost remeasurement also contribute, an event study using foreign-currency reporting as treatment would mistake the 2022 unit jump for an abrupt economic shock.",
     )
 
     add_h2(doc, "6.3 Leverage and the measurement-basis break")
@@ -691,14 +715,18 @@ def build_main_manuscript() -> dict[str, int]:
         "Under IAS 29, indexing historical plant and equity raises book assets without changing debt, mechanically lowering book leverage even in consistent units. Median debt-to-assets for restated Turkish firms fell from 0.21 (2021) to 0.15 (2022) and 0.12 (2023); relative to the 34 non-restated firms, the post-2021 decline is 2.8 percentage points (s.e. 2.9), too imprecise to separate accounting remeasurement from real debt erosion. Book leverage across IAS 29 adoption should therefore be treated as a structural series break.",
     )
 
-    add_h2(doc, "6.4 Implied borrowing costs")
+    add_h2(doc, "6.4 Implied borrowing costs and financial ratios")
     add_para(
         doc,
-        "Vietnam (no IAS 29) confirms Equation (3) works well when units are clean: over 2011–2023, median implied borrowing cost correlates at 0.98 with average bank lending rates in levels and 0.87 in annual changes (Figure 3, right). In Türkiye (Table V, Panel A; Figure 3, left), delivered borrowing costs exceed consistent nominal-unit costs (using revenue-aligned Yahoo interest expense) by 5.5 percentage points in 2022 (21.9% versus 16.4%), narrowing to 1.0 point in 2025. Across 287 firms observed in both 2022 and 2024, consistent borrowing costs rise 10.1 points (15.4% to 25.5%) versus 7.0 points delivered (20.5% to 27.5%)—a 31% understatement (28 versus 19 cents per policy-rate point, descriptive given credit controls and currency shifts). Across outlier caps from 50% to none (Panel B), delivered data understate the rise by 29%–42%.",
+        "Vietnam (no IAS 29) confirms Equation (3) works well when units are clean: over 2011–2023, median implied borrowing cost correlates at 0.98 with average bank lending rates in levels and 0.87 in annual changes (Figure 3, right). In Türkiye (Table V, Panel A; Figure 3, left), delivered borrowing costs exceed consistent nominal-unit costs (using revenue-aligned Yahoo interest expense) by 5.5 percentage points in 2022 (21.9% versus 16.4%), narrowing to 1.0 point in 2025.",
     )
     add_para(
         doc,
-        "Proposition 3 generalises immediately beyond borrowing costs to core financial reporting metrics. Same-column ratios—such as operating margin, interest coverage or return on closing assets—are invariant to measuring-unit shifts because *P*_{it} cancels identically between numerator and denominator. By contrast, every standard accounting metric that scales a year-*t* flow by lagged or average stocks—including return on average assets, return on average equity, asset turnover, total accruals scaled by lagged assets and capital-expenditure investment rates—inherits the exact multiplier of Proposition 3. Whenever *k* = *P*_{it}/*P*_{i,t−1} > 1, delivered profitability, turnover and investment rates are artificially inflated, and their subsequent decline as inflation slows mimics an economic slowdown even when underlying real ratios are flat.",
+        "Because the upward error is largest in 2022, delivered data flatten the subsequent tightening cycle. Across 287 firms observed in both 2022 and 2024, consistent borrowing costs rise 10.1 points (15.4% to 25.5%) versus 7.0 points delivered (20.5% to 27.5%)—a 31% understatement (28 versus 19 cents per policy-rate point, descriptive given credit controls and currency shifts). Across outlier caps from 50% to none (Panel B), delivered data understate the rise by 29%–42%.",
+    )
+    add_para(
+        doc,
+        "The same cross-column logic extends to standard accounting ratios. Same-column ratios—such as operating margin, interest coverage or return on closing assets—are invariant because *P*_{it} cancels identically. Ratios dividing a year-*t* flow by a two-year average stock (such as return on average assets or equity) inherit Proposition 3's factor: whenever *k* = *P*_{it}/*P*_{i,t−1} > 1, delivered ratios are magnified in absolute magnitude (upward for profitable firms and more negative for loss-making firms). Ratios dividing by a lagged stock alone scale by the full factor *k*, while balance-sheet accruals and investment measures constructed from changes across columns (*X*_{it} − *X*_{i,t−1}) are distorted in the numerator as well.",
     )
     add_marker(doc, "Figure 3")
     add_marker(doc, "Table V")
@@ -709,14 +737,30 @@ def build_main_manuscript() -> dict[str, int]:
     add_h2(doc, "7.1 Bundled financial expenses are not interest expense")
     add_para(
         doc,
-        "Before 2022, the brokerage database provides only \"financial expenses\", bundling interest with IAS 21 foreign-exchange losses on monetary debt, bank commissions and trade-credit financing. Median financial expenses run 1.77–3.20 times standalone Yahoo interest expense in 2022–2025 (Table VI, Panel A). In Panel B, pre-IAS 29 fixed-effects regressions (2016–2021) show financial expenses/assets rise with lagged net FX debt × lira depreciation (0.221, s.e. 0.037): a firm with 30% net FX debt/assets records 2.6% of assets in extra expenses during a 40% depreciation (comparable to 3.2% median interest/assets). Two qualifications apply: standalone interest also rises with FX debt × depreciation in 2022–2025 (0.130, s.e. 0.054) via higher lira interest on FX loans, and the excess over interest is larger for firms without net FX debt (4.7% versus 1.6% of assets), implicating gross FX losses and fees. Regardless of split, bundled financial expenses must never proxy for interest expense.",
+        "Before 2022, the brokerage database provides only \"financial expenses\", bundling interest with IAS 21 foreign-exchange losses on monetary debt, bank commissions and trade-credit financing. Median financial expenses run 1.77 to 3.20 times standalone Yahoo interest expense in 2022–2025 (Table VI, Panel A).",
+    )
+    add_para(
+        doc,
+        "Panel B tests exchange-rate contamination via two-way fixed-effects regressions. Over 2016–2021 (pre-IAS 29), financial expenses over assets rise with lagged net FX debt interacted with lira depreciation (0.221, s.e. 0.037): a firm with 30% net FX debt over assets records 2.6% of assets in extra expenses during a 40% depreciation year, comparable to 3.2% median standalone interest over assets in 2022–2025.",
+    )
+    add_para(
+        doc,
+        "Two qualifications apply. Standalone interest expense itself rises with FX debt and depreciation in 2022–2025 (0.130, s.e. 0.054) because FX interest costs more in lira, and the excess of financial expenses over interest is larger for firms without net FX debt (4.7% versus 1.6% of assets), implicating gross FX losses, trade-payable financing and fees. Regardless of split, bundled financial expenses must never proxy for interest expense.",
     )
     add_marker(doc, "Table VI")
 
     add_h2(doc, "7.2 Noise limits of annual statements for repricing exposure")
     add_para(
         doc,
-        "Estimating firm-level floating-rate exposure by regressing annual implied borrowing cost on market interest rates (controlling for depreciation) across 502 Vietnamese firms (2012–2022, median 11 years) and 256 Turkish firms (2012–2021, median 10 years, pre-IAS 29) yields mean split-half correlations of just 0.044 (Vietnam) and 0.051 (Türkiye). Simulating *perfectly permanent* exposures with matched sample length, residual variance and cross-sectional dispersion—where estimation noise accounts for roughly 53% of total full-window dispersion in both countries—yields mean split-half correlations of 0.079 (95% range: 0.003–0.151) in Vietnam and 0.062 (−0.024–0.137) in Türkiye, fully encompassing the observed values. Analogous to classic precision limits in equity-beta estimation (Blume, 1971; Vasicek, 1973)—where daily market returns cure noise in a way annual financial statements cannot—ten annual observations cannot separate permanent from transitory exposure. Classifying firms by estimated interest-rate betas from annual accounts is therefore unreliable, and a null finding obtained with such proxies is not evidence that floating-rate exposure is economically irrelevant; identifying repricing exposure reliably requires loan-level credit registries or mandatory IFRS 7 interest-rate-risk footnote disclosures.",
+        "Because annual statements rarely disclose floating-rate debt shares, researchers sometimes estimate firm-level interest-rate betas by regressing annual implied borrowing cost on market rates (controlling for depreciation). Testing this across 502 Vietnamese firms (2012–2022, median 11 years) and 256 Turkish firms (2012–2021, median 10 years, pre-IAS 29) yields mean split-half correlations of just 0.044 (Vietnam) and 0.051 (Türkiye).",
+    )
+    add_para(
+        doc,
+        "Low reliability does not prove that true exposure is unstable. Simulating *perfectly permanent* exposures with matched sample length, residual variance and cross-sectional dispersion—where estimation noise accounts for roughly 53% of full-window dispersion in both countries—yields mean split-half correlations of 0.079 (95% range: 0.003–0.151) in Vietnam and 0.062 (−0.024–0.137) in Türkiye, fully encompassing the observed values.",
+    )
+    add_para(
+        doc,
+        "Analogous to classic precision limits in equity-beta estimation (Blume, 1971; Vasicek, 1973)—where daily market returns cure noise in a way annual accounts cannot—ten annual observations cannot distinguish permanent from transitory exposure. Classifying firms by estimated interest-rate betas from annual accounts is therefore unreliable, and a null result is uninformative; measuring repricing exposure reliably requires loan-level credit registries or IFRS 7 interest-rate-risk disclosures.",
     )
 
     # Section 8: Practical implications, limitations and conclusion
@@ -740,7 +784,7 @@ def build_main_manuscript() -> dict[str, int]:
         add_para(doc, s, left_indent=0.25, space_after=3)
     add_para(
         doc,
-        "These findings also carry actionable implications for accounting practice and market infrastructure. For financial analysts, credit-rating agencies and bank credit-scoring teams, automated screening models that pull multi-year ratios from commercial feeds without unit verification will misstate corporate debt growth, profitability and debt-service capacity around hyperinflationary transitions. Point-in-time (as-first-reported) feeds avoid pre-adoption mixed units, yet they cannot eliminate the structural break once subsequent reports appear solely in restated form. Commercial data vendors should therefore publish an explicit \"purchasing-power date\" metadata field alongside reporting currency for every column, and cease applying undocumented blanket CPI scaling to foreign-currency functional reporters. Finally, standard-setters and securities regulators—including the IASB, the IFRS Foundation and national authorities such as KGK—can safeguard digital financial-statement comparability by embedding mandatory XBRL taxonomy attributes that distinguish nominal comparatives from IAS 29 restated comparatives and record each column's exact indexation reference date.",
+        "These findings also carry actionable implications for accounting practice and market infrastructure. For financial analysts, credit-rating agencies and bank credit-scoring teams, automated screening models that pull multi-year ratios from commercial feeds without unit verification will misstate corporate debt growth, profitability and debt-service capacity around hyperinflationary transitions. Point-in-time feeds avoid pre-adoption mixed units, yet they cannot eliminate the break once subsequent reports appear solely in restated form. Commercial data vendors should publish an explicit \"purchasing-power date\" metadata field alongside reporting currency and cease applying undocumented blanket CPI scaling to foreign-currency functional reporters. Finally, standard-setters and regulators (IASB, KGK) can safeguard digital comparability via XBRL tags distinguishing nominal from IAS 29 restated comparatives.",
     )
 
     add_h2(doc, "8.2 Limitations and future research")
@@ -759,7 +803,20 @@ def build_main_manuscript() -> dict[str, int]:
     add_h1(doc, "Endnotes")
     add_para(
         doc,
-        "[1] Crossref and Google Scholar searches (December 2026) combined \"IAS 29\", \"TMS 29\" and \"hyperinflation\" with \"comparatives\", \"database\", \"panel\" and \"purchasing power\" in English and Turkish.",
+        "[1] Searches of Crossref and the web (December 2026) combined \"IAS 29\", \"TMS 29\" and \"hyperinflation\" with \"comparatives\", \"database\", \"panel\" and \"purchasing power\" in English and Turkish.",
+        space_after=6,
+    )
+
+    # Anonymized Statements (AI disclosure & Data Availability without identifying author)
+    add_h1(doc, "Statements and Declarations")
+    add_para(
+        doc,
+        "**Declaration of generative AI and AI-assisted technologies.** During the preparation of this manuscript, generative AI tools were used to support editing and formatting. All empirical analyses, code verification and substantive claims were reviewed and verified by the author, who takes full responsibility for the content of the article.",
+        space_after=4,
+    )
+    add_para(
+        doc,
+        "**Data and code availability.** All replication code and verification datasets are available in a public repository [link redacted for double-anonymous peer review; available to editors and reviewers on request].",
         space_after=6,
     )
 

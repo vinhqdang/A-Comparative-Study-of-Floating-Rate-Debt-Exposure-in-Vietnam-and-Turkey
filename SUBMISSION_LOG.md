@@ -270,19 +270,25 @@ Prepared the complete submission package in `paper/jfra/` via
 `results/units/*.csv`), tailored to *Journal of Financial Reporting and
 Accounting* (JFRA, Emerald Publishing) guidelines:
 
-- **Article type & word count**: Research Paper; 5,207 words of text, appendix
-  and references + 9 exhibits (6 tables, 3 figures × 280 words = 2,520) =
-  **7,727 words total** (utilising 96.6% of the 8,000-word limit, with a safe
-  273-word margin). Expanded discussion covers the IASB Conceptual Framework
-  comparability tension, IAS 29.3/29.34 mechanics, Proposition 3 implications
-  for standard accounting ratios (ROA, ROE, asset turnover, accruals,
-  investment rates), calibrated noise shares in exposure regressions, and
-  institutional recommendations for analysts, data vendors and XBRL
-  standard-setters.
-- **Structured abstract**: 241 words total including mandatory Emerald
+- **Article type & word count**: Research Paper; 5,417 words of text, appendix,
+  statements and references + 9 exhibits (6 tables, 3 figures × 280 words =
+  2,520) = **7,937 words total** (within the 8,000-word limit).
+- **Structured abstract**: 238 words total including mandatory Emerald
   sub-headings (*Purpose*, *Design/methodology/approach*, *Findings*,
   *Practical implications*, *Originality/value*), 6 keywords and paper type
   (within the 250-word limit).
+- **Audit pass fixes**: Corrected CBRT tightening chronology (mid-2023),
+  Endnote 1 search scope (Crossref and web), filing precision (thousands of
+  lira; millions for Ford Otosan), removed overstatements ("virtually no
+  ambiguity", "first empirical study" -> "to the author's knowledge", "Yahoo
+  updates" -> "appears to update", "averages" -> "median", unverified
+  restructuring speculation), restored the 2022–2024 cross-vendor caveat,
+  separated Vietnam's benchmark role in the abstract, corrected Proposition 3
+  generalisation (distinguishing two-year average vs. lagged-stock denominators,
+  numerator distortion in accruals, and magnitude magnification for loss-making
+  firms), fixed nested subscript/superscript rendering in Propositions 2–3,
+  unpacked dense paragraphs for readability, and added an anonymized
+  Statements and Declarations section (AI disclosure & data availability).
 - **Double-anonymous peer review**: Separated into `manuscript_anonymized.docx`,
   `tables.docx` (Tables I–VI in Roman numerals, combining related panels so no
   empirical result is lost), `figures/Figure_1..3.{tif,jpeg}` (300 DPI) +
