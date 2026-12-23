@@ -9,7 +9,8 @@ the price level of each firm-year, and measures what goes wrong when it is
 ignored: growth rates, implied borrowing costs, and regressions whose treatment
 is related to which firms restate.
 
-Sole author: Quang-Vinh Dang (British University Vietnam).
+Authors: Quang-Vinh Dang (British University Vietnam) and Thi-Hong-Hanh Nguyen
+(Banking Academy of Vietnam).
 
 ## Repository structure
 

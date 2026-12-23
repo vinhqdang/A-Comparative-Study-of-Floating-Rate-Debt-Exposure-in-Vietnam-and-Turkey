@@ -323,11 +323,17 @@ Done in `paper/tex/`
 Submission version
 - The opening now starts from the monetary tightening; JEL E52 added.
 - Sections 5-9 were not rewritten. The manuscript, title page and cover letter state
-  that generative AI drafted most of the text, including results and discussion.
+  that generative AI supported code and text, including drafting the results and
+  discussion.
   Springer Nature restricts this, so rejection on that ground is possible.
 - Data and code go in as Online Resource 1; no anonymous link is needed.
 
+- Second author added: Thi-Hong-Hanh Nguyen (Banking Academy of Vietnam). Earlier
+  versions named one author. Dang is first and corresponding author.
+
 Before pressing submit
-1. Read the whole paper; the AI statement says the author reviewed everything.
+0. Fill in the author contributions on the title page. Both authors must have read and
+   approved the paper; confirm the second author has no competing interests or funding.
+1. Read the whole paper; the AI statement says the authors reviewed and edited it.
 2. Build with `AI_TOOL="name and version" sh paper/tex/make_upload.sh`.
 3. Stop if the system asks for a submission payment.

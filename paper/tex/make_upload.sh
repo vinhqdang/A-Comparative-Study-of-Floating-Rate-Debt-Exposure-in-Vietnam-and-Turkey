@@ -38,12 +38,12 @@ Run from this folder, in order:
 `data/filings_check.csv` holds values typed in from company reports, with sources.
 `src/exposure_reliability.py` runs the simulation on floating-rate exposure.
 R
-if grep -rIlE "Vinh|Dang|buv\.edu|rmit|github\.com" "$D/src" "$D/README.md" "$D/results"; then
+if grep -rIlE "Vinh|Dang|buv\.edu|rmit|Hong-Hanh|hvnh|github\.com" "$D/src" "$D/README.md" "$D/results"; then
   echo "identity found in the files above" >&2; exit 1; fi
-if pdftotext paper/tex/upload/manuscript.pdf - 2>/dev/null | grep -E "Vinh|Dang|buv\.edu|British University"; then
+if pdftotext paper/tex/upload/manuscript.pdf - 2>/dev/null | grep -E "Vinh|Dang|buv\.edu|British University|Hong-Hanh|hvnh|Banking Academy"; then
   echo "identity found in the manuscript" >&2; exit 1; fi
 (cd "$T" && zip -qr -9 -X r.zip replication) && mv "$T/r.zip" paper/tex/upload/Online_Resource_1.zip
 rm -rf "$T"
-grep -n "\[tool name" "$W/manuscript.tex" "$W/title-page.tex" | sed 's/^/still to fill in: /' || true
+grep -n "\[tool name\|\[to be completed" "$W/manuscript.tex" "$W/title-page.tex" | sed 's/^/still to fill in: /' || true
 rm -rf "$W"
 ls -la paper/tex/upload
