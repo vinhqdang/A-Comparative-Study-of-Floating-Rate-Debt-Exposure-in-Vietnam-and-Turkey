@@ -178,3 +178,46 @@ Springer house style.
 - Next: re-upload `manuscript.pdf` via Editorial Manager (Submissions
   Sent Back to Author -> Edit Submission -> attach files -> build PDF ->
   approve). Not yet done -- requires the author to log in.
+
+## 2026-12-23 (rejected by Empirical Economics, with reasons)
+
+EMEC-D-26-02164, decision by the editor-in-chief (Bertrand Candelon). Points
+checked with `results/review-2026-12-23/check_editor_points.py` (numbers in
+`output.txt`). DO NOT RESUBMIT the current manuscript: the headline claim is
+not supported.
+
+1. "Mostly transitory" is not established: CORRECT. The decomposition uses
+   half-window correlations but full-window sampling variance; half windows
+   are 2.5x (VN) and 3.1x (TR) noisier. If every firm's exposure were
+   perfectly permanent, the paper's own procedure would give a split-half
+   correlation of 0.082 [0.011, 0.152] in VN and 0.054 [-0.019, 0.130] in TR,
+   against 0.057 and 0.054 observed in the same run. The data cannot tell
+   permanent from transitory exposure. The 86.9%/61.9% transitory shares, the
+   near-zero attenuation factor and "more data cannot cure" all fall. Noise
+   model is iid normal; the size of the gap depends on it, this conclusion
+   did not in the alternatives tried.
+   Also: the random splits interleave the same years, so they could not
+   detect change over time in any case.
+2. Pooled implied-rate interaction (p=0.047) wrongly dismissed as the
+   aggregate result: CORRECT, country-year effects absorb the aggregate. The
+   effect is fragile, though: p=0.94 in logs, p=0.57 with exposure dated 2022
+   (which also changes the sample).
+3. FX/implied-rate effect (-0.108) blamed on restatement: CORRECT that this
+   contradicts the flow-invariance proposition. That regression uses the
+   FX-contaminated vendor field; the clean-source version is -0.025, p=0.23.
+4. ~600 pooled firms vs 2,200+: CORRECT, and worse than stated. Exposure is
+   dated 2021, when the extension data are nearly empty, so the regression
+   holds 522 VN, 49 TR, 37 PL and ZERO Israeli or Korean firms. It is not a
+   five-country test. Dating exposure 2022 gives 1,821 firms in all five.
+5. Dose from 2021, response from 2022: CORRECT. r=0.995 falls to 0.80
+   without Turkiye.
+6. Event studies do not match the four significant coefficients: CORRECT.
+   The tabulated "sharpest case" (TR short-term share on debt growth) has
+   p=0.96 in the main table; TR FX exposure on debt growth is never shown;
+   VN debt growth has no clear pre-trend, contrary to the text.
+7. Limited contribution, strong pass-through assumptions: a judgement, not
+   something to check, but consistent with the September internal review.
+
+Errors added in the September revision, also to correct: the abstract says
+the three extra markets span doses "2.5 to 36.0" (they span 2.5 to 5.0), and
+the Korea caveat treats Korea as part of the pooled regression (it is not).

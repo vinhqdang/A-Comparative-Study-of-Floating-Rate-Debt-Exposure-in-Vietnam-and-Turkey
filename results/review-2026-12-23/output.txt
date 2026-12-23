@@ -1,0 +1,27 @@
+VN: Var(theta_hat)=5.25e-04; with NO true dispersion, noise alone gives 2.72e-04; calibrated permanent variance=2.49e-04
+VN: firms=502  observed rho=0.057  if fully permanent: mean=0.082, 95% range [0.011, 0.152], share of sims <= observed=0.240
+    half-window / full-window sampling variance, median ratio = 2.5
+TR: Var(theta_hat)=1.30e-04; with NO true dispersion, noise alone gives 8.20e-05; calibrated permanent variance=4.83e-05
+TR: firms=269  observed rho=0.054  if fully permanent: mean=0.054, 95% range [-0.019, 0.130], share of sims <= observed=0.510
+    half-window / full-window sampling variance, median ratio = 3.1
+
+firms by country-year:
+ year      2021   2022   2023   2024   2025
+country                                   
+IL         NaN  233.0  243.0  264.0  261.0
+KR         NaN  285.0  283.0  286.0  286.0
+PL        43.0  450.0  424.0  419.0  424.0
+TR        50.0  498.0  508.0  495.0  467.0
+VN       522.0  515.0  527.0  524.0  518.0
+
+exposure dated 2021: firms = {'PL': 37, 'TR': 49, 'VN': 522}
+  implied_rate  firms=  604  exposure x dose = +0.0616 (p=0.047)
+  log_rate      firms=  603  exposure x dose = -0.0043 (p=0.943)
+  icr           firms=  598  exposure x dose = +0.0945 (p=0.840)
+  ebit_margin   firms=  598  exposure x dose = -0.0164 (p=0.414)
+
+exposure dated 2022: firms = {'IL': 197, 'KR': 252, 'PL': 421, 'TR': 459, 'VN': 515}
+  implied_rate  firms= 1821  exposure x dose = +0.0035 (p=0.573)
+  log_rate      firms= 1820  exposure x dose = -0.0060 (p=0.775)
+  icr           firms= 1796  exposure x dose = -0.0364 (p=0.918)
+  ebit_margin   firms= 1798  exposure x dose = +0.0050 (p=0.574)
