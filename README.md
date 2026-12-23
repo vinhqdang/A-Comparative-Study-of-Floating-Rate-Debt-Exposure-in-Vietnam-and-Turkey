@@ -51,16 +51,19 @@ pdflatex manuscript.tex
 pdflatex manuscript.tex
 ```
 
-Requires `sn-jnl.cls` and `sn-basic.bst` (included, from Springer Nature's
-article template) and a standard TeX Live installation. `title-page.tex` and
-`cover-letter.tex` are separate files; the letter has a placeholder for the
-journal name.
+Requires `sn-jnl.cls` and `sn-apacite.bst` (included, from Springer Nature's
+article template), the `apacite` package (`texlive-bibtex-extra`) and a standard
+TeX Live installation. `sh paper/tex/make_upload.sh` builds everything to upload
+into `paper/tex/upload/` (not tracked): the anonymous manuscript and its source,
+title page, cover letter, and an anonymous copy of the replication files.
 
 ## Submission status
 
-Not under submission; no journal chosen yet. The earlier version was rejected
-by *Empirical Economics* (EMEC-D-26-02164) with comments that proved correct, and
-the paper was rebuilt in December 2026 (see `SUBMISSION_LOG.md`). Previously desk-rejected by *International
+Being prepared for *Eurasian Economic Review* (Springer); not yet submitted.
+`paper/jfra/` holds an unused package for another journal. The earlier version was
+rejected by *Empirical Economics* (EMEC-D-26-02164) with comments that proved
+correct, and the paper was rebuilt in December 2026 (see `SUBMISSION_LOG.md`).
+Previously desk-rejected by *International
 Journal of Central Banking*, *Journal of Emerging Market Finance* (SAGE),
 *Journal of International Financial Management & Accounting* (Wiley), and
 *Borsa Istanbul Review*.

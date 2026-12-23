@@ -301,3 +301,29 @@ Accounting* (JFRA, Emerald Publishing) guidelines:
   included).
 - Ready for ScholarOne upload to JFRA.
 
+
+## 2026-12-23 (prepared for *Eurasian Economic Review*, Springer)
+
+Target changed from JFRA: Emerald does not allow text drafted with generative AI.
+`paper/jfra/` is kept but must not be submitted while this paper is under review
+elsewhere; its AI statement also understates how AI was used.
+
+Journal: SCImago 2025 Q1 (Economics, Econometrics and Finance, misc.). Its
+submission guidelines (read 2026-12-23) mention no submission fee. No charge when
+published by subscription. Stop if the system asks for a payment.
+
+Done in `paper/tex/`
+- Manuscript anonymised; funding and competing interests moved to the title page.
+- Use of generative AI described in Section 3, as the guidelines ask.
+- APA references with full DOI links; missing DOI added (Chava and Purnanandam).
+- Text corrected: the policy rate began to rise in mid-2023, not after 2023 accounts.
+- Cover letter rewritten around monetary tightening.
+- `make_upload.sh` builds the upload files and an anonymous replication archive.
+
+Still to do before submitting
+1. Rewrite the results and discussion (Sections 5-9) personally, using
+   `paper/tex/OUTLINE.md`. Springer Nature does not permit these to be written by AI.
+2. Fill in the tool name and version, and check that the AI statement is true of the
+   final text (manuscript and title page).
+3. Upload `replication-anonymous.zip` to an anonymous repository and fill in the link.
+4. Run `make_upload.sh` again; it lists anything still blank.

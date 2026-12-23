@@ -1,4 +1,4 @@
-\documentclass[referee,pdflatex,sn-basic]{sn-jnl}
+\documentclass[referee,pdflatex,sn-apa]{sn-jnl}
 
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -36,11 +36,6 @@
 
 \title{Which Year's Money? Mixed Price Levels in Firm Databases under Inflation
 Accounting}
-
-\author*[1]{\fnm{Quang-Vinh} \sur{Dang}}\email{vinh.dq4@buv.edu.vn}
-
-\affil*[1]{\orgname{British University Vietnam}, \orgaddress{\city{Hung
-Yen}, \country{Vietnam}}}
 
 \abstract{Under inflation accounting, a firm restates last year's figures in
 this year's money. A database that keeps the latest version of each year
@@ -86,9 +81,9 @@ currency is the dollar or the euro do not restate at all, so units also differ
 between firms within the same year.
 
 Turkish listed firms began to apply the rule in their accounts for 2023
-\citep{kgk2023}. The years that followed are the ones researchers most want to
-study: the central bank raised its policy rate from 9\% at the end of 2022 to
-50\% in March 2024. Anyone who downloads firm data to study that episode receives
+\citep{kgk2023}. The same period is the one researchers most want to study: the
+central bank began to raise its policy rate in the middle of 2023, from 8.5\% to
+50\% by March 2024. Anyone who downloads firm data to study that episode receives
 mixed units.
 
 This paper makes three contributions. The first is a test that needs no access to
@@ -328,6 +323,18 @@ revenue and interest do not have this problem to the same degree. We therefore
 rely mainly on debt and revenue when we measure growth.
 \end{remark}
 
+\subsection{Use of generative AI}
+\label{sec:ai}
+
+%% TO COMPLETE: tool name and version. TO CONFIRM: every statement is true of the
+%% version submitted.
+A large language model ([tool name and version]) was used as an assistant
+throughout this study: to write and run the analysis code, to search the
+literature, and to draft and edit text. The author set the research question,
+reviewed the code, the results and the text, and takes full responsibility for
+them. No figure was produced by an image-generating tool; all figures are plotted
+from the data by code.
+
 \section{Data}
 \label{sec:data}
 
@@ -370,10 +377,10 @@ to 98\% of firms. This is what ordinary accounts should show. We have not traced
 \begin{figure}[htbp]
 \begin{singlespace}
 \centering
-\includegraphics[width=\textwidth]{figs/units_rollforward.pdf}
+\includegraphics[width=\textwidth]{figs/Fig1.pdf}
 \caption{Opening cash divided by the previous year's closing cash, Turkish listed
 non-financial firms. Dashed lines mark 1 and ratios of published consumer price
-indices. A few firm-years outside the plotted range are omitted.}
+indices. A few firm-years outside the plotted range are omitted}
 \label{fig:roll}
 \end{singlespace}
 \end{figure}
@@ -530,9 +537,9 @@ move from historical to indexed cost.
 \begin{figure}[htbp]
 \begin{singlespace}
 \centering
-\includegraphics[width=\textwidth]{figs/units_growth.pdf}
+\includegraphics[width=\textwidth]{figs/Fig2.pdf}
 \caption{Median real growth when each year is deflated by its own price index and
-when the recovered unit is used.}
+when the recovered unit is used}
 \label{fig:growth}
 \end{singlespace}
 \end{figure}
@@ -639,10 +646,10 @@ no restatement, shows that it works. Between 2011 and 2023 the median implied co
 \begin{figure}[htbp]
 \begin{singlespace}
 \centering
-\includegraphics[width=\textwidth]{figs/units_borrowing.pdf}
+\includegraphics[width=\textwidth]{figs/Fig3.pdf}
 \caption{Median implied borrowing cost. Left: T\"{u}rkiye, delivered and in
 consistent units, with the average policy rate. Right: Vietnam, with the average
-bank lending rate, which is available to 2023.}
+bank lending rate, which is available to 2023}
 \label{fig:cost}
 \end{singlespace}
 \end{figure}
@@ -847,29 +854,11 @@ each column.
 
 \backmatter
 
-\section*{Statements and Declarations}
+\section*{Data availability}
 
-\noindent\textbf{Competing Interests.} The author declares no competing
-interests.
-
-\noindent\textbf{Funding.} This research received no specific grant from any
-funding agency in the public, commercial, or not-for-profit sectors.
-
-\noindent\textbf{Ethics approval.} Not applicable. The study uses published company
-accounts and official statistics.
-
-\noindent\textbf{Data and code availability.} The data and code that support
-the findings of this study are available in a public replication repository,
-cited here in masked form pending acceptance: \emph{[repository link
-redacted for review; will be provided on acceptance or to editors/reviewers
-on request]}.
-
-\noindent\textbf{Declaration of generative AI and AI-assisted technologies
-in the manuscript preparation process.} During the preparation of this work
-the author used generative AI tools to support the writing of the
-manuscript. The author reviewed, revised and rewrote all AI-assisted content
-as necessary and takes full responsibility for the content of the published
-article.
+The data and code that support the findings of this study are available to
+reviewers in an anonymised repository: [anonymised link]. A public link will replace
+it on acceptance.
 
 \begin{appendices}
 
