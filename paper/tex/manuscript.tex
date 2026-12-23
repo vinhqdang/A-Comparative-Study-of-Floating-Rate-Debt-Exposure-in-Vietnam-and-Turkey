@@ -32,6 +32,9 @@
 \begin{tabular}{@{}c@{}}\resizebox{\textwidth}{!}{\usebox{\tabsave}}\end{tabular}}
 \newcommand{\plaintab}[1]{{\small\input{tables/#1}}}
 
+%% Filled in by make_upload.sh (AI_TOOL=...).
+\newcommand{\aitool}{[tool name and version]}
+
 \begin{document}
 
 \title{Which Year's Money? Mixed Price Levels in Firm Databases under Inflation
@@ -48,22 +51,30 @@ in T\"{u}rkiye the ratio is one for at least 96\% of firms in every year from
 0.4\%, against about 2\% expected by chance, and the most common value is 2.707.
 Values checked against company reports agree exactly, and the recovered units predict differences in revenue between two data vendors. The same pattern appears in Argentina and
 not in Poland. The consequences are large in levels. Deflating by each year's own
-price index suggests that the median firm's real debt rose 34\% in 2022; in consistent units it fell 11\%. The rise in borrowing costs between 2022 and 2024 is understated by about 30\%. Regressions with fixed effects are barely
+price index suggests that the median firm's real debt rose 34\% in 2022; in consistent units it fell 11\%. The rise in borrowing costs during the monetary tightening of 2022 to 2024 is understated by about 30\%. Regressions with fixed effects are barely
 affected for common firm characteristics, but are badly distorted when treatment
 is related to which firms restate. A short set of checks and corrections is
 provided.}
 
-\keywords{inflation accounting, IAS 29, firm-level data, data quality,
-difference-in-differences, T\"{u}rkiye}
+\keywords{inflation accounting, IAS 29, firm-level data,
+monetary transmission, difference-in-differences, T\"{u}rkiye}
 
-\pacs[JEL Classification]{C81, C23, M41, G32, E31}
+\pacs[JEL Classification]{C81, C23, E52, G32, M41}
 
 \maketitle
 
 \section{Introduction}
 \label{sec:intro}
 
-In a commercial database, the revenue of the Turkish refiner T\"{u}pra\c{s} is
+How much of a monetary tightening reaches firms is usually judged from firm accounts:
+what firms pay on their debt, how much they borrow and how fast they grow. In
+T\"{u}rkiye, where the policy rate rose from 8.5\% in the middle of 2023 to 50\% by
+March 2024, those accounts can mislead. In widely used data, the rise in the median
+firm's borrowing cost between 2022 and 2024 is understated by about 30\%, and real debt
+that fell in 2022 appears to have grown strongly. The reason is that the years in the
+data are not stated in the same money.
+
+One firm shows the problem. In a commercial database, the revenue of the Turkish refiner T\"{u}pra\c{s} is
 152 billion lira in 2021 and 917 billion in 2022. Part of that increase is
 inflation and part is higher oil prices. Another part is neither. The 2021 figure
 is stated in 2021 money, and the 2022 figure is stated in the money of December
@@ -81,9 +92,7 @@ currency is the dollar or the euro do not restate at all, so units also differ
 between firms within the same year.
 
 Turkish listed firms began to apply the rule in their accounts for 2023
-\citep{kgk2023}. The same period is the one researchers most want to study: the
-central bank began to raise its policy rate in the middle of 2023, from 8.5\% to
-50\% by March 2024. Anyone who downloads firm data to study that episode receives
+\citep{kgk2023}. The tightening began in the same year. Anyone who downloads firm data to study that episode receives
 mixed units.
 
 This paper makes three contributions. The first is a test that needs no access to
@@ -326,14 +335,12 @@ rely mainly on debt and revenue when we measure growth.
 \subsection{Use of generative AI}
 \label{sec:ai}
 
-%% TO COMPLETE: tool name and version. TO CONFIRM: every statement is true of the
-%% version submitted.
-A large language model ([tool name and version]) was used as an assistant
-throughout this study: to write and run the analysis code, to search the
-literature, and to draft and edit text. The author set the research question,
-reviewed the code, the results and the text, and takes full responsibility for
-them. No figure was produced by an image-generating tool; all figures are plotted
-from the data by code.
+A large language model (\aitool) was used throughout this study: to
+write and run the analysis code, to search the literature, and to draft and edit the
+text. The drafting covers most of the manuscript, including the presentation and
+discussion of the results. The author directed the work, reviewed the code, the results
+and the text, and takes full responsibility for them. The figures are plotted from the
+data by code; no image-generating tool was used.
 
 \section{Data}
 \label{sec:data}
@@ -856,9 +863,9 @@ each column.
 
 \section*{Data availability}
 
-The data and code that support the findings of this study are available to
-reviewers in an anonymised repository: [anonymised link]. A public link will replace
-it on acceptance.
+The data and code that support the findings of this study are provided as
+supplementary material (Online Resource 1). A public repository link will be added on
+acceptance.
 
 \begin{appendices}
 

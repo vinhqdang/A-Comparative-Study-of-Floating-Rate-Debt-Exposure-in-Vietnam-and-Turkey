@@ -320,10 +320,14 @@ Done in `paper/tex/`
 - Cover letter rewritten around monetary tightening.
 - `make_upload.sh` builds the upload files and an anonymous replication archive.
 
-Still to do before submitting
-1. Rewrite the results and discussion (Sections 5-9) personally, using
-   `paper/tex/OUTLINE.md`. Springer Nature does not permit these to be written by AI.
-2. Fill in the tool name and version, and check that the AI statement is true of the
-   final text (manuscript and title page).
-3. Upload `replication-anonymous.zip` to an anonymous repository and fill in the link.
-4. Run `make_upload.sh` again; it lists anything still blank.
+Submission version
+- The opening now starts from the monetary tightening; JEL E52 added.
+- Sections 5-9 were not rewritten. The manuscript, title page and cover letter state
+  that generative AI drafted most of the text, including results and discussion.
+  Springer Nature restricts this, so rejection on that ground is possible.
+- Data and code go in as Online Resource 1; no anonymous link is needed.
+
+Before pressing submit
+1. Read the whole paper; the AI statement says the author reviewed everything.
+2. Build with `AI_TOOL="name and version" sh paper/tex/make_upload.sh`.
+3. Stop if the system asks for a submission payment.
