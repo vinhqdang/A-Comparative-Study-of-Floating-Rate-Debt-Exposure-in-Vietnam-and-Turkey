@@ -5,6 +5,9 @@
 \usepackage{parskip}
 \usepackage[hidelinks]{hyperref}
 
+%% Fill in once a journal is chosen.
+\newcommand{\journal}{[Journal]}
+
 \signature{Quang-Vinh Dang}
 \address{Quang-Vinh Dang\\
 British University Vietnam\\
@@ -13,112 +16,34 @@ Hung Yen, Vietnam\\
 
 \begin{document}
 
-\begin{letter}{The Editor\\ \emph{Empirical Economics}}
+\begin{letter}{The Editor\\ \emph{\journal}}
 
 \opening{Dear Editor,}
 
-I am pleased to submit for your consideration the manuscript entitled
-\textbf{``What Financial Statements Can and Cannot Reveal About Monetary
-Transmission to Corporate Balance Sheets: Evidence from T\"{u}rkiye and
-Vietnam''} for publication in \emph{Empirical Economics}.
+Please consider the manuscript \textbf{``Which Year's Money? Mixed Price Levels in
+Firm Databases under Inflation Accounting''} for publication in \emph{\journal}.
 
-\textbf{Motivation.} A productive literature shows that firms holding
-floating-rate debt bear the brunt of monetary tightening. It rests almost
-entirely on supervisory credit registries that record contract-level repricing
-terms. Most emerging markets have no such registry available to researchers;
-what they have is published financial statements. This paper asks, formally
-and empirically, whether the accounting record can substitute---and it
-matters, because the answer determines how far this literature can travel
-across the many emerging markets that will never have registry access.
+Under IAS 29, a firm in a hyperinflationary economy restates last year's figures
+in this year's money. A database that keeps the latest version of each year
+therefore joins years stated at different price levels. The paper shows that this
+happens in Turkish and Argentine firm data, and how to detect and correct it
+without access to the original filings.
 
-The paper takes as its point of departure a recent contribution to
-\emph{Borsa Istanbul Review} by \c{S}eng\"ul and \c{C}inko (2026, 26(4),
-100837), which uses Turkish administrative data and a Double Machine Learning
-design to identify heterogeneous effects of the June 2023 tightening. My aim
-is complementary rather than critical: I ask what becomes possible, and what
-does not, when the administrative layer they exploit is unavailable, using
-their setting as one of five countries and their substantive question as the
-target.
+The test uses one accounting identity: opening cash in one year is closing cash in
+the year before. Where the unit changes, the ratio of the two equals a ratio of
+published price indices. In Turkish data for 2022, 88\% of ratios match such a
+value to within 0.4\%, against about 2\% expected by chance. The recovered units
+also predict revenue differences between two data vendors.
 
-\textbf{What the paper does.} I develop a measurement framework in which
-exposure is estimated rather than observed, deriving seven propositions, and
-take their predictions to decade-long harmonised panels of listed
-non-financial firms in T\"{u}rkiye and Vietnam (2010--2025), which alone
-establish both the price result and the exposure null---a natural contrast
-in dose (T\"{u}rkiye tightened from 9\% to a true peak of 50\% while Vietnam
-tightened mildly and reversed within a year) with the decade of history a
-pre-trend test requires. I then extend the price result specifically---not
-the exposure claim, which the shorter panels available cannot
-independently test---to three further markets spanning a wider range of
-tightening severity, as a check on external validity.
+The consequences are large for levels, growth rates and borrowing costs. Deflating
+in the usual way, the median Turkish firm's real debt appears to rise by 34\% in
+2022, when in consistent units it fell by 11\%. Regressions with firm and year
+effects are mostly robust, and I show exactly when they are not. The paper ends
+with a short list of checks for users of such data.
 
-The contributions are of three kinds:
-
-\begin{enumerate}
-\item \textbf{A validated price measure, confirmed across five countries.} A
-simple implied borrowing cost recovers each central bank's policy path without
-being calibrated to it, peaking in T\"{u}rkiye in 2024 at 31.2\% as policy
-peaks at 50\%. Pooling all five countries, the change in this measure tracks
-policy tightening dose closely---a pattern I read qualitatively rather than
-as a precise estimate, given how few countries that is---and median interest
-coverage falls in every single country.
-
-\item \textbf{A data hazard bearing on exchange-rate measurement in emerging
-markets.} A widely used Turkish vendor field bundles foreign-exchange
-revaluation into interest expense, so measures built on it peak in the lira
-crises of 2018 and 2021 rather than at the policy peak. Separately, and more
-consequentially, T\"{u}rkiye's inflation-accounting restatement from 2022
-indexes non-monetary assets while leaving monetary debt nominal; because the
-factor depends on asset vintage, the distortion enters a
-difference-in-differences as an exposure-by-post interaction that fixed
-effects cannot absorb.
-
-\item \textbf{A transferable diagnostic.} I show that the split-half
-correlation of independently estimated exposures \emph{is} the attenuation
-factor, not merely a diagnostic correlated with it, and that decomposing the
-variance separates imprecision from impermanence. In my data, conventional
-standard errors implied reliabilities of 0.664--0.923 where the split-half
-estimate of the permanent component was under 6\%.
-\end{enumerate}
-
-\textbf{On the central result.} The paper reports that no firm-level exposure
-gradient survives once contaminated outcomes are removed and the pre-period is
-long enough to test parallel trends. Vietnam's split-half reliability is the
-primary evidence for this; T\"{u}rkiye's matching estimate is corroborating
-rather than independent, since it draws on interest-expense history the
-paper separately shows is partly FX-contaminated, and the three-country
-extension corroborates the null under a cruder proxy without repeating the
-decade-long identification test. I recognise that null findings warrant
-scrutiny, and the manuscript addresses this directly: three significant
-results appeared during the analysis and each is shown to be an
-artefact---small-sample noise, accounting restatement, and pre-existing
-trend---by diagnostics a conventional specification would not have run.
-
-\textbf{Fit with the journal.} The paper's substance is an applied
-econometrics contribution as much as an emerging-markets one: a formal
-measurement-error framework (generated-regressor attenuation, split-half
-reliability as the identified attenuation factor rather than a mere
-diagnostic, and a hyperinflation-accounting confound in difference-in-
-differences designs), demonstrated and stress-tested on real harmonised
-panel data rather than derived in the abstract. I want to be direct about
-what is and is not new here: that a firm's floating-rate exposure is hard to
-recover without registry or disclosure data is not itself a novel claim---it
-is consistent with the field's own revealed practice, and with a
-disclosure-based literature (Faulkender, 2005; Chava and Purnanandam, 2007)
-that answers a related question only where the relevant disclosure exists.
-What I believe is new is a formal account of exactly how and why the
-estimation fails when it does not, three testable propositions (split-half
-reliability as the attenuation factor, a permanent/transitory/sampling
-decomposition, and the inflation-restatement confound) that any paper facing
-the same problem can apply directly, and I believe this combination is
-squarely within \emph{Empirical Economics}'s scope.
-
-\textbf{Declarations.} This manuscript is original, has not been published
-previously, and is not under consideration for publication elsewhere. There
-are no competing interests to declare and the research received no specific
-funding. I am the sole author.
-
-Thank you for considering this submission.
+The manuscript is original, has not been published, and is not under consideration
+elsewhere. I am the sole author and have no competing interests. The research
+received no specific funding.
 
 \closing{Yours sincerely,}
 

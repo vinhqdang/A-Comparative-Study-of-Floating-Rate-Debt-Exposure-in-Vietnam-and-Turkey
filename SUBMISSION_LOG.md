@@ -221,3 +221,44 @@ not supported.
 Errors added in the September revision, also to correct: the abstract says
 the three extra markets span doses "2.5 to 36.0" (they span 2.5 to 5.0), and
 the Korea caveat treats Korea as part of the pooled regression (it is not).
+
+## 2026-12-23 (paper rebuilt around the inflation-accounting problem)
+
+New title: "Which Year's Money? Mixed Price Levels in Firm Databases under
+Inflation Accounting". 30 pages, was 54. No journal chosen yet. The old text is
+in git at ca7c5b2; old scripts and results are kept but no longer used, except
+`split_half.py` and `exposure.py`.
+
+Main results
+- Cash test: opening cash over last year's closing cash is 1 for 96-98% of
+  Turkish firms in 2017-2021; in 2022, 88% match a published CPI ratio within
+  0.4% (chance: 1.5%). This gives the price level of each firm-year.
+- Database values for 2022 equal the company reports for four large firms
+  (`data/filings_check.csv`).
+- 2022 median real debt: +34% if deflated the usual way, -11% in consistent units.
+- The 2022-24 rise in borrowing cost is understated by 29-42% depending on how
+  high rates are cut (31% in the main version).
+- Fixed-effects regressions: bias 0.011 or less for ordinary firm
+  characteristics, up to 0.46 when treatment is related to who restates.
+- Same pattern in Argentina, none in Poland.
+
+Corrections to earlier statements
+- "Flow ratios are immune to restatement" is wrong when debt is averaged over
+  two years.
+- "Exchange losses explain the vendor's financial-expense line" is only partly
+  right: the line rises with FX debt when the lira falls, but the gap to
+  interest expense is not larger for firms with FX debt.
+- The exposure section now says only that annual data are too noisy to tell.
+  The simulation was rerun with Turkey ending in 2021 (before restated units)
+  and moved to `src/exposure_reliability.py`.
+- The brokerage scales foreign-currency firms itself; this is not an accounting
+  rule (Pegasus: 410.2bn filed, 483.0bn in the database).
+
+An independent check of all numbers and code was done before this entry; its
+findings are included above. Weak points a referee may raise: only five firms
+checked against reports; one brokerage and one aggregator, no Compustat or
+Orbis; 12-31% of firm-years undecoded; 34 never-restated firms.
+
+Before submitting: choose a journal (no APC, no submission fee, Q1/Q2, checked
+on the journal's own page), put its name in `cover-letter.tex`, check its
+abstract limit (now about 230 words) and add the repository link.

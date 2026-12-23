@@ -2,8 +2,7 @@
 
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{mathtools}
-\usepackage{longtable,array,multirow,booktabs}
+\usepackage{array,booktabs}
 \usepackage{setspace}
 \usepackage{amsthm}
 \usepackage[title]{appendix}
@@ -15,1800 +14,836 @@
 
 \theoremstyle{plain}
 \newtheorem{proposition}{Proposition}
-\newtheorem{corollary}[proposition]{Corollary}
 \theoremstyle{definition}
-\newtheorem{assumption}{Assumption}
 \newtheorem{remark}{Remark}
-
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\Corr}{\operatorname{Corr}}
-\newcommand{\plim}{\operatorname*{plim}}
-\newcommand{\one}{\mathbf{1}}
 
 \setcounter{secnumdepth}{3}
 
-%% Author information is on the separate title page, per this journal's
-%% requested submission structure (title page + manuscript as separate files).
+%% Exhibits: src/units.py -> src/analysis_units.py -> src/tables_units.py and
+%% src/figures_units.py. No number inside a table or figure is typed by hand.
+%% The class puts every table in threeparttable, which takes over tabular to
+%% measure it. Scale the original tabular inside an outer one it can measure.
+\let\origtabular\tabular
+\let\endorigtabular\endtabular
+\newsavebox{\tabsave}
+\newcommand{\widetab}[1]{%
+\begingroup\let\tabular\origtabular\let\endtabular\endorigtabular
+\global\setbox\tabsave=\hbox{\input{tables/#1}\unskip}\endgroup
+\begin{tabular}{@{}c@{}}\resizebox{\textwidth}{!}{\usebox{\tabsave}}\end{tabular}}
+\newcommand{\plaintab}[1]{{\small\input{tables/#1}}}
 
 \begin{document}
 
-\title{What Financial Statements Can and Cannot Reveal About Monetary
-Transmission to Corporate Balance Sheets: Evidence from T\"{u}rkiye and
-Vietnam}
+\title{Which Year's Money? Mixed Price Levels in Firm Databases under Inflation
+Accounting}
 
 \author*[1]{\fnm{Quang-Vinh} \sur{Dang}}\email{vinh.dq4@buv.edu.vn}
 
 \affil*[1]{\orgname{British University Vietnam}, \orgaddress{\city{Hung
 Yen}, \country{Vietnam}}}
 
-\abstract{Firms holding floating-rate debt bear the brunt of monetary
-tightening---a finding built almost entirely on supervisory credit
-registries. Most emerging markets have none; they have published financial
-statements. Can these substitute? We develop a measurement framework in
-which exposure is estimated rather than observed, and test its predictions
-on decade-long harmonised panels of listed non-financial firms in
-T\"{u}rkiye and Vietnam (2010--2025), two markets that share the structural
-features making a floating-rate channel plausible---bank-dominated
-corporate finance, thin bond markets, heavy reliance on short-maturity
-credit---and diverge sharply in monetary experience: T\"{u}rkiye tightened
-from 9.0\% to a true peak of 50\%, Vietnam by 1.5 points before reversing
-within a year. The price of corporate debt proves recoverable: a simple
-implied borrowing cost tracks each country's policy path, with pass-through
-of roughly one-third in T\"{u}rkiye and median interest coverage halving.
-Exposure does not. Vietnam's split-half reliability---the paper's primary
-evidence, drawn from an interest-expense series we can validate throughout
-its history---is $+0.054$, indistinguishable from zero; T\"{u}rkiye's
-matching estimate ($+0.045$) points the same way but is corroborating
-rather than primary, since it necessarily draws on a history we separately
-show is partly FX-contaminated. Both imply an attenuation factor of
-essentially zero, and T\"{u}rkiye's inflation-accounting restatement
-separately enters as an exposure-by-post interaction fixed effects cannot
-absorb. Extending the price result---not the exposure claim, which the
-two-country design alone establishes---to three further markets spanning
-tightening doses from 2.5 to 36.0 percentage points, the change in implied
-borrowing cost tracks dose closely ($r=0.995$, read qualitatively given
-five points) while the exposure-by-dose interaction remains null on
-interest coverage and profitability ($p=0.84$, $p=0.41$). The contractual
-object these designs require is absent from the accounting record.}
+\abstract{Under inflation accounting, a firm restates last year's figures in
+this year's money. A database that keeps the latest version of each year
+therefore joins years stated at different price levels, usually without saying
+so. This paper shows how to detect the problem from the data alone. Opening cash
+in one year should equal closing cash in the year before; where the unit changes,
+their ratio is a ratio of published price indices. For listed non-financial firms
+in T\"{u}rkiye the ratio is one for at least 96\% of firms in every year from
+2017 to 2021. In 2022, 88\% of ratios match a published index ratio to within
+0.4\%, against about 2\% expected by chance, and the most common value is 2.707.
+Values checked against company reports agree exactly, and the recovered units predict differences in revenue between two data vendors. The same pattern appears in Argentina and
+not in Poland. The consequences are large in levels. Deflating by each year's own
+price index suggests that the median firm's real debt rose 34\% in 2022; in consistent units it fell 11\%. The rise in borrowing costs between 2022 and 2024 is understated by about 30\%. Regressions with fixed effects are barely
+affected for common firm characteristics, but are badly distorted when treatment
+is related to which firms restate. A short set of checks and corrections is
+provided.}
 
-\keywords{monetary transmission, corporate default, measurement error,
-inflation accounting, emerging markets, financial statements; JEL
-classification: E52, G32, M41, C23}
+\keywords{inflation accounting, IAS 29, firm-level data, data quality,
+difference-in-differences, T\"{u}rkiye}
+
+\pacs[JEL Classification]{C81, C23, M41, G32, E31}
 
 \maketitle
 
 \section{Introduction}
 \label{sec:intro}
 
+In a commercial database, the revenue of the Turkish refiner T\"{u}pra\c{s} is
+152 billion lira in 2021 and 917 billion in 2022. Part of that increase is
+inflation and part is higher oil prices. Another part is neither. The 2021 figure
+is stated in 2021 money, and the 2022 figure is stated in the money of December
+2023. Nothing in the database says so.
 
-A firm that borrows at a floating rate feels a policy tightening within weeks.
-A firm that borrowed long and fixed does not feel it until it refinances. This
-asymmetry is simple, intuitive, and has become the organising principle of a
-productive literature on how monetary policy reaches the corporate sector.
-\citet{ippolito2018} identify a \emph{floating rate channel} in matched
-loan-level records, showing that firms with unhedged floating-rate bank debt cut
-investment and employment more sharply after tightening. \citet{sengul2026},
-studying the June 2023 policy reversal in T\"{u}rkiye, apply a two-part Double
-Machine Learning design to a large administrative dataset and find that while
-the average effect is modest, sensitivity concentrates in firms with weak
-internal risk ratings, low liquidity and high exposure shares, with exporters
-and manufacturers relatively insulated.
+The main cause is an accounting rule working as intended. International Accounting
+Standard 29 requires a firm whose functional currency is hyperinflationary to
+state its accounts in the purchasing power of the balance-sheet date. The rule
+covers the prior-year column as well, which is restated so that the two columns
+in one report can be compared \citep{ias29}. Each year is therefore published at
+least twice, at two price levels. A database that stores the latest version of
+each year ends up with 2022 in the money of 2023, 2023 in the money of 2024, and
+so on, next to earlier years in ordinary nominal money. Firms whose functional
+currency is the dollar or the euro do not restate at all, so units also differ
+between firms within the same year.
 
-What these studies share is not merely a question but an input: a credit
-registry recording, loan by loan, whether the contract reprices. Such registries
-exist in relatively few jurisdictions and are available to researchers in fewer
-still. What almost every market does have is a body of audited, published
-financial statements. The question this paper takes seriously---and, we argue,
-the field has not asked carefully enough---is whether that accounting record can
-stand in for the registry.
+Turkish listed firms began to apply the rule in their accounts for 2023
+\citep{kgk2023}. The years that followed are the ones researchers most want to
+study: the central bank raised its policy rate from 9\% at the end of 2022 to
+50\% in March 2024. Anyone who downloads firm data to study that episode receives
+mixed units.
 
-The stakes are practical. If statements suffice, the literature's geographic
-reach expands by an order of magnitude. If they do not, then a body of work is
-being built on designs that cannot deliver what they promise, and it is worth
-establishing precisely where the failure occurs and what remains possible.
+This paper makes three contributions. The first is a test that needs no access to
+the original filings. Cash is a monetary item. In ordinary accounts, opening cash
+in one year equals closing cash in the previous year. When the two columns are in
+different units, the ratio of the two equals a ratio of price indices, and those
+are published. The test therefore does more than signal a problem. It identifies
+the date whose money each firm-year is stated in, so that the data can be
+converted. For 2022, 88\% of the ratios we can compute match an index ratio to
+within 0.4\%; we would expect about 2\% to do so by chance.
 
-\subsection{Approach}
+The second contribution is to measure how much this matters, and the answer
+depends on the question asked. Levels and growth rates are badly affected.
+Following the usual practice of deflating each year by its own price index, the
+median firm's real debt appears to rise by 34\% in 2022. In consistent units it falls by 11\%. Cross-sectional regressions with firm and year effects are much
+more robust than one might fear. We show that the bias equals the coefficient
+from regressing the log price level of the data on the treatment, and for five
+common firm characteristics it is about 0.01 or less. When treatment is related
+to which firms restate, however, the bias is as large as 0.46 log points in a
+single year. Ratios are safe when both parts come from the same column. Ratios
+that combine two columns are not, and this includes the usual measure of
+borrowing cost, which divides interest by average debt.
 
-We proceed in two stages. Section~\ref{sec:framework} develops a measurement
-framework in which the exposure variable is \emph{estimated} rather than
-observed, and derives what that implies for the difference-in-differences
-estimand. The framework delivers four propositions, each of which generates a
-sharp, falsifiable prediction about statistics we can compute. Sections
-\ref{sec:setting}--\ref{sec:robust} take those predictions to data.
+The third contribution concerns two related traps for studies of monetary
+transmission. The only long interest series offered by a widely used Turkish
+source is a line called ``financial expenses''. It is typically about two to three times as large as interest expense, and it rises with foreign-currency debt when the
+lira falls. We also ask whether annual statements can reveal which firms have
+floating-rate debt. We find that they are too noisy to say.
 
-The empirical design is comparative and, where the data permit, decade-long.
-Vietnam and T\"{u}rkiye anchor the study: they share the structural features
-that make the floating-rate channel plausible---bank-dominated corporate
-finance, thin corporate bond markets, heavy reliance on short-maturity credit,
-substantial listed non-financial sectors---and diverge sharply in monetary
-experience. T\"{u}rkiye executed one of the decade's most severe tightenings,
-from 9.0\% to 50\%, under inflation exceeding 60\%; Vietnam tightened
-modestly in late 2022 and reversed within a year. Both countries carry the
-history needed to test the identifying assumption directly, back to 2010--11.
+The problem is not specific to T\"{u}rkiye. We find the same pattern in Argentina
+in a different vendor's data, and no sign of it in Poland, where the rule does not
+apply. It will also reappear whenever another country enters or leaves
+hyperinflationary status.
 
-The two-country design is the paper's evidentiary core: it alone establishes
-both the price result and the exposure null, on decade-long panels with a
-testable pre-trend and an inflation-accounting stress test. A two-point
-contrast, however sharp, is still only two points for the \emph{price}
-result specifically, and a referee is right to ask whether it travels. We
-therefore extend that one result---the price of debt tracking policy
-dose---to three further emerging markets---Poland, Israel and South
-Korea---spanning tightening doses of 5.0, 4.65 and 2.5 percentage points and
-chosen, among a broader set of markets assembled during scoping, for the
-largest and most reliable firm counts.\footnote{A broader set of markets was
-assembled on the same basis during scoping; four further countries were not
-carried into the reported five-country test, for reasons given in
-Section~\ref{sec:dataonly}.}
-Across the five countries the change in
-implied borrowing cost correlates with tightening dose at $r=0.995$
-(Section~\ref{sec:dose}), corroborating the two-country price result, and
-the pooled exposure-by-dose interaction is null on distress and
-profitability outcomes regardless of how severely a country tightened,
-consistent with---but not an independent test of---the two-country
-exposure null: the three extension countries' panels are too short
-(2021--2025) to support the split-half reliability exercise that identifies
-the exposure claim in the first place, so this extension corroborates
-external validity of the price result and is consistent with, rather than
-adding a fifth independent instance of, the exposure finding.
-
-This dose gradient is the paper's instrument throughout. It imposes a
-discipline a single-country study cannot: a measurement strategy that works
-should register a stronger response where tightening was more severe, in
-proportion. A method that fails to register the gradient, or that finds a
-firm-level exposure effect that itself fails to scale with dose, has failed a
-test it would never have faced with one country alone.
-
-We are conscious that five countries is not many, and Section~\ref{sec:dose}
-returns to this directly: with so few points a very high correlation is not, on
-its own, strong statistical evidence, and we read it qualitatively rather than
-as a precisely estimated slope.
-
-Our diagnostic standard throughout is \emph{validation against an external
-benchmark}. We do not ask whether a measure is statistically well behaved; we
-ask whether it recovers something independently known. For the price of debt,
-the benchmark is the published policy path. For exposure, it is the firm's own
-subsequent change in borrowing cost. For the panel, it is an independent
-commercial rendering of the same filings.
-
-\subsection{What we find}
-
-The constructive half of the answer concerns the \emph{price} of corporate debt.
-A firm's implied borrowing cost---interest expense divided by average
-debt---aggregates to a series reproducing each central bank's policy path
-without being shown it. The Turkish series peaks in 2024, the year policy peaks;
-the Vietnamese series traces the 2011 inflation crisis, the long easing through
-2015, and the 2023 tightening. This establishes that ordinary filings carry a
-legible signal of monetary transmission.
-
-Two results follow. We quantify pass-through: a 41.0 percentage point Turkish
-policy move---from the 9.0\% low point at end-2022 to the true 2024 peak of
-50\%, sustained March through November before a December cut to
-47.5\%---produces a 13.4 point move in realised borrowing costs, roughly a
-third, while median interest coverage halves from 3.36 to 1.66.
-Section~\ref{sec:framework} shows how to read that number structurally as an
-effective repricing share. Second, the same diagnostic exposes a data hazard: a
-widely used Turkish vendor field labelled \emph{Financial Expenses} bundles
-foreign-exchange revaluation with interest, running roughly two and a half
-times the true figure, so measures built on it peak in the lira crises of
-2018 and 2021 rather than at the 2024 policy peak.
-
-The cautionary half concerns \emph{exposure}, and here theory and evidence
-coincide exactly. Proposition~\ref{prop:atten} shows that using an estimated
-exposure attenuates the estimand by the reliability ratio $\lambda$.
-Proposition~\ref{prop:split} shows $\lambda$ is identified by the split-half
-correlation of independently estimated exposures. We measure that correlation at
-$+0.045$ in T\"{u}rkiye and $+0.054$ in Vietnam, implying
-$\hat{\lambda}\approx 0$: the estimand is attenuated to zero regardless of the
-true effect, and a null is therefore uninformative about the underlying
-parameter. Proposition~\ref{prop:feas} derives the panel length required for
-feasible estimation and shows annual accounting data falls short by roughly an
-order of magnitude. Proposition~\ref{prop:r2} derives the in-sample fit expected
-under the null, $k/(T-1)\approx0.50$, against observed medians of $0.66$ in
-Vietnam and $0.71$ in T\"{u}rkiye---not an exact match, but the same order of
-magnitude as chance, which is the point: a two-parameter fit on five annual
-observations looks moderately good whether or not the relationship is real.
-
-Layered on top is a problem specific to high-inflation settings.
-Proposition~\ref{prop:restate} shows that when non-monetary assets are restated
-by a vintage-dependent factor while monetary debt is not, the distortion enters
-as an exposure-by-post interaction that two-way fixed effects cannot absorb.
-Proposition~\ref{prop:flow} shows that ratios of two flows escape it. We
-demonstrate the former empirically: a standard specification returns highly
-significant wrong-signed coefficients on a monotonically growing post-treatment
-path.
-
-Null results invite the suspicion of low power. We address it directly in
-Section~\ref{sec:conclusion}, after the robustness checks that ground the
-argument have been reported: over the analysis three separate significant
-results appeared, each was caught by a diagnostic a conventional specification
-would not have run, and each was shown to be an artefact rather than a
-treatment effect.
-
-\subsection{Contribution}
-
-We are not the first to ask what a firm's fixed-floating debt mix can be made
-to reveal. Where disclosure permits it, it already has been: \citet{faulkender2005}
-and \citet{chavapurnanandam2007} study the determinants of the
-floating-to-fixed rate structure of US corporate debt, drawing on a
-disclosure environment where the mix is reported rather than inferred. Our
-markets do not offer that disclosure (Section~\ref{sec:exposure}), which is
-precisely why the question here is not which firms choose more floating-rate
-debt but whether the floating share can be recovered at all once it is not
-disclosed. Our contribution is accordingly not to discover that this is
-hard---the field's own practice, confined to registry-equipped or
-disclosure-rich settings, already reveals that belief---but to formalise
-\emph{how badly}, and by what precise mechanism, a plausible estimation
-strategy fails when neither registry nor disclosure is available, and to
-supply the diagnostics that make that failure visible before publication
-rather than after.
-
-To the transmission literature we delimit where statement-based designs can
-substitute for registry data, and supply a validated price measure that
-survives. To empirical work on T\"{u}rkiye we document two hazards---one in a
-vendor field, one in the accounting standard---threatening a broad class of
-post-2022 studies. To research on Vietnam we introduce a firm-level statement
-panel not previously used for such questions. Methodologically, we offer
-split-half reliability and first-stage prediction as cheap, decisive tests that
-any paper using an estimated firm characteristic as a regressor should report,
-and we give them a formal justification.
+Section~\ref{sec:lit} relates the paper to earlier work.
+Section~\ref{sec:method} explains how mixed units arise and how to detect them.
+Section~\ref{sec:data} describes the data and Section~\ref{sec:evidence} the
+evidence. Section~\ref{sec:conseq} measures the consequences.
+Section~\ref{sec:hazard} covers the financial-expense line and the limits of
+annual statements. Section~\ref{sec:practice} gives practical guidance and
+discusses limitations, and Section~\ref{sec:conclusion} concludes.
 
 \section{Related literature}
 \label{sec:lit}
 
+\subsection{Accounting under inflation}
 
-\subsection{Firm heterogeneity in monetary transmission}
+Research on inflation-adjusted accounts has mainly asked whether they are useful
+to investors. \citet{gordon2001} compares historical-cost, price-level and
+replacement-cost figures in Mexico, \citet{barniv1999} studies earnings during
+hyperinflation, and \citet{davisfriday2005} follow the valuation of book value,
+earnings and cash flows through the Mexican crisis. \citet{chamisa2007} surveys
+the use of IAS 29 statements by analysts in Zimbabwe.
+\citet{konchitchki2011} shows that ignoring inflation matters for performance and
+stock prices even when inflation is moderate. For T\"{u}rkiye,
+\citet{sacan2024} links inflation to the financial ratios of listed
+manufacturers.
 
-That monetary policy affects firms unequally is long established.
-\citet{gertler1994} documented that small manufacturing firms bear a
-disproportionate share of the adjustment following tightening, and
-\citet{bernanke1995} formalised the credit channel through which balance-sheet
-strength mediates the response. \citet{kashyap2000} established the bank lending
-channel using cross-sectional variation in bank liquidity.
+These papers compare adjusted with unadjusted figures for the same firm and
+period. Our question is different: what happens when a database places both kinds
+of figure in one time series? In our searches of Crossref and the web we found
+accounting guidance on restating prior-year figures, but no study of how the
+restated figures enter research databases.\footnote{Searches were run in December
+2026 and combined ``IAS 29'', ``TMS 29'' or ``hyperinflation'' with
+``comparatives'', ``database'', ``panel'' and ``purchasing power'', in English and
+Turkish.}
 
-The modern literature has sharpened the relevant margin. \citet{ottonello2020}
-show that firms with low default risk respond \emph{most} to monetary shocks,
-because they face flatter marginal cost curves for external finance.
-\citet{cloyne2023} find that younger firms without dividend payments drive the
-investment response. \citet{ozdagli2018} shows that financial frictions shape
-the stock price reaction to policy, and \citet{greenwald2019} identifies an
-interest coverage channel operating through debt covenants---directly relevant
-to our outcome set, since coverage is one of the few distress measures that
-survives Proposition~\ref{prop:flow}. \citet{jeenas2019} shows that firms with
-less liquid balance sheets cut investment more sharply after a monetary
-contraction because they are more exposed to fluctuations in the cost of new
-borrowing---the same repricing exposure this paper tries, and fails, to recover
-from firm-level accounting data.
+\subsection{Errors and revisions in research databases}
 
-Two strands bear closely on our design. The first concerns \emph{contractual}
-repricing: \citet{ippolito2018} identify the floating rate channel using
-loan-level data, and \citet{auer2019} trace international transmission through
-banks in small open economies. The second concerns \emph{maturity}:
-\citet{almeida2012} exploit quasi-random variation in whether long-term debt
-happened to mature just before the 2007 crisis, a design that isolates rollover
-exposure cleanly; \citet{jungherr2024} show maturity structure materially shapes
-transmission; \citet{hexiong2012} provide the theoretical link between rollover
-and credit risk; and \citet{demirguc1999} document how institutions shape
-maturity choice across countries.
+Concern about the quality of commercial data is old. \citet{rosenberghouglet1974}
+document errors in CRSP and Compustat, \citet{inceporter2006} in Datastream, and
+\citet{chychyla2015} compare Compustat with original filings.
+\citet{kalemliozcan2024} show how choices made in downloading Orbis determine
+which firms appear. \citet{alsarghali2025} find that vendors often miscode the
+accounting standard a firm follows. Two papers are closest in spirit to ours.
+\citet{ljungqvist2009} show that a database of analyst recommendations changed its
+past records over time, and \citet{croushorestark2001} show that conclusions in
+macroeconomics can depend on which vintage of the data is used.
 
-Our contribution is not to this literature's substance but to its
-transportability. Every study cited uses either supervisory data or a market
-with rich contractual disclosure. We ask what remains when neither is available,
-and Section~\ref{sec:framework} shows the answer is not simply ``a noisier
-version of the same design''.
+Our problem differs from these in one respect. The numbers need not be wrong. The 2022 values we check in Section~\ref{sec:evidence} equal those in the company reports. The error lies in treating numbers from different reports as if they shared a unit, and checking values against reports would not reveal it.
 
-\subsection{Firm-level evidence on T\"{u}rkiye and comparable markets}
+\subsection{Firm data and monetary transmission}
 
-A body of firm-level work situates our exercise in the Turkish setting.
-\citet{bilgin2023} study Borsa Istanbul firms directly and, importantly for us,
-exploit the \emph{maturity breakdown} of bank credit in explaining corporate
-performance---establishing both that maturity structure is economically
-consequential in this market and that it is recoverable from disclosure.
-\citet{sugozu2025} apply machine-learning methods to credit risk in Turkish
-participation and conventional banks. On the macro-financial side,
-\citet{citci2023} analyse exchange-rate uncertainty and the connectedness of
-inflation in T\"{u}rkiye, and \citet{akbal2026} the asymmetric response of the
-lira to capital flows and sovereign spreads. Together these establish the two
-forces our measurement must separate---interest rates and the currency---as
-first-order in this economy.
+We came to this problem while studying how monetary tightening reaches firms. That
+literature relies on balance-sheet characteristics such as size, leverage,
+liquidity and debt type \citep{gertler1994,ippolito2018,ottonello2020,cloyne2023}.
+The best evidence on floating-rate debt uses credit registries
+\citep{sengul2026} or detailed disclosures
+\citep{faulkender2005,chavapurnanandam2007}. Researchers in countries without
+such sources turn to financial statements, which is where the problems described
+here arise.
 
-A parallel literature examines firm financing structure in comparable markets:
-\citet{cam2022} on how country governance shapes capital structure and
-investment financing, \citet{karakoc2022} on the corporate growth--trade credit
-relationship across a panel of countries, and \citet{huynh2024} on banking
-uncertainty and trade credit. What these share with our setting is a reliance on
-published statements rather than supervisory records, which is precisely why the
-measurement limits we establish bear on them.
+\section{How mixed units arise and how to detect them}
+\label{sec:method}
 
-Our reading of this literature is that it has been appropriately cautious in
-what it asks of accounting data---studying maturity composition, credit type and
-financing structure, all of which are disclosed---and that the floating-rate
-question is different in kind because its treatment variable is not.
+\subsection{The accounting rule}
 
-\subsection{Currency mismatch in emerging markets}
+IAS 29 applies when a firm's functional currency is that of a hyperinflationary
+economy. Three features matter here.
 
-Because T\"{u}rkiye's episode combines tightening with severe depreciation, the
-FX-mismatch literature bears directly on our measurement problem.
-\citet{eichengreen1999} framed the ``original sin'' of borrowing in foreign
-currency, and \citet{eichengreenhausmannpanizza2003,eichengreenhausmannpanizza2005}
-subsequently distinguish it from the related but distinct problem of debt
-intolerance and trace its consequences for output and capital-flow volatility.
-\citet{salomaovarela2022} model the firm-level counterpart directly, showing
-that foreign-currency borrowing arises from a dynamic trade-off between
-currency risk and growth rather than a uniform exposure, which is itself a
-reason to expect the cross-firm heterogeneity our design tries and fails to
-recover. The empirical record is more nuanced than the original framing
-suggests: \citet{bleakley2008} find that firms holding dollar debt did not
-systematically underperform during depreciations, because they tended to hold
-dollar revenues too, while \citet{aguiar2005} documents contractionary
-balance-sheet effects in Mexico. \citet{kalemli2016} reconcile these by
-showing that the damaging combination is unhedged FX debt together with a
-banking crisis restricting credit supply.
+First, the accounts are stated in the measuring unit current at the balance-sheet
+date. Monetary items such as cash and debt already are. Non-monetary items such as
+plant, inventory and equity are restated with a general price index from the date
+they were acquired. Income and expenses are restated from the date they were
+recorded.
 
-\citet{bruno2015a,bruno2015b} establish the risk-taking channel linking exchange
-rates, bank leverage and global liquidity; \citet{du2022} connect sovereign
-risk, currency risk and corporate balance sheets; \citet{acharya2024} show how
-impaired credit allocation distorts inflation dynamics. For T\"{u}rkiye,
-\citet{akbal2026} examine the asymmetric response of the lira to capital flows
-and sovereign spreads.
+Second, all prior-period figures shown for comparison, monetary items included,
+are multiplied by the change in the index over the year. Last year's cash balance
+is not a different amount of cash. It is the same amount expressed in this year's
+money.
 
-This literature matters to us twice over. Substantively it explains why
-exporters may be insulated---a mechanism \citet{sengul2026} invoke directly,
-noting that exporters generate foreign-currency revenues and benefit from
-exchange-rate pass-through. Methodologically it explains why the bundled
-financial-expense field of Section~\ref{sec:price} is so damaging: in a currency
-crisis revaluation losses dwarf interest, and a measure conflating them
-attributes currency effects to monetary policy.
+Third, the rule depends on the functional currency. An airline that keeps its
+books in dollars and only presents them in lira does not restate under IAS 29.
 
-\subsection{Accounting measurement under inflation}
+T\"{u}rkiye has been treated as hyperinflationary in international reporting since
+the first half of 2022. The Turkish standard setter required the rule for accounts
+ending on or after 31 December 2023, including the 2022 comparative column
+\citep{kgk2023}. The 2022 column therefore exists in two versions: nominal, as
+first published, and in December 2023 money, as published a year later.
 
-Our identification problem is at bottom an accounting one, and there is a
-literature on it that monetary economics rarely cites. \citet{gordon2001}
-examines the value relevance of historical cost, price level and replacement
-cost accounting in Mexico; \citet{barniv1999} studies inflation-adjusted versus
-historical-cost earnings under hyperinflation; \citet{davisfriday2005} analyse
-how the valuation roles of book value, earnings and cash flows shift during a
-macroeconomic shock; and \citet{konchitchki2011} demonstrates that nominal
-reporting has real consequences even at moderate inflation.
-\citet{defranco2011} show that statement comparability is itself economically
-consequential.
+\subsection{Notation}
 
-The consistent message is that when general price levels move sharply, the
-mapping from economic reality to reported figures changes, and changes
-\emph{differently across firms}. Proposition~\ref{prop:restate} gives this
-literature what we believe is a novel application: an accounting transition
-coinciding with a treatment date and interacting with the treatment variable is
-not a nuisance to be absorbed but a threat to identification.
+Let $C_s$ be the consumer price index at date $s$, and let $P_{it}$ be the price
+level in which a database states the balance sheet of firm $i$ for year $t$. For
+a nominal column, $P_{it}=C_t$. For a restated column, $P_{it}=C_u$ for some later
+date $u$. If $X_{it}$ is the delivered figure, then $X_{it}/P_{it}$ is in constant
+prices and $X_{it}C_t/P_{it}$ is in ordinary nominal money.
 
-\subsection{Measurement error and generated regressors}
+The usual practice is to deflate by $C_t$. This is correct only if $P_{it}=C_t$.
+Otherwise the result is too high by the factor $P_{it}/C_t$.
 
-Our exposure results connect to a developed econometric literature.
-\citet{pagan1984} established the consequences of using a regression-generated
-variable as a regressor in a second stage, which is precisely our situation.
-\citet{griliches1986} show that panel transformations frequently \emph{amplify}
-rather than attenuate measurement error---directly relevant, since
-first-differencing in \eqref{eq:beta} removes the fixed effect but magnifies the
-noise-to-signal ratio. Classical attenuation biases coefficients toward zero,
-exactly the pattern our null exhibits, which is why we regard a first-stage
-validity test as obligatory rather than optional. \citet{hausman2001} surveys
-the broader consequences of mismeasured variables on both sides of a
-regression, including why the standard instrumental-variables fix for
-attenuation is unavailable precisely when the instrument is itself only weakly
-correlated with the true regressor---the situation our split-half correlation
-diagnoses directly, so we do not pursue an errors-in-variables correction:
-instrumenting with one half of the estimation window for the other would
-require exactly the reliability the data reject. \citet{boundbrownmathiowetz2001}
-review the wider empirical record on measurement error in survey and
-administrative data and note that classical assumptions---error uncorrelated
-with the true value and independent across variables---are themselves
-frequently violated in ways that can push bias in either direction, which is
-part of why we treat the split-half correlation as a direct test rather than
-inferring reliability from auxiliary assumptions about the error structure.
+\subsection{The cash test}
 
-The specific concern that a firm-level risk parameter estimated from a short
-time series may be more noise than signal is not new: the beta-shrinkage
-literature in empirical asset pricing was built to address exactly this for
-market betas. \citet{blume1971} documents that estimated betas revert toward
-the cross-sectional mean out of sample, consistent with substantial
-estimation noise in short-window estimates; \citet{vasicek1973} formalises
-the Bayesian shrinkage this motivates; \citet{shanken1992} shows the
-resulting errors-in-variables problem biases second-stage risk-premium
-estimates and derives a correction; and \citet{angliuschwarz2020} show that
-using individual-stock betas rather than portfolio betas does not merely add
-noise but changes what the cross-sectional test can detect, because
-portfolio formation destroys genuine dispersion along with estimation error.
-Proposition~\ref{prop:decomp} asks the same question this literature asks of
-market betas---how much of the dispersion in an estimated firm-level
-parameter is signal versus noise---of a repricing-exposure parameter instead,
-and extends it in a direction we have not seen applied there: splitting the
-non-signal component further into estimation error proper and genuine
-window-to-window impermanence of the underlying characteristic, a distinction
-consequential because the two failure modes call for opposite responses.
+Let $R_{it}$ be opening cash in the column for year $t$ divided by closing cash in
+the column for year $t-1$. Both figures come from the cash-flow statement and
+describe the same balance.
 
-\section{A measurement framework for estimated exposure}
-\label{sec:framework}
-
-
-This section formalises what is at stake when the exposure variable of a
-difference-in-differences design is estimated from accounting data rather than
-observed contractually. The framework is deliberately spare, and each result
-generates a statistic we compute in Sections~\ref{sec:price}--\ref{sec:ident}.
-Proposition and corollary statements appear here; proofs are collected in
-Appendix~\ref{app:proofs}. We are explicit about where the novelty in this
-section actually lies. Propositions~\ref{prop:atten}--\ref{prop:r2} adapt
-results already established elsewhere---classical attenuation
-\citep{pagan1984}, split-half reliability, and the null distribution of
-$R^2$---to this setting; we state them formally because each licenses a
-specific statistic we then compute, not because the results themselves are
-new. Propositions~\ref{prop:restate} and~\ref{prop:flow}, on when
-inflation-restatement is and is not absorbed by fixed effects, are this
-section's original contribution and the paper's most exportable result.
-
-\subsection{Setup}
-
-Index firms by $i=1,\dots,N$ and years by $t=1,\dots,T$. Let $\pi_t$ denote the
-policy rate and $f_t$ the log exchange rate. Let $P_t=\one\{t\ge t^{*}\}$ be the
-post-treatment indicator, with $t^{*}$ the tightening date.
-
-Each firm has a latent \emph{repricing exposure} $\theta_i$, defined as the
-share of its debt whose contractual rate resets within the period. The object of
-interest is the effect of tightening on a distress outcome $Y_{it}$, mediated by
-exposure:
+\begin{proposition}[Cash roll-forward]
+\label{prop:cash}
+Suppose opening cash for year $t$ and closing cash for year $t-1$ are the same
+nominal amount. Then
 \begin{equation}
-Y_{it} \;=\; \beta\,\bigl(\theta_i P_t\bigr) \;+\; \alpha_i \;+\; \lambda_t
-\;+\; \varepsilon_{it},
-\qquad \E[\varepsilon_{it}\mid \theta_i, P_t]=0,
-\label{eq:structural}
-\end{equation}
-with firm effects $\alpha_i$ and year effects $\lambda_t$. If $\theta_i$ were
-observed, $\beta$ would be identified by the two-way within estimator. The
-registry literature is, in effect, the case in which $\theta_i$ is observed.
-
-Our situation is that $\theta_i$ is not disclosed. We observe instead a proxy
-\begin{equation}
-\widehat{\theta}_i \;=\; \theta_i + u_i,
-\qquad u_i \perp (\theta_i,\varepsilon_{it}),
-\qquad \Var(u_i)=\sigma_u^2,\ \ \Var(\theta_i)=\sigma_\theta^2 .
-\label{eq:proxy}
-\end{equation}
-Define the \emph{reliability ratio}
-\begin{equation}
-\lambda \;\equiv\; \frac{\sigma_\theta^2}{\sigma_\theta^2+\sigma_u^2}\ \in[0,1].
-\label{eq:lambda}
-\end{equation}
-
-\subsection{Attenuation of the treatment estimand}
-
-\begin{proposition}[Attenuation]
-\label{prop:atten}
-Let $\widehat{\beta}$ be the two-way within estimator of \eqref{eq:structural}
-obtained by replacing $\theta_i$ with $\widehat{\theta}_i$. Then
-\begin{equation}
-\plim_{N\to\infty}\ \widehat{\beta} \;=\; \lambda\,\beta .
+\label{eq:cash}
+R_{it}=
+\begin{cases}
+C_{t-1}/P_{i,t-1} & \text{if column } t \text{ is nominal,}\\[2pt]
+C_{u}/P_{i,t-1} & \text{if column } t \text{ is restated to date } u,\\[2pt]
+(C_{t-1}/P_{i,t-1})(C_u/C_t) & \text{if a nominal column } t \text{ is scaled to
+date } u.
+\end{cases}
 \end{equation}
 \end{proposition}
 
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
+The proof is in the appendix. If all columns are nominal, $R_{it}=1$. If the 2021
+column is nominal and the 2022 column is restated to December 2023, $R_{it}$ is the
+index ratio between December 2021 and December 2023, which is 2.707.
 
-Proposition~\ref{prop:atten} is the classical attenuation result
-\citep{pagan1984} transposed to an interaction term, and it has an
-uncomfortable implication: a statistically insignificant $\widehat{\beta}$ is
-consistent with \emph{any} value of $\beta$ once $\lambda$ is small. A null is
-therefore uninterpretable without an estimate of $\lambda$.
+The third case needs explanation. Some columns in our data have been multiplied by
+the index change as a whole, although the firm's own opening balance was not
+restated. We call these \emph{index-scaled} and return to them in
+Section~\ref{sec:evidence}.
 
-\subsection{Identifying the reliability ratio}
+\subsection{Recovering the unit}
+\label{sec:decode}
 
-The natural objection is that $\lambda$ is unobservable because $\theta_i$ is.
-It is not, provided two independent proxies can be constructed.
+We take every firm's 2021 column as nominal, because the rule first applied to accounts for 2023 and the comparative column for 2022. Starting from there, we compare $R_{i,2022}$ with the values that
+equation~\eqref{eq:cash} allows and choose the closest. This gives $P_{i,2022}$,
+which is needed for the next year, and so on. The candidate dates $u$ are the
+December year-ends from 2022 to 2025 and March and June 2026, the last interim dates before the data were collected. Scaling is considered only from 2024, because until then the two vendors described in Section~\ref{sec:data} report the same revenue. If no candidate lies within 0.4\%, we stop
+and leave that firm-year and later ones undecoded. Nothing is estimated.
 
-\begin{proposition}[Split-half identification]
-\label{prop:split}
-Let $\widehat{\theta}^{(1)}_i=\theta_i+u^{(1)}_i$ and
-$\widehat{\theta}^{(2)}_i=\theta_i+u^{(2)}_i$ be estimated on disjoint
-subsamples, with $u^{(1)}\perp u^{(2)}$ and
-$\Var(u^{(1)})=\Var(u^{(2)})=\sigma^2_u$. Then
+Two groups of firms needed separate treatment in 2022. For 33 firms the ratio in
+2023 is 1.444, which means that the 2022 column was already in December 2023 money,
+but the ratio in 2022 is not 2.707. It is 1 for 22 firms and 1.648, the index ratio
+between December 2022 and December 2023, for 11. Some are recent listings, whose
+2021 figures may come from a prospectus that was itself restated; in others the
+opening balance seems not to have been fully restated. We cannot tell these cases
+apart, so we treat their figures up to 2021 as undecoded. For five other firms,
+closing cash in the cash-flow statement equals balance-sheet cash divided by the
+index change during 2023, which shows that the balance sheet was restated and the
+cash-flow statement was not. We date these columns by the balance sheet and assume
+that the income statement was restated with it.
+
+\subsection{What it does to a regression}
+
+Consider the standard specification
 \begin{equation}
-\Corr\bigl(\widehat{\theta}^{(1)},\widehat{\theta}^{(2)}\bigr)
-\;=\;\frac{\sigma_\theta^2}{\sigma_\theta^2+\sigma_u^2}\;=\;\lambda .
+\label{eq:did}
+\log X_{it}=\alpha_i+\lambda_t+\beta\,(E_i\times\mathrm{Post}_t)+\varepsilon_{it},
 \end{equation}
+where $E_i$ is a firm characteristic measured before the event.
+
+\begin{proposition}[Bias from mixed units]
+\label{prop:bias}
+Let $\widehat\beta^{\mathrm{del}}$ be the least-squares estimate from delivered
+data and $\widehat\beta^{\mathrm{con}}$ the estimate from the same observations in
+constant prices. Then $\widehat\beta^{\mathrm{del}}-\widehat\beta^{\mathrm{con}}
+=\widehat\gamma$, where $\widehat\gamma$ is the coefficient on
+$E_i\times\mathrm{Post}_t$ when $\log P_{it}$ replaces the dependent variable
+in~\eqref{eq:did}.
 \end{proposition}
 
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
+This is an exact statement about the sample, not an approximation. It has a
+practical reading. If all firms change units together, year effects absorb the
+change and there is no bias. Bias arises only to the extent that $E_i$ predicts
+which firms are stated in which money. It also shows why the problem is severe in
+comparisons between countries: the whole average gap between $P_{it}$ and $C_t$ is
+then assigned to the hyperinflationary country.
 
-\begin{corollary}
-\label{cor:uninformative}
-If the split-half correlation is not bounded away from zero, then
-$\plim\widehat{\beta}=0$ irrespective of $\beta$, and the estimated treatment
-effect carries no information about the structural parameter.
-\end{corollary}
+\subsection{What it does to a ratio}
 
-This is, to our knowledge, an underused device. The split-half correlation is
-trivial to compute whenever exposure is estimated from a time series, and by
-Proposition~\ref{prop:split} it \emph{is} the attenuation factor rather than
-merely a diagnostic correlated with it. Section~\ref{sec:exposure} reports
-values of $+0.045$ and $+0.054$, with 95\% confidence intervals of
-$[-0.074,\,0.164]$ in T\"{u}rkiye and $[-0.033,\,0.142]$ in Vietnam (Fisher
-$z$-transform, computed from 200 independent random half/half partitions of
-each firm's usable years and the median number of firms entering a partition).
-
-\begin{remark}[Corollary~\ref{cor:uninformative} as a test]
-\label{rem:test}
-Corollary~\ref{cor:uninformative}'s condition is testable rather than merely
-descriptive. Both confidence intervals contain zero, so the null
-$H_0:\lambda=0$ cannot be rejected in either country; more decisively, both
-intervals' upper bounds sit far below any conventional reliability threshold
-(commonly $0.70$--$0.80$ in psychometric practice, following
-\citealp{cronbach1951}'s reliability coefficient $\alpha$), so
-$H_0:\lambda\ge0.5$ is
-rejected at the 5\% level in both countries. The design does not merely fail
-to demonstrate reliability---it affirmatively rejects it at any level that
-would license treating $\widehat{\theta}$ as informative.
-\end{remark}
-
-\subsection{Feasibility: how long a panel is required?}
-
-Corollary~\ref{cor:uninformative} raises the question of whether a longer panel
-would rescue the design. It can be answered analytically.
-
-Suppose exposure is estimated firm by firm from the first-differenced
-regression
+If both parts of a ratio come from the same column, the unit cancels. Many common
+ratios combine two columns. The most important here is the implied borrowing cost,
 \begin{equation}
-\Delta r_{it} \;=\; a_i \;+\; \theta_i\,\Delta\pi_t \;+\; \gamma_i\,\Delta f_t
-\;+\; \eta_{it},
-\qquad \Var(\eta_{it})=\sigma^2_\eta ,
-\label{eq:beta}
+\label{eq:rate}
+r_{it}=\frac{\text{interest expense}_{it}}{\tfrac12(D_{it}+D_{i,t-1})} ,
 \end{equation}
-where $r_{it}$ is the firm's realised borrowing cost. With $T$ usable
-observations per firm, sample variance $s^2_\pi$ of $\Delta\pi_t$, and
-correlation $\rho$ between $\Delta\pi_t$ and $\Delta f_t$, the sampling variance
-of the OLS estimate is
-\begin{equation}
-\Var(\widehat{\theta}_i)\;=\;\frac{\sigma^2_\eta}{T\,s^2_\pi\,(1-\rho^2)}
-\;\equiv\;\sigma^2_u .
-\label{eq:sampvar}
-\end{equation}
+with $D$ total financial debt.
 
-\begin{proposition}[Feasibility condition]
-\label{prop:feas}
-Attaining reliability $\lambda\ge\lambda^{*}$ requires
-\begin{equation}
-T \;\ge\; \frac{\lambda^{*}}{1-\lambda^{*}}\,
-\cdot\,\frac{\sigma^2_\eta}{s^2_\pi\,(1-\rho^2)\,\sigma^2_\theta}.
-\label{eq:feas}
-\end{equation}
+\begin{proposition}[Ratios across columns]
+\label{prop:ratio}
+Let $k=P_{it}/P_{i,t-1}$. If interest and both debt balances are positive, the
+delivered value of~\eqref{eq:rate} divided by its value with lagged debt converted
+to the unit of column $t$ equals $(D_{it}+kD_{i,t-1})/(D_{it}+D_{i,t-1})$, which
+lies between $1$ and $k$.
 \end{proposition}
 
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
-
-Every quantity on the right is estimable, so \eqref{eq:feas} can be taken to
-data. When we do so in Section~\ref{sec:exposure} the condition looks
-satisfied: sampling noise implies $\lambda\approx0.923$ in Vietnam, comfortably
-above conventional reliability thresholds, and $0.664$ in T\"{u}rkiye, at or
-above the more permissive end of them---so a conventional power calculation
-would have judged the design feasible, or close to it, at the available panel
-length.
-
-That verdict is contradicted by the split-half correlations, which are close to
-zero (Section~\ref{sec:exposure} reports $+0.054$ and $+0.045$). The
-contradiction is informative, and resolving it requires enriching
-\eqref{eq:proxy}.
-
-\subsection{Permanent, transitory and sampling components}
-
-Suppose the quantity a firm-level regression recovers is not a fixed trait but a
-window-specific realisation,
-\begin{equation}
-\theta_{i}^{(w)} \;=\; \theta_i \;+\; \nu_i^{(w)},
-\qquad \Var(\nu^{(w)}_i)=\sigma^2_\nu,
-\label{eq:transitory}
-\end{equation}
-where $\theta_i$ is a persistent characteristic and $\nu^{(w)}_i$ a transitory
-component that is real within window $w$---the firm genuinely did reprice that
-way over those years---but does not carry across windows. The estimated slope is
-then $\widehat{\theta}^{(w)}_i=\theta_i+\nu^{(w)}_i+u^{(w)}_i$.
-
-\begin{proposition}[Three-way decomposition]
-\label{prop:decomp}
-Under \eqref{eq:transitory} with $\nu$, $u$ mutually independent and
-independent of $\theta$,
-\begin{equation}
-\Var(\widehat{\theta}^{(w)}_i)=\sigma^2_\theta+\sigma^2_\nu+\sigma^2_u,
-\qquad
-\Corr\bigl(\widehat{\theta}^{(1)},\widehat{\theta}^{(2)}\bigr)
-=\frac{\sigma^2_\theta}{\sigma^2_\theta+\sigma^2_\nu+\sigma^2_u},
-\end{equation}
-so the split-half correlation identifies the \emph{permanent} share alone, and
-\begin{equation}
-\sigma^2_\nu \;=\; \Var(\widehat{\theta})\bigl(1-\Corr\bigr)\;-\;\sigma^2_u .
-\end{equation}
-Moreover, Proposition~\ref{prop:atten} continues to hold with $\lambda$ equal to
-this permanent share, since only $\theta_i$ is stable enough to interact with a
-treatment occurring after the estimation window.
-\end{proposition}
-
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
-
-Proposition~\ref{prop:decomp} separates two failure modes that are easily
-conflated. \emph{Imprecision} ($\sigma^2_u$ large) is remediable by more data.
-\emph{Impermanence} ($\sigma^2_\nu$ large) is not: no amount of additional data
-makes a transitory quantity a usable pre-determined regressor. The empirical
-decomposition in Section~\ref{sec:exposure} attributes 86.9\% of Vietnamese
-and 61.9\% of Turkish dispersion in estimated slopes to the transitory
-component, against a permanent share of 5.4\% and 4.5\%---so impermanence is
-the dominant problem in both countries, though for T\"{u}rkiye a genuine
-sampling component (33.6\% of dispersion) means quarterly estimation would
-help at the margin without resolving the underlying failure.
-
-\subsection{In-sample fit is not evidence}
-
-A researcher inspecting \eqref{eq:beta} would observe a respectable $R^2$ and
-might conclude the specification has content. It does not.
-
-\begin{proposition}[Null benchmark for fit]
-\label{prop:r2}
-Under the null that neither regressor enters \eqref{eq:beta}, with $k$
-regressors excluding the intercept and $T$ observations, the coefficient of
-determination satisfies
-\begin{equation}
-R^2 \sim \mathrm{Beta}\!\left(\tfrac{k}{2},\ \tfrac{T-k-1}{2}\right),
-\qquad
-\E\bigl[R^2\bigr] \;=\; \frac{k}{T-1}.
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
-
-With $k=2$ and a median of $T=5$ usable observations on the split-half windows
-this benchmark defines, $\E[R^2]=0.50$. Any reported fit near this value is
-uninformative. Section~\ref{sec:exposure} reports observed medians of $0.66$ in
-Vietnam and $0.71$ in T\"{u}rkiye.
-
-\subsection{Inflation restatement as an exposure-by-post confound}
-
-We now formalise the accounting problem described in
-Section~\ref{sec:setting}. Let $A_{it}$ denote true non-monetary assets and
-$D_{it}$ monetary debt. Under a general price-level restatement beginning at
-$t_0$, non-monetary items are indexed by a factor depending on their
-\emph{vintage}, while monetary items are not:
-\begin{equation}
-A^{*}_{it} \;=\; \Phi_{it}\,A_{it},
-\qquad
-D^{*}_{it} \;=\; D_{it},
-\qquad
-\log\Phi_{it} \;=\; \bigl(1+\delta_i\bigr)\,c_t\,\one\{t\ge t_0\},
-\label{eq:restate}
-\end{equation}
-where $c_t$ is the common cumulative price-index component and $\delta_i$ is a
-firm-specific loading determined by the vintage profile of the firm's asset
-base, normalised so that $\E[\delta_i]=0$.
-
-\begin{proposition}[Non-absorbability]
-\label{prop:restate}
-Let reported log leverage be $\ell^{*}_{it}=\log D^{*}_{it}-\log A^{*}_{it}$ and
-consider the two-way within regression of $\ell^{*}_{it}$ on
-$\theta_i P_t$ with $P_t=\one\{t\ge t_0\}$. Then
-\begin{equation}
-\plim\ \widehat{\beta}
-\;=\;\beta \;-\; \bar{c}\,\frac{\Cov(\theta_i,\delta_i)}{\Var(\theta_i)},
-\qquad \bar{c}\equiv\E\bigl[c_t\mid t\ge t_0\bigr],
-\end{equation}
-so the estimator is inconsistent whenever $\Cov(\theta_i,\delta_i)\neq0$, and
-the bias is not removed by firm or year effects.
-\end{proposition}
-
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
-
-Proposition~\ref{prop:restate} is the paper's central identification result and
-the reason we regard the Turkish post-2022 window as hazardous. The condition
-$\Cov(\theta_i,\delta_i)\neq0$ is not a knife-edge case: $\delta_i$ depends on
-asset vintage, which correlates with capital intensity, sector and firm age,
-each of which correlates with financing structure and hence with any
-balance-sheet exposure measure. The usual defence---country-by-year fixed
-effects---absorbs $c_t$ exactly and $\delta_ic_t$ not at all.
-
-\subsection{Flow ratios are invariant}
-
-The corresponding positive result identifies what survives.
-
-\begin{proposition}[Flow invariance]
-\label{prop:flow}
-Suppose income-statement items accruing within period $t$ are restated by a
-common factor $\psi_t$ that does not depend on $i$. Then for any two flows
-$X_{it},Z_{it}$ the reported ratio is exactly invariant,
-$X^{*}_{it}/Z^{*}_{it}=X_{it}/Z_{it}$; and for the implied borrowing cost
-$r_{it}=|\mathrm{Int}_{it}|/\bar{D}_{it}$, which divides a restated flow by an
-unrestated monetary stock,
-\begin{equation}
-\log r^{*}_{it} \;=\; \log\psi_t \;+\; \log r_{it},
-\end{equation}
-so that $\log r^{*}_{it}$ is contaminated only by an additive time effect, fully
-absorbed by $\lambda_t$.
-\end{proposition}
-
-\begin{proof}
-See Appendix~\ref{app:proofs}.
-\end{proof}
+When prices rise and columns are restated to later dates, $k>1$ and the measured
+borrowing cost is too high. The size of the error changes from year to year with
+$k$, so the time path is distorted as well as the level.
 
 \begin{remark}
-Proposition~\ref{prop:flow} is why our outcome set is restricted to the EBIT
-margin, interest coverage, the log implied rate and log debt growth, and why the
-Altman $Z''$ score, leverage, equity ratios and return on assets are discarded:
-each of the latter contains a non-monetary stock and is exposed to
-Proposition~\ref{prop:restate}. It also refines the specification: the implied
-rate is invariant \emph{in logs}, not in levels, and we use it accordingly.
+Converting units does not undo the change in measurement basis. After restatement,
+plant and equity are carried at indexed cost, while before they were at historical
+cost. A division by the price index cannot recover one from the other. Debt, cash,
+revenue and interest do not have this problem to the same degree. We therefore
+rely mainly on debt and revenue when we measure growth.
 \end{remark}
 
-\begin{remark}[A limit of the invariance argument]
-\label{rem:monetarygainloss}
-Proposition~\ref{prop:flow} assumes every flow is restated by the same
-firm-invariant factor $\psi_t$. IAS~29/TMS~29 restatement introduces one
-further line that does not fit this template: a net monetary gain or loss,
-recognised in income and equal to the erosion or accretion of purchasing
-power on the firm's net monetary position (monetary assets less monetary
-liabilities) over the period. This gain or loss is a function of each firm's
-own net monetary position, not a common multiplicative factor, so a flow
-measure that includes it---as EBIT can, depending on where the vendor's
-statement places the line---is not covered by the proof above. We do not
-observe the net monetary position separately in our data and cannot rule out
-some residual contamination of the Turkish EBIT margin on this channel; the
-implied borrowing cost is unaffected, since interest expense and average debt
-are both defined independently of the net monetary position.
-\end{remark}
-
-\subsection{Reading pass-through structurally}
-
-Finally, the framework gives the aggregate pass-through estimate an
-interpretation. Let the firm's realised average cost be a maturity-weighted
-average of past marginal rates,
-\begin{equation}
-r_{it} \;=\; \sum_{s\ge0}\omega_{is}\,\iota_{t-s},
-\qquad \sum_{s\ge0}\omega_{is}=1,
-\end{equation}
-where $\iota_t$ is the marginal contract rate and $\omega_{is}$ the share of
-debt priced $s$ periods ago. Then $\partial r_{it}/\partial\iota_t=\omega_{i0}
-\equiv m_i$, the share repricing within the period, and aggregating,
-$\Delta\bar{r}/\Delta\bar{\iota}=\bar{m}$.
-
-\begin{corollary}
-\label{cor:passthrough}
-The aggregate pass-through coefficient identifies the mean effective repricing
-share $\bar{m}$ of the corporate debt stock.
-\end{corollary}
-
-Section~\ref{sec:price} estimates $\bar{m}\approx0.35$ for T\"{u}rkiye against a
-median short-term debt share of $0.63$, implying that even nominally short debt
-repriced only partially---evidence, though not proof, of quantity rationing or
-subsidised credit substituting for full price adjustment.
-
-\section{Institutional setting and data}
+\section{Data}
 \label{sec:data}
 
-\subsection{Institutional setting}
-\label{sec:setting}
+The main source is a Turkish brokerage service, \.{I}\c{s} Yat{\i}r{\i}m, which
+redistributes the filings of listed companies in a standard format. It covers 585
+non-financial firms between 2010 and 2025 and includes the cash-flow statement,
+net foreign-currency position and export sales. The data were collected in August
+2026. We use the years from 2015.
 
+The second source is Yahoo Finance, which keeps four to five annual reports for
+each firm. We use its Turkish data in three ways: as an independent check on
+units, as a source of interest expense separate from other financial costs, and to
+repeat the cash test. The Turkish income-statement and balance-sheet items were
+collected in August 2026 and the cash-flow items in December 2026. For the cash
+test we also collected Yahoo data for 59 Argentine tickers, of which 54 returned data, and a random sample of 100
+Polish firms. To check units directly, we also compare a few values with the reports of five large companies, chosen because their reports are easy to find and not at random. Argentina applies IAS 29. Poland does not, and serves as a placebo.
 
-\subsubsection{Two monetary regimes}
+Consumer prices for T\"{u}rkiye, exchange rates and policy rates are from the Bank
+for International Settlements. Argentine prices are the national index of the
+statistical office, INDEC. For Vietnam, which we use as a low-inflation reference
+in Sections~\ref{sec:cost} and~\ref{sec:exposure}, we use an item-level panel of
+693 listed non-financial firms for 2011--2025 and average lending rates from the
+World Bank.
 
-The Turkish tightening is the sharper of the two by an order of magnitude.
-After a period of unorthodox easing the one-week repo rate stood at 9.0\% at
-end-2022. Following the June 2023 reversal it reached 42.5\% by end-2023, peaked
-at 50.0\% in March 2024 and held there through November, before a December cut
-to 47.5\%; it stood at 38.0\% at end-2025. Consumer price inflation
-exceeded 60\% at its height and the lira depreciated from roughly 18.7 per US
-dollar at end-2022 to 43.0 at end-2025.
+Two sample restrictions deserve mention. Both Turkish sources list firms that were
+trading when the data were collected, so firms that failed or delisted are
+missing. This matters little for detecting units but means that our growth figures
+describe survivors. Also, the cash test requires positive cash in consecutive
+years, which holds for 550 of the 568 firms observed in 2022.
 
-Vietnam's experience is far milder. The State Bank raised policy rates in late
-2022 amid stress in the domestic corporate bond market---a crisis of fraudulent
-issuance and mass defaults that froze new issuance and, \citet{huynhphan2024}
-show, tightened the cost and availability of bank debt for listed firms more
-broadly, independent of the policy-rate move itself---and reversed through
-2023. The average bank lending rate rose from 8.0\% in 2022 to 9.3\% in
-2023---against 17.0\% at the peak of the 2011 inflation episode, a useful
-within-country benchmark for what a severe Vietnamese tightening looks like.
+\section{Evidence of mixed units}
+\label{sec:evidence}
 
-The comparison is therefore not treatment versus control but large dose versus
-small dose, and the appropriate prediction is proportional rather than binary.
+\subsection{The cash test in T\"{u}rkiye}
 
-\subsubsection{The Turkish accounting transition}
-
-T\"{u}rkiye met the IFRS criteria for a hyperinflationary economy and was
-classified as such from April 2022, with local inflation-adjustment
-requirements following for statements through end-2023. Under the relevant
-standard, entities reporting in the currency of a hyperinflationary economy
-restate their statements in the measuring unit current at the balance sheet
-date, and comparatives are restated on the same basis.
-
-The mechanics are those assumed in \eqref{eq:restate}. Non-monetary
-items---property, plant and equipment, inventories, equity---are restated by a
-general price index applied from each item's acquisition date, so the effective
-factor depends on vintage. Monetary items---debt, cash, receivables---are
-already in period-end purchasing power and are not restated. Income-statement
-items are restated to period-end purchasing power by a factor common across
-firms within a period, which is the condition of Proposition~\ref{prop:flow}.
-
-\subsection{Data}
-\label{sec:dataonly}
-
-
-\subsubsection{Sources and construction}
-
-Two countries anchor the study and supply its decade-long identification
-tests: Vietnam and T\"{u}rkiye, described below. Three further countries---
-Poland, Israel and South Korea---extend the 2021--2025 window across a range of
-monetary tightening between T\"{u}rkiye and Vietnam. These three are built from
-Yahoo Finance directly: ticker universes are enumerated per exchange via the
-TradingView screener, restricted to non-financial sectors, and statements
-retrieved as in the validation exercise of Section~\ref{sec:measure}. Yahoo
-retains only four to five annual periods, so these three support the aggregate
-dose-response test of Section~\ref{sec:dose} but not the decade-long
-event-study test Section~\ref{sec:mainresults} also requires for T\"{u}rkiye and
-Vietnam; and by the feasibility condition of Section~\ref{sec:framework}, a
-four-year window is in any case well short of what firm-level
-repricing-sensitivity estimation needs, so no attempt is made to extend the
-beta estimation of Section~\ref{sec:measure} to them.
-
-A broader set of markets was assembled on the same basis during scoping, and
-four further countries are not carried into the reported five-country test; we
-name all four rather than a convenient subset. Chile (7.25pp dose, 80 firms)
-sits squarely on the same dose-response line as the five reported countries,
-and its exclusion is for parsimony alone. Brazil (5.75pp dose, 215 firms) is
-the one clear outlier in the full assembled set, with a change in implied
-borrowing cost of only 0.48 percentage points against a pass-through ratio
-roughly a quarter of every other country's---0.48/5.75 against a range of
-0.16 to 0.62 elsewhere. We report this so the reader can judge for
-themselves: the five-country correlation reported in Section~\ref{sec:dose}
-is not conditioned on having found and discarded an inconvenient point after
-the fact, but Brazil's absence should be read as a reduction in scope, not as
-evidence that Brazil disproves the pattern. Hungary (24 firms) and Mexico (19
-firms) were excluded because their samples are thinner than the 83-firm
-Turkish sample shown in Section~\ref{sec:robust} to produce a false positive
-before the sample expanded. A sixth market, Thailand, was attempted on the
-same basis and yielded no usable data at all---every ticker returned an empty
-statement, evidently a data-vendor outage rather than a substantive gap---and
-is recorded here for completeness rather than omitted from the account of
-what was tried.
-
-
-The Vietnamese panel derives from an item-level dataset of statements filed by
-companies listed on the Ho Chi Minh City and Hanoi exchanges, distributed
-through a public research repository in long format with standardised item
-codes. Pivoting to firm-year observations yields 9{,}893 firm-years for 693
-firms over 2011--2025, with non-missing coverage of 94.5\% for total assets,
-94.7\% for total debt, 91.2\% for interest expense, 93.2\% for EBIT and 96.8\%
-for equity.
-
-The Turkish panel derives from a brokerage service redistributing filings made
-to the Public Disclosure Platform. One request returns the balance sheet, income
-statement, cash-flow statement and supplementary items with bilingual labels for
-four annual periods. The resulting panel covers 585 firms over 2010--2025 and
-carries two items with no Vietnamese counterpart: export sales and net
-foreign-currency position.
-
-Both panels are restricted to non-financial firms, since banks, insurers and
-brokers file on incompatible templates. We require strictly positive total debt
-and assets, the transmission channel being undefined otherwise.
-Table~\ref{tab:coverage} reports firm counts by year: Turkish coverage rises
-as the exchange admits new listings over the sample, while Vietnamese coverage
-is near-complete from 2015. Because identification uses within-firm variation
-with firm fixed effects, this entry does not bias the estimates, though earlier
-years rest on a smaller Turkish cross-section.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Firms per year}
-\label{tab:coverage}
-\begin{tabular}{lrr@{\hskip 2em}lrr}
-\toprule
-Year & T\"{u}rkiye & Vietnam & Year & T\"{u}rkiye & Vietnam \\
-\midrule
-2015 & 349 & 648 & 2021 & 551 & 691 \\
-2016 & 358 & 663 & 2022 & 568 & 692 \\
-2017 & 370 & 670 & 2023 & 585 & 693 \\
-2018 & 428 & 682 & 2024 & 584 & 692 \\
-2019 & 467 & 686 & 2025 & 582 & 689 \\
-2020 & 508 & 690 &      &     &     \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-Entry is not the whole story, and we state the remaining threat plainly
-rather than let the firm-fixed-effects argument above stand in for it. Both
-ticker universes are enumerated from a current listing snapshot: the Turkish
-panel is built by fetching statements for every presently BIST-listed company,
-and the three-country extension similarly enumerates each exchange's current
-constituents. A firm that delisted, was acquired, or failed at any point in
-2010--2025 is therefore absent from the panel not only after its exit but in
-every year it was ever observed, since it was never fetched in the first
-place. This is a materially different problem from the balanced-panel
-question fixed effects answer: an unbalanced panel with random entry and exit
-is unbiased under within-firm estimation, but non-random attrition---firms
-disappearing \emph{because} of the shock we study---is not, and firm fixed
-effects do nothing to correct for a firm never entering the sample to begin
-with. For a paper whose outcomes are interest coverage, EBIT margin and debt
-growth under a severe monetary tightening, the firms most likely to have
-failed \emph{because of} that tightening are exactly the ones a
-current-snapshot ticker universe is least likely to include. We do not have a
-correction for this and flag it as an open limitation: the null we report
-describes the population of firms that survived to be listed as of data
-collection, and if distress-driven delisting is correlated with exposure, the
-true cross-sectional gradient among firms that failed could differ from what
-we estimate among firms that did not.
-
-\subsubsection{Descriptive statistics}
-
-Table~\ref{tab:desc} summarises the two anchor panels over 2015--2025.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Descriptive statistics, 2015--2025}
-\label{tab:desc}
-\begin{tabular}{lrrrr@{\hskip 1.5em}rrrr}
-\toprule
-& \multicolumn{4}{c}{Vietnam} & \multicolumn{4}{c}{T\"{u}rkiye} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-Variable & $n$ & Mean & Median & SD & $n$ & Mean & Median & SD \\
-\midrule
-Debt / assets            & 5{,}708 & 0.250 & 0.225 & 0.170 & 4{,}780 & 0.228 & 0.195 & 0.190 \\
-Short-term debt share    & 5{,}708 & 0.709 & 0.852 & 0.323 & 4{,}783 & 0.627 & 0.647 & 0.284 \\
-Implied borrowing cost   & 5{,}693 & 0.063 & 0.063 & 0.032 & 3{,}870 & 0.312 & 0.252 & 0.219 \\
-Interest coverage        & 5{,}340 & 9.225 & 3.290 & 15.698 & 4{,}673 & 2.680 & 1.068 & 6.502 \\
-Return on assets         & 5{,}698 & 0.065 & 0.053 & 0.065 & 4{,}783 & 0.080 & 0.070 & 0.105 \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-Leverage is comparable across markets at 20--25\% of assets, and both corporate
-sectors fund themselves predominantly at short maturity; the Vietnamese median
-short-term share of 0.85 speaks to the rollover-risk framing of
-\citet{hexiong2012}. The contrast in distress is stark: median Turkish interest
-coverage is 1.07 against Vietnam's 3.29, placing the median Turkish firm close
-to the covenant-relevant threshold \citet{greenwald2019} identifies.
-
-\subsubsection{Cross-validation against an independent source}
-
-Because the subject is measurement, we test rather than assume our panels.
-Table~\ref{tab:xval} reports the reconciliation.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Reconciliation with an independent source}
-\label{tab:xval}
-\begin{tabular}{lrrrr}
-\toprule
-& \multicolumn{2}{c}{Vietnam} & \multicolumn{2}{c}{T\"{u}rkiye} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Variable & Corr. & Median diff. & Corr. & Median diff. \\
-\midrule
-Total assets              & 1.0000 & 0.0000 & 0.9635 & 0.0000 \\
-Revenue                   & 0.9999 & 0.0000 & 0.9431 & 0.0000 \\
-Total debt                & 0.9906 & 0.0000 & 0.8934 & $-0.0780$ \\
-Equity                    & 0.9956 & $-0.0447$ & 0.8412 & $-0.0003$ \\
-EBIT                      & 0.7657 & $+0.2339$ & 0.8499 & $+0.0798$ \\
-Interest expense (abs.)   & 0.9913 & 0.0000 & \textbf{0.4950} & $\mathbf{-0.5955}$ \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-Total assets and revenue reconcile at a median relative difference of zero in
-both countries, though the correlation is tighter in Vietnam (1.0000, 0.9999)
-than T\"{u}rkiye (0.9635, 0.9431). Equity differs by about four percent in
-Vietnam and negligibly in T\"{u}rkiye, in each case because the aggregator
-reports parent-only equity where the national source consolidates minority
-interest; EBIT differs by 23\% in Vietnam and 8\% in T\"{u}rkiye because the
-aggregator derives it from pretax income plus interest rather than reported
-operating profit. All of the above are definitional. The interest-expense
-discrepancy in T\"{u}rkiye is not, and Section~\ref{sec:price} is devoted to
-it.
-
-\section{Measuring the price of debt and firm exposure}
-\label{sec:measure}
-
-\subsection{The price of corporate debt}
-\label{sec:price}
-
-
-\subsubsection{Construction and validation}
-
-For firm $i$ in year $t$ the implied borrowing cost is
-\begin{equation}
-r_{it} \;=\; \frac{|\mathrm{Interest\ expense}_{it}|}
-{\tfrac{1}{2}\bigl(D_{it}+D_{i,t-1}\bigr)} ,
-\label{eq:impliedrate}
-\end{equation}
-with $D$ the sum of short- and long-term borrowings. Averaging the denominator
-prevents the ratio being driven mechanically by borrowing undertaken during the
-year. By Proposition~\ref{prop:flow}, $\log r_{it}$ is contaminated only by an
-additive time effect under restatement, and we use logs throughout.
-
-The measure is not calibrated to any policy series, so recovering one is a
-genuine test. Table~\ref{tab:validate} reports it.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Median implied borrowing cost and the policy path}
-\label{tab:validate}
-\begin{tabular}{lrr@{\hskip 2em}lrr}
-\toprule
-\multicolumn{3}{c}{Vietnam} & \multicolumn{3}{c}{T\"{u}rkiye} \\
-\cmidrule(lr){1-3}\cmidrule(lr){4-6}
-Year & Implied & Lending rate & Year & Implied & CBRT policy \\
-\midrule
-2011 & 11.1\% & 17.0\% & 2022 & 17.8\% & 9.0\% \\
-2013 & 7.5\%  & 10.4\% & 2023 & 25.4\% & 42.5\% \\
-2015 & 5.8\%  & 7.1\%  & 2024 & \textbf{31.2\%} & \textbf{47.5\%} \\
-2020 & 6.3\%  & 7.6\%  & 2025 & 25.8\% & 38.0\% \\
-2023 & 7.2\%  & 9.3\%  &      &        &        \\
-2025 & 5.8\%  & ---    &      &        &        \\
-\bottomrule
-\end{tabular}
-\begin{minipage}{\textwidth}
-\small\textit{Note:} the CBRT column reports the December (year-end) reading
-each year, for consistency across the multi-year path. The true within-year
-peak was 50.0\%, sustained from March through November 2024, before a
-December cut to the 47.5\% shown; Section~\ref{sec:price} uses the true peak,
-not the year-end reading, wherever pass-through is quantified.
-\end{minipage}
-\end{singlespace}
-\end{table}
-
-Figure~\ref{fig:validation} plots the implied borrowing cost against each
-country's policy path directly.
+Figure~\ref{fig:roll} shows the distribution of $R_{it}$ by year, and
+Table~\ref{tab:roll} gives the details. From 2017 to 2021 the ratio is 1 for 96\%
+to 98\% of firms. This is what ordinary accounts should show. We have not traced the few exceptions; changes in what a firm counts as cash are a likely source.
 
 \begin{figure}[htbp]
 \begin{singlespace}
 \centering
-\includegraphics[width=\textwidth]{figs/validation.pdf}
-\caption{Median implied borrowing cost against the policy path. The measure is
-constructed from firm financial statements alone and is not calibrated to any
-policy series.}
-\label{fig:validation}
+\includegraphics[width=\textwidth]{figs/units_rollforward.pdf}
+\caption{Opening cash divided by the previous year's closing cash, Turkish listed
+non-financial firms. Dashed lines mark 1 and ratios of published consumer price
+indices. A few firm-years outside the plotted range are omitted.}
+\label{fig:roll}
 \end{singlespace}
 \end{figure}
 
-Figure~\ref{fig:validation} plots the comparison. The Turkish series peaks in
-2024, the year policy peaks. The Vietnamese series
-peaks in 2011 at the height of that country's inflation crisis, falls
-monotonically to 5.8\% by 2015, rises to 7.2\% in the 2023 tightening and
-subsides. Median interest coverage moves in mirror image, reaching its
-Vietnamese sample minimum of 1.96 in exactly 2023.
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Cash roll-forward ratios, T\"{u}rkiye}
+\label{tab:roll}
+\widetab{t_rollforward}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} The ratio is opening cash in year $t$ over closing cash in year
+$t-1$ as delivered by the brokerage service. A ratio counts as equal to a value if
+it lies within 0.5\% of it. The 2025 data contain two groups of firms, whose
+latest reports were for March and June 2026.
+\end{singlespace}
+\end{table}
 
-\subsubsection{Pass-through}
+In 2022 the pattern changes completely. Only 16\% of firms have a ratio of 1. The
+most common value is 2.707, shared by 69\% of firms, and the price index rose by a
+factor of 2.7067 between December 2021 and December 2023. In each later year the
+most common value again equals an index ratio: 1.444 in 2023, 1.309 in 2024 and
+1.178 in 2025. These are not approximate similarities. Hundreds of firms share the
+same value to three decimal places.
 
-Policy moved 41.0 points between end-2022 (9.0\%) and the true 2024 peak
-(50.0\%, sustained March through November, not the 47.5\% year-end reading
-after the subsequent December cut); realised borrowing costs moved 13.4
-points, from 17.8\% to 31.2\%. By Corollary~\ref{cor:passthrough} this
-identifies a mean effective repricing share of $\bar{m}\approx0.33$. Set
-against a median short-term debt share of $0.63$, it implies that even
-nominally short debt repriced only partially. Over the same window median
-interest coverage halved, from 3.36 to 1.66. Vietnam's mild cycle produces a
-proportionally mild response: costs move 0.76 points from 2022 to the 2023
-tightening year, and coverage dips from 2.91 to 1.96 before recovering to
-3.19 as policy reverses.
+The values also reveal how the series is built. The 2022 column is in December 2023
+money because it is taken from the 2023 report. The 2023 column is in December 2024
+money and the 2024 column in December 2025 money. The 2025 column is in the money of
+March or June 2026, depending on each firm's latest interim report. Figures for the
+same year can therefore differ in unit between two firms that both restate.
 
-\subsubsection{A data hazard: bundled financial expense}
+The 2025 column cannot come from a report. An interim report for June 2026 compares
+its income statement with the first half of 2025, not with the full year. The
+brokerage must therefore multiply the annual figures by the index itself. T\"{u}pra\c{s}
+confirms this: the database value of its 2025 total assets equals the figure first
+filed for December 2025 times the published index ratio, to the last lira, and
+differs slightly from the restated figure in the company's own June 2026 report. The unit is the same whether the firm
+or the vendor does the multiplication, so the cash test works in both cases.
 
-The Turkish field labelled \emph{Financial Expenses} is the only interest-like
-item available before 2021 and is the natural candidate for the long history. It
-should not be used as one: against the independent aggregator it runs roughly
-two and a half times larger, with a median relative difference of $-59.6\%$ and
-a correlation of only $0.495$ on absolute values, against Vietnam's $0.991$ and
-$0.00\%$.
+\subsection{How reliable is the recovered unit?}
 
-The field bundles foreign-exchange revaluation, and in a currency crisis those
-losses dwarf interest. The consequence is not attenuation but a change in what
-is measured: built on the bundled field the Turkish implied cost peaks in
-\textbf{2018 and 2021}, the lira depreciation episodes; built on a clean
-interest figure it peaks in \textbf{2024}, with policy. A researcher using it to
-study monetary transmission would recover currency shocks and report them as
-interest-rate effects, with strong significance.
+With the matching rule of Section~\ref{sec:decode}, 484 of the 550 available ratios
+for 2022 (88\%) match a permitted value. If ratios were instead drawn at random
+between 0.5 and 4, about 2\% would match. Tightening the tolerance to 0.1\%
+reduces the match rate only to 83\%. The share matched falls to 69\% by 2025, partly
+because a firm that fails to match once is not followed further. Unmatched firms
+include those with financial years that do not end in December.
 
-\subsection{Measuring exposure}
+Two further checks use information that played no part in recovering the unit. The
+first compares the database with company reports (Table~\ref{tab:filings}). For four
+large firms, revenue and total assets for 2022 equal the comparative column of the
+2023 report, which states that it is in December 2023 money. This is what the cash test implies.
+The sample is small, and these are large firms with well-kept data.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Database values and company reports (billion lira)}
+\label{tab:filings}
+\widetab{t_filings}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} ``Filed'' is the figure in the report named. The annual 2025 figure is that report's own year; the others are comparative columns. Ratios are database over filed value. Sources are listed in the
+replication files.
+\end{singlespace}
+\end{table}
+
+The second check compares the two vendors. Yahoo appears to keep figures from annual
+reports only, while the brokerage updates with interim reports. If the recovered
+units are right, they should predict the ratio of the two vendors' \emph{revenue}
+figures for the same firm and year (Table~\ref{tab:valid}). In 2025, the brokerage
+figure should exceed the Yahoo figure by 10\% or 18\% depending on the firm, and it
+does so for 94\% of restated firms. Not one of them has equal revenue in the two
+sources. The check is informative for 2025 and for the index-scaled firms in 2024.
+For restated firms in 2022 to 2024 both vendors take the figure from the same report or restate it to the same date, so agreement there says little. For 2022 the evidence is therefore the cash test itself and the company reports.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Do recovered units predict differences in revenue between vendors?}
+\label{tab:valid}
+\widetab{t_validation}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Predicted and observed ratios are brokerage revenue over Yahoo
+revenue. Revenue is not used in recovering the unit. Medians are shown; the
+prediction is firm-specific. Firm-years whose ratio lies outside 0.5 to 2 are
+excluded (27 firm-years). In nine of them Yahoo reports in another currency. In 15 Yahoo's figure is more than twice the brokerage's, for example for holding companies and for two share classes of one steelmaker, which suggests a different definition of revenue. Groups with fewer than five firms are omitted.
+\end{singlespace}
+\end{table}
+
+\subsection{Index-scaled firms}
+
+Thirty-five firms in 2024 and 42 in 2025 fall into the third case of
+equation~\eqref{eq:cash}. They include Pegasus, Turkish Airlines and the steelmaker
+Erdemir, which report to a dollar or euro functional currency and showed no
+restatement in 2022 or 2023. In the brokerage data, all their 2024 figures are multiplied by
+1.309, the inflation of 2025. In the Yahoo data they are not.
+
+The factor was applied by the vendor. Pegasus reported total assets of 410.2 billion
+lira for December 2025, and its June 2026 report shows the same amount as the
+comparative figure. The database shows 483.0 billion, which is 1.1776 times as much,
+the inflation of the first half of 2026 (Table~\ref{tab:filings}). For Pegasus and
+Erdemir, Yahoo's 2025 column also shows opening cash equal to the unscaled closing
+balance of 2024. The brokerage seems to have scaled past columns of all firms since the 2025
+accounts, whether or not a firm restates. A user who assumes that foreign-currency
+reporters are unaffected would be wrong from 2024 onward.
+
+\subsection{Another vendor and two other countries}
+
+Table~\ref{tab:vendors} repeats the cash test in Yahoo data. For T\"{u}rkiye, 72\%
+of firms show the index ratio in 2023 and in 2024. In 2025 the ratio is 1 for 93\%
+of firms, because both 2024 and 2025 come from the same annual report. The break
+therefore moves with the vendor's updating rule. A researcher who downloads the
+data a year later will find it in a different place.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{The cash test in Yahoo Finance data}
+\label{tab:vendors}
+\widetab{t_vendors}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} The Argentine national price index rose by factors of 2.178 during
+2024 and 1.316 during 2025. The Turkish index rose by factors of 1.444 and 1.309.
+\end{singlespace}
+\end{table}
+
+In Argentina the most common ratio is 2.178 in 2023 and 1.315 in 2024. The national
+price index rose by a factor of 2.178 during 2024 and by 1.316 during 2025. In 2025 most ratios are 1, but six firms share a ratio of 1.335. These firms close their books in June, and prices rose by a factor of 1.3355 between June 2025 and June 2026. The Argentine sample is small, but the match is exact enough to leave little doubt that the mechanism is the same. In Poland, 92\% to 99\% of ratios equal 1 and no other
+value recurs.
+
+\section{Consequences}
+\label{sec:conseq}
+
+\subsection{Growth and levels}
+
+Table~\ref{tab:growth} and Figure~\ref{fig:growth} compare median growth computed
+in three ways: from the delivered figures, after deflating each year by its own
+price index, and in consistent units.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Median annual growth under three treatments of the unit (\%)}
+\label{tab:growth}
+\plaintab{t_growth}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Growth is year on year, firm by firm, for firm-years whose unit is
+known in both years. ``Deflated by own-year CPI'' uses the year-end index for
+balances and the annual average for revenue. Total assets in 2022 also reflect the
+move from historical to indexed cost.
+\end{singlespace}
+\end{table}
+
+\begin{figure}[htbp]
+\begin{singlespace}
+\centering
+\includegraphics[width=\textwidth]{figs/units_growth.pdf}
+\caption{Median real growth when each year is deflated by its own price index and
+when the recovered unit is used.}
+\label{fig:growth}
+\end{singlespace}
+\end{figure}
+
+The largest errors are in 2022. Deflating in the usual way, the median firm's real
+debt rises by 34\%. In consistent units it falls by 11\%. Real revenue appears to
+grow by 125\% and in fact grew by 23\%. A researcher studying credit during the
+period of low interest rates would conclude that Turkish firms borrowed heavily,
+when the real value of their debt was shrinking.
+
+After 2022 the error changes sign. Each column is then ahead of its own year, but
+by less every year as inflation slows, so growth is understated. Real debt appears
+to fall by 20\% in 2023, compared with 10\% in consistent units. For 2025 even the
+direction differs: a fall of 4\% as usually measured, against a rise of 11\%. The combined effect is a spurious boom in 2022 followed by a spurious slump,
+and the turning point coincides with the start of monetary tightening in 2023.
+
+The same calculation indicates the bias in a comparison between countries. The
+average log gap between a Turkish firm's unit and its own year's price level is
+0.43 in 2022, 0.33 in 2023, 0.27 in 2024 and 0.14 in 2025. A comparison of
+CPI-deflated firm outcomes between T\"{u}rkiye and an unaffected country would
+carry these gaps in full.
+
+\subsection{Regressions within T\"{u}rkiye}
+\label{sec:reg}
+
+Table~\ref{tab:did} estimates equation~\eqref{eq:did} for debt and assets, with
+$\mathrm{Post}_t=1$ from 2022, using delivered and consistent units. By
+Proposition~\ref{prop:bias}, the last column is the bias. The purpose is to compare
+the two estimates. We do not interpret either as a causal effect.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Firm characteristics interacted with the period from 2022}
+\label{tab:did}
+\widetab{t_did}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Each row is a separate regression with firm and year effects,
+2017--2025. Characteristics are measured in 2021 and standardised, except the
+indicator in the last two rows. Standard errors are clustered by firm. FX debt
+exposure is the net foreign-currency liability position over total assets.
+\end{singlespace}
+\end{table}
+
+For foreign-currency debt, export share, short-term debt share, leverage and size,
+the bias is at most 0.011 in absolute value per standard deviation. None of the
+conclusions would change. This is reassuring for studies that use such
+characteristics within one country, and it is the result of a fact that could not
+be known in advance: in this sample, these characteristics are only weakly related
+to which firms restate.
+
+The last two rows show what happens when treatment is related to restatement. The
+34 firms that did not restate in 2022 or 2023 have, in delivered data, assets that fall by 0.29 log points relative to other firms ($p=0.012$). In consistent units the difference is 0.08 and is not statistically significant. For debt the bias is just as large, 0.21, but debt varies so much between firms that neither estimate is significant.
+
+Table~\ref{tab:event} breaks this comparison down by year. In delivered data the
+relative assets of these firms collapse by 0.64 log points in 2022. In consistent units the change is 0.18. The unit accounts for 0.46 of the difference in 2022 and
+0.35 in 2023. From 2024, when these firms are also scaled by the index, it accounts
+for almost nothing.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Log total assets of firms that never restated, relative to other firms
+and to 2021}
+\label{tab:event}
+\plaintab{t_event}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Coefficients on year indicators interacted with an indicator for
+the 34 firms whose columns were nominal in both 2022 and 2023. Firm and year
+effects; 551 firms; standard errors clustered by firm. The base year is 2021.
+\end{singlespace}
+\end{table}
+
+We do not claim that nothing happened to these firms. They were already on a different
+path before 2022, as the coefficients for 2017 and 2019 show. The remaining gap in
+consistent units is also hard to interpret, because the assets of the other firms were
+moved up to indexed cost at the same time. The point is about timing. The delivered
+data show a sudden break in 2022, of the kind an event study is designed to detect,
+and most of it is the unit. A study that used foreign-currency reporting as its
+treatment would find that break.
+
+\subsection{Leverage and the measurement basis}
+
+Restatement raises the book value of old plant and equity but leaves debt
+unchanged, so it should lower measured leverage for reasons that have nothing to do
+with borrowing. Converting units cannot remove this effect. Median debt to assets
+among restated firms did fall, from 0.21 in 2021 to 0.15 in 2022 and 0.12 in 2023.
+
+It is tempting to attribute this fall to the accounting change. The firms that did
+not restate allow a check, and it is not conclusive. Relative to them, leverage of
+restated firms fell by 2.8 percentage points after 2021, with a standard error of
+2.9 points. Some of the fall is likely to be real, because inflation reduced the
+real value of debt for all firms. With only 34 comparison firms we cannot separate
+the two, and we suggest that changes in Turkish leverage across 2021--2022 should
+not be interpreted without further evidence.
+
+\subsection{Borrowing costs}
+\label{sec:cost}
+
+The implied borrowing cost in equation~\eqref{eq:rate} is a standard way to follow
+the price of credit when loan contracts are not observed. Vietnam, where there is
+no restatement, shows that it works. Between 2011 and 2023 the median implied cost has a correlation of 0.98 with the average bank lending rate, and 0.87 in annual changes (Figure~\ref{fig:cost}, right panel).
+
+\begin{figure}[htbp]
+\begin{singlespace}
+\centering
+\includegraphics[width=\textwidth]{figs/units_borrowing.pdf}
+\caption{Median implied borrowing cost. Left: T\"{u}rkiye, delivered and in
+consistent units, with the average policy rate. Right: Vietnam, with the average
+bank lending rate, which is available to 2023.}
+\label{fig:cost}
+\end{singlespace}
+\end{figure}
+
+For T\"{u}rkiye we compute the measure twice. The first uses delivered figures. The
+second converts interest and both debt balances to ordinary nominal money, so that
+the result can be compared with a nominal policy rate. Table~\ref{tab:cost} shows
+both.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Median implied borrowing cost in T\"{u}rkiye (\%)}
+\label{tab:cost}
+\widetab{t_borrowing}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Interest expense is from Yahoo Finance, rescaled to the unit of the
+brokerage data with the ratio of the two revenue figures. Firms with a known unit
+in both years; rates above 300\% are dropped. Policy rates are from the Bank for International Settlements.
+\end{singlespace}
+\end{table}
+
+In 2022 the delivered measure is 21.9\% and the corrected measure 16.4\%. The gap
+narrows as inflation slows, to 1.0 point in 2025. Because the error is largest at
+the start, it flattens the increase. Among the 287 firms observed in both 2022 and
+2024, the median cost rises from 15.4\% to 25.5\% in consistent units, an increase
+of 10.1 points. In delivered data it rises from 20.5\% to 27.5\%, or 7.0 points.
+Uncorrected data thus understate the increase by 31\%.
+
+The average policy rate rose by 36.3 points over the same period. The corrected
+figures imply that about 28 cents of each policy point had reached the average cost
+of debt by 2024, against 19 cents in delivered data. This is a description of the
+two series and not an estimate of a causal effect. Credit controls and changes in
+the mix of lira and foreign-currency loans were also at work, and four annual
+observations cannot establish how closely the measure follows policy.
+
+The size of the increase depends on how implausibly high rates are treated
+(Table~\ref{tab:trim}). Dropping firms with rates above 50\% reduces it to 5.9 points in
+consistent units. The direction of the error does not change: delivered data
+understate the increase by 29\% to 42\% whatever limit is used.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Rise in the median borrowing cost, 2022 to 2024, by treatment of high rates}
+\label{tab:trim}
+\widetab{t_trim}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Percentage points, firms observed in both years. Table~\ref{tab:cost}
+uses the 300\% limit. ``Cents'' is the rise per percentage point of the average policy
+rate, times 100.
+\end{singlespace}
+\end{table}
+
+\section{Two further limits of financial statements}
+\label{sec:hazard}
+
+\subsection{Financial expenses are not interest}
+\label{sec:bundled}
+
+Studies of borrowing costs in T\"{u}rkiye before 2021 face another difficulty. The
+only long series in the brokerage data is ``financial expenses''. Interest is one
+part of that line. Table~\ref{tab:bundled} compares it with interest expense from
+Yahoo for the years when both exist. The median ratio is between 1.8 and 3.2.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Borrowing cost computed from the financial-expense line}
+\label{tab:bundled}
+\widetab{t_bundled}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} The bundled cost is financial expenses over average debt, in
+consistent units. The last column is the median, across firms, of financial
+expenses over interest expense. Depreciation is the change in lira per dollar
+between year-ends.
+\end{singlespace}
+\end{table}
+
+Exchange losses on foreign-currency debt are normally recorded in this line. If
+they matter, the line should rise more for firms with foreign-currency debt in
+years when the lira falls. Table~\ref{tab:bfx} tests this with firm and year
+effects. For 2016--2021, before restatement, the coefficient on lagged
+foreign-currency debt times depreciation is 0.22 (standard error 0.04). A firm with
+net foreign-currency debt equal to 30\% of its assets would record additional
+financial expenses of about 2.6\% of assets in a year in which the dollar rises by
+40\%, as it did in 2018. That is a large amount compared with median interest
+expense, which is 3.2\% of assets for firms with foreign-currency debt in
+2022--2025.
+
+\begin{table}[htbp]
+\begin{singlespace}
+\centering
+\caption{Do financial expenses contain exchange losses?}
+\label{tab:bfx}
+\widetab{t_bundled_fx}
+\par\vspace{0.4em}\footnotesize\raggedright
+\textit{Notes:} Firm and year effects; standard errors clustered by firm. Dependent
+variables are scaled by total assets and winsorised at 1\% and 99\%. FX debt is net
+foreign-currency liabilities over total assets, set to zero for firms with a net
+asset position.
+\end{singlespace}
+\end{table}
+
+Two qualifications apply. First, part of this effect may be interest. When the lira falls, interest on foreign-currency debt also costs more in lira, and in 2022--2025 Yahoo's interest expense itself rises with foreign-currency debt and depreciation, with a coefficient of 0.13 (standard error 0.05). We cannot run the same test before 2022, when only the bundled line exists.
+
+Second, exchange losses are not the whole explanation. In 2022--2025, the gap between
+financial expenses and interest is no larger for firms with more foreign-currency
+debt when the lira falls. The median gap is in fact larger for firms without net
+foreign-currency debt (4.7\% of assets) than for those with it (1.6\%). Other items,
+such as bank charges, financing costs on trade payables and gross exchange losses
+of firms that also have foreign-currency assets, may contribute. We cannot
+separate them. The practical conclusion does not depend on the split: the line
+should not be used as interest expense, and a borrowing cost built on it will react
+to the exchange rate as well as to interest rates.
+
+\subsection{Annual statements are too noisy to reveal repricing exposure}
 \label{sec:exposure}
 
+Statements do not disclose whether a firm's debt has a floating rate. A natural
+substitute is to estimate it: regress each firm's annual borrowing cost on market
+interest rates and use the slope as a measure of exposure. We tried this for 502 Vietnamese firms over 2012--2022 and for 256 Turkish firms over 2012--2021, controlling for the exchange rate. The Turkish sample stops before the first restated column.
 
-\subsubsection{The required object is not disclosed}
+The estimates are not reliable. We split each firm's years at random into two
+halves, estimated the slope in each, and correlated the two sets of estimates
+across firms. Averaged over many splits, the correlation is 0.04 in Vietnam and 0.05 in T\"{u}rkiye. It would be easy to conclude that exposure is not a stable feature of
+firms, but that conclusion does not follow. We simulated data in which every
+firm's exposure is \emph{perfectly} permanent, with the same number of years, the
+same noise and the same overall dispersion of estimates as in the data. The split-half correlation then averages 0.08 in Vietnam, with a 95\% range of 0.00 to 0.15, and 0.06 in T\"{u}rkiye, with a range of $-0.02$ to 0.14. The observed values lie well within these ranges.
 
-Contractual repricing basis does not appear in published statements under either
-regime. Firms disclose borrowings by maturity and sometimes currency, but not by
-repricing terms. We therefore assess the two constructible substitutes, and we
-state at the outset that they fail for two logically distinct reasons rather
-than one. The revealed-sensitivity estimator $\widehat{\theta}$ of this
-subsection is a \emph{regression-generated} proxy: Corollary~\ref{cor:uninformative}
-covers precisely this case, where the estimator is unreliable (low split-half
-correlation) but, conditional on being estimated at all, targets the right
-construct. The balance-sheet proxies of Section~\ref{sec:balanceproxies}---short-term
-debt share and FX exposure---are the opposite failure: both are highly reliable
-traits (split-half correlations of $0.83$--$0.94$, Table~\ref{tab:split}) that
-turn out to be \emph{construct-invalid}, conflating repricing exposure with
-credit quality. Attenuation from unreliability and bias from measuring the wrong
-construct are different problems with different remedies, and Corollary~\ref{cor:uninformative}'s
-attenuation result licenses no conclusion whatsoever about the second.
+Low split-half reliability is thus what one would see if exposure were entirely
+stable and about ten annual observations were too few to measure it. It would also
+be seen if exposure varied over time. The data cannot distinguish the two. For
+T\"{u}rkiye the test is weaker still, because the borrowing cost is built on
+financial expenses. Similar problems of precision are well known for equity betas
+\citep{blume1971,vasicek1973}, where high-frequency data offer a remedy that annual
+accounts do not. Our conclusion is limited: firm-level exposure estimated from ten
+annual statements should not be used to classify firms, and a zero result obtained
+with it is not evidence that exposure does not matter.
 
-\subsubsection{Revealed repricing sensitivity}
+\section{Guidance and limitations}
+\label{sec:practice}
 
-We estimate \eqref{eq:beta} firm by firm over a window ending before treatment.
-The FX term is included jointly rather than as a nuisance control, because
-Section~\ref{sec:price} established that much of the movement in Turkish
-realised cost is currency revaluation.
+\subsection{What to do}
 
-\begin{remark}[A data-quality asymmetry between the two countries]
-\label{rem:datacaveat}
-This regression's dependent variable is realised borrowing cost, and for
-T\"{u}rkiye no clean, decade-long alternative to the İş Yatırım history
-exists: Section~\ref{sec:price} shows that history's \emph{Financial
-Expenses} field bundles foreign-exchange revaluation and correlates only
-0.495 with an independent source, precisely because it is contaminated over
-much of the window this estimation spans. The paper's main
-difference-in-differences tests (Section~\ref{sec:mainresults}) do not
-share this problem---they use a clean, independently sourced series for
-Turkish flow outcomes and reserve the İş Yatırım history only for outcomes
-that do not involve interest expense---but no such clean series exists with
-enough history to redo \emph{this} estimation, which by construction needs
-a decade, not the four years the clean source covers. We therefore treat
-Vietnam's estimate, built on an unbundled series throughout, as the primary
-evidence for what follows in this section; T\"{u}rkiye's points the same
-way but should be read with the caveat that some of its measured
-instability may reflect this documented contamination rather than purely a
-structural property of contractual exposure. We have not found a way to
-separate the two with the data at hand.
-\end{remark}
+For firm data from a country that applies IAS 29, or has recently started or
+stopped, we suggest the following steps.
 
-On conventional diagnostics the estimates behave: 71\% of Vietnamese firms and
-67\% of Turkish firms return a positive $\widehat{\theta}$, the mean Vietnamese
-estimate implies that a one-point rise in the lending rate raises a firm's cost
-of funds by roughly 0.79 points, and median in-sample $R^2$ is 0.29 in Vietnam
-and 0.34 in T\"{u}rkiye on the full 2012--2022 estimation window---a distinct
-quantity from the split-half-window fit of 0.66 and 0.71 reported above and
-in Table~\ref{tab:split} below, since the two are computed on windows of
-different length. Propositions~\ref{prop:split}--\ref{prop:r2} supply the
-tests these diagnostics cannot pass, reported in Table~\ref{tab:split}.
+\begin{enumerate}
+\item \textbf{Run the cash test first.} Divide opening cash by the previous
+column's closing cash and tabulate the most common values by year. A cluster away
+from 1 that equals a ratio of price indices shows mixed units. This requires two
+lines from the cash-flow statement and a published index.
+\item \textbf{Record the date of download} and whether the vendor updates past years
+with annual reports, with interim reports or by its own indexation. The position of the break depends on both.
+\item \textbf{Convert before deflating.} Divide by the price level of the recovered
+unit, not by that of the calendar year.
+\item \textbf{Keep the two components of a ratio in one column}, or convert the
+earlier one. Average balances, growth rates, accruals and investment computed from
+changes in fixed assets all combine columns.
+\item \textbf{Report the coefficient of Proposition~\ref{prop:bias}.} Regressing the
+log unit on the treatment takes one line of code and gives the exact bias in a
+log-linear model.
+\item \textbf{Do not treat foreign-currency reporters as a clean control group.}
+They differ in unit from other firms, and in some data they are scaled as well.
+\item \textbf{Treat ratios of debt to assets or equity across the first restated
+year as a break in series}, even in consistent units.
+\end{enumerate}
 
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Split-half reliability of candidate exposure measures}
-\label{tab:split}
-\noindent\footnotesize Each firm's usable years are partitioned into two
-halves 200 times, independently at random; the table reports the
-correlation between the two halves' estimates, averaged across the 200
-partitions, by country. The computation is scripted in full in the
-accompanying replication code. The T\"{u}rkiye column for $\widehat{\theta}$
-and $\widehat{\gamma}$ carries the data-quality caveat of
-Remark~\ref{rem:datacaveat}; Vietnam's is the primary
-evidence.\par\vspace{0.4em}
-\begin{tabular}{lrr}
-\toprule
-Measure & T\"{u}rkiye & Vietnam \\
-\midrule
-Repricing sensitivity $\widehat{\theta}$ & $\mathbf{+0.045}$ & $\mathbf{+0.054}$ \\
-FX sensitivity $\widehat{\gamma}$        & $+0.003$ & $+0.059$ \\
-Short-term debt share                    & $+0.828$ & $+0.903$ \\
-Export share                             & $+0.935$ & --- \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
+Where a vendor offers figures as first reported, these avoid mixed units up to the
+first year of application. They do not remove the break itself, because later
+reports are published in restated form only.
 
-By Proposition~\ref{prop:split} these correlations \emph{are} the reliability
-ratio $\lambda$. Both are within 0.06 of zero, so by
-Corollary~\ref{cor:uninformative} the treatment estimand is attenuated to
-essentially zero and carries almost no information about $\beta$. The measured
-balance-sheet characteristics in the lower rows behave as far more stable
-traits, so the failure is specific to regression-estimated quantities.
-Table~\ref{tab:decomp} reports the resulting variance decomposition.
+\subsection{Limitations}
 
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Variance decomposition of estimated repricing sensitivities}
-\label{tab:decomp}
-\begin{tabular}{lrr}
-\toprule
-& Vietnam & T\"{u}rkiye \\
-\midrule
-$\Var(\widehat{\theta})$                       & $5.25\times10^{-4}$ & $1.30\times10^{-4}$ \\
-Sampling component $\sigma^2_u$                & $4.03\times10^{-5}$ & $4.35\times10^{-5}$ \\
-Reliability implied by sampling noise alone    & 0.923 & 0.664 \\
-Measured split-half correlation                & $+0.054$ & $+0.045$ \\
-Permanent component $\sigma^2_\theta$          & $2.85\times10^{-5}$ & $5.88\times10^{-6}$ \\
-Transitory component $\sigma^2_\nu$            & $4.56\times10^{-4}$ & $8.03\times10^{-5}$ \\
-Transitory share of dispersion                 & \textbf{86.9\%} & \textbf{61.9\%} \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
+We infer units from the data and checked them against company reports for only five large firms. The agreement with published indices and between vendors makes a systematic error unlikely, but individual firms may be misclassified. Between 12\% and 31\% of
+the available ratios are undecoded, depending on the year, and those firms are
+smaller at the median. The conversion treats all flows in a restated column as
+being in year-end money, as the standard requires, and uses the general consumer
+index.
 
-Table~\ref{tab:decomp} applies Proposition~\ref{prop:decomp} and delivers what
-we regard, for Vietnam, as the paper's sharpest methodological finding, with
-T\"{u}rkiye corroborating it subject to Remark~\ref{rem:datacaveat}. Sampling
-noise alone implies reliabilities of 0.923 and 0.664: a conventional power
-calculation, or an inspection of standard errors, would have judged the
-Vietnamese design comfortably feasible and the Turkish one feasible or close
-to it. The split-half correlations nonetheless leave almost none of the
-dispersion permanent, and---netting out the sampling component so the three
-shares sum to the total, as Proposition~\ref{prop:decomp} requires---attribute
-86.9\% of Vietnamese and 61.9\% of Turkish dispersion to a transitory
-component, with the remainder split between the permanent share (5.4\% and
-4.5\%) and sampling noise (7.7\% and 33.6\%). T\"{u}rkiye's sampling component
-is more than four times Vietnam's, and we cannot rule out that the
-FX-contaminated interest-expense history of Remark~\ref{rem:datacaveat}
-inflates it beyond what a clean series would show; we report the number as
-computed rather than adjust it, since we have no principled correction.
+The evidence covers one brokerage source and one aggregator. We have not tested
+the large subscription databases. They may handle restatement better, and the cash
+test provides a simple way to find out. The Argentine sample is small. Finally, the
+growth figures describe firms that were still listed in 2026.
 
-The distinction matters for what one should do about it, and the two
-countries now tell partly different stories. Imprecision is remediable with
-more data; impermanence is not. A firm's estimated repricing sensitivity is
-real within the window in which it is measured and does not persist beyond
-it, so it cannot serve as a pre-determined regressor for a treatment
-occurring later. For Vietnam, Table~\ref{tab:decomp} shows imprecision was
-never close to the binding constraint: quarterly estimation, which raises
-$T$ and shrinks $\sigma^2_u$, would leave the picture essentially unchanged.
-For T\"{u}rkiye the case is weaker but not reversed---sampling noise
-accounts for a third of the dispersion, so a longer or higher-frequency
-panel would recover some real reliability, yet the transitory component
-still dominates the total at 61.9\% against a permanent share of only
-4.5\%, so quarterly estimation would narrow the gap without closing it.
-
-\subsubsection{First-stage prediction}
-
-The decisive test asks whether $\widehat{\theta}$ predicts what it purports to,
-reported in Table~\ref{tab:firststage}.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Does estimated exposure predict the actual change in borrowing cost?}
-\label{tab:firststage}
-\begin{tabular}{lrr}
-\toprule
-& T\"{u}rkiye (2022--24) & Vietnam (2022--23) \\
-\midrule
-Coefficient on $\widehat{\theta}$ (standardised) & $-0.036$ & $+0.001$ \\
-$p$-value                                        & 0.27 & 0.54 \\
-$R^2$                                            & 0.035 & 0.002 \\
-Change, lowest tercile                           & $+0.19$ & $+0.006$ \\
-Change, highest tercile                          & $\mathbf{+0.04}$ & $+0.010$ \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-In T\"{u}rkiye the most-exposed tercile records the \emph{smallest} increase in
-realised cost. Median in-sample fit on the split-half windows is 0.66 in
-Vietnam and 0.71 in T\"{u}rkiye against the null benchmark $k/(T-1)=0.50$ of
-Proposition~\ref{prop:r2}---the same order of magnitude as chance, and neither
-approaches the fit a genuine two-parameter relationship would typically
-produce.
-
-\subsubsection{Balance-sheet proxies}
-\label{sec:balanceproxies}
-
-The measured characteristics are reliable but do not identify repricing.
-Regressing the actual change in borrowing cost on standardised pre-period
-characteristics yields $R^2$ below $0.02$ for the short-term debt share,
-leverage, the current ratio, size and interest coverage, in both countries.
-
-The short-maturity share illustrates the confound. It is simultaneously a
-measure of repricing exposure and of credit quality, since firms able to roll
-short-term paper cheaply are disproportionately the strongest borrowers. In
-T\"{u}rkiye the two align and coverage falls monotonically across terciles; in
-Vietnam the credit-quality effect dominates and the ordering inverts, the
-most short-funded tercile being the healthiest in most years ($5.02$ against
-$3.45$ in 2021). A proxy whose sign flips across two structurally similar
-markets is not measuring a single construct.
-
-A natural question is whether this is fixable rather than fatal: if the
-confound is credit quality specifically, residualising the short-term debt
-share against a credit-quality index should isolate the repricing component
-and restore a common sign across countries. We test this directly using
-each firm's pre-period (2021) Altman $Z''$-score---already computed in our
-panels and used elsewhere in this paper only as a discarded post-treatment
-\emph{outcome}, so using its pre-period cross-sectional value here as a
-covariate does not reintroduce the restatement confound of
-Proposition~\ref{prop:restate}. The correlation between standardised
-short-term debt share and standardised Altman $Z''$ is $-0.020$ in
-T\"{u}rkiye and $+0.039$ in Vietnam: statistically and economically
-indistinguishable from zero, so the residualisation removes almost nothing
-(first-stage $R^2\approx0.000$ in both countries) and the tercile-coverage
-pattern is essentially unchanged after residualising. Whatever drives the
-short-term debt share's cross-country instability, it is not well captured
-by the standard credit-quality index; we regard the construct-invalidity
-problem as unresolved rather than fixable by this route, which if anything
-strengthens rather than weakens the case against using this proxy as a
-cross-country exposure or stress measure.
-
-\section{Identification, results and robustness}
-\label{sec:results}
-
-\subsection{Identification}
-\label{sec:ident}
-
-
-\subsubsection{The restatement confound, empirically}
-
-Table~\ref{tab:restate} reports the Turkish median balance-sheet aggregates.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Turkish median balance-sheet aggregates}
-\label{tab:restate}
-\begin{tabular}{lrr}
-\toprule
-Year & Equity / assets & Debt / assets \\
-\midrule
-2017 & 0.472 & 0.217 \\
-2019 & 0.419 & 0.226 \\
-2021 & 0.462 & 0.189 \\
-\textbf{2022} & \textbf{0.558} & \textbf{0.138} \\
-\textbf{2023} & \textbf{0.614} & \textbf{0.111} \\
-2024 & 0.646 & 0.100 \\
-2025 & 0.619 & 0.117 \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-Median leverage more than halves between 2019 and 2024 while equity-to-assets
-rises by over twenty points, in a period of severe tightening and depreciation
-during which no such deleveraging occurred. The break begins in 2022, consistent
-with the April 2022 classification and the restatement of comparatives.
-
-Proposition~\ref{prop:restate} predicts that a design using stock-based outcomes
-will be inconsistent whenever $\Cov(\theta_i,\delta_i)\neq0$. Estimating it with
-FX exposure as treatment returns exactly that pathology: coefficients that are
-highly significant and wrongly signed, with firms holding more foreign-currency
-debt appearing to \emph{improve} after 2023 (implied rate $-0.108$, $p<0.0001$;
-Altman $Z''$ \citep{altman2005} $+0.813$, $p=0.004$; leverage $-0.049$,
-$p<0.0001$); an event-study
-path growing monotonically as restatement compounds ($+0.32$, $+0.83$, $+1.18$
-across 2023--2025); and large significant pre-treatment coefficients. The result
-has every outward mark of a strong causal finding and is an accounting artefact.
-
-\subsubsection{The surviving specification}
-
-Propositions~\ref{prop:restate} and \ref{prop:flow} imply three restrictions.
-Outcomes must be flows: we retain the log implied rate, interest coverage, EBIT
-margin and log debt growth, and discard leverage, equity ratios, return on
-assets and the emerging-market Altman $Z''$ score of \citet{altman2005}, each of
-which combines a monetary numerator with a non-monetary stock. Exposure must predate the restatement, and we
-measure it at 2021. And the pre-period must permit a test of parallel trends;
-because EBIT margin and debt growth require no interest figure, the bundling
-problem of Section~\ref{sec:price} is irrelevant to them and the national
-source's history back to 2015 can be used. The estimating equations are
-\eqref{eq:structural} and its dynamic analogue
-\begin{equation}
-Y_{it} \;=\; \sum_{k\neq 2022}\beta_k\bigl(E_i\cdot\one\{t=k\}\bigr)
-\;+\;\alpha_i\;+\;\lambda_t\;+\;\varepsilon_{it},
-\label{eq:event}
-\end{equation}
-with 2022 omitted and standard errors clustered by firm \citep{petersen2009}.
-Because treatment timing is common within country we avoid the
-negative-weighting and heterogeneity problems identified by
-\citet{goodmanbacon2021}, \citet{dechaisemartin2020}, \citet{callaway2021} and
-\citet{sun2021}, so the two-way estimator remains interpretable here; following
-\citet{roth2022} we report full event paths rather than conditioning on a
-pre-trend test statistic.
-
-\subsection{Results}
-\label{sec:mainresults}
-
-Table~\ref{tab:main} reports the main estimates.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Main estimates: exposure $\times$ post, flow outcomes}
-\label{tab:main}
-\begin{tabular}{llrrrr}
-\toprule
-Country & Exposure / Outcome & Firms & Coef. & SE & $p$ \\
-\midrule
-TR & Short-term share / implied rate    & 466 & $0.018$  & 0.016 & 0.27 \\
-TR & Short-term share / coverage        & 468 & $-0.421$ & 0.718 & 0.56 \\
-TR & Short-term share / EBIT margin     & 499 & $-0.013$ & 0.012 & 0.27 \\
-TR & Short-term share / debt growth     & 502 & $-0.002$ & 0.035 & 0.96 \\
-TR & FX exposure / implied rate         & 491 & $-0.025$ & 0.021 & 0.23 \\
-TR & FX exposure / coverage             & 498 & $0.176$  & 0.733 & 0.81 \\
-TR & FX exposure / EBIT margin          & 547 & $0.023$  & 0.011 & 0.04 \\
-TR & FX exposure / debt growth          & 536 & $-0.055$ & 0.028 & 0.05 \\
-VN & Short-term share / implied rate    & 522 & $-0.002$ & 0.001 & 0.11 \\
-VN & Short-term share / coverage        & 521 & $-0.355$ & 0.497 & 0.48 \\
-VN & Short-term share / EBIT margin     & 522 & $-0.016$ & 0.004 & 0.00 \\
-VN & Short-term share / debt growth     & 522 & $0.059$  & 0.019 & 0.00 \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-Four coefficients reach conventional significance. The event studies show none
-is a treatment effect; Table~\ref{tab:event} reports the sharpest case.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Event study: Turkish short-maturity share on debt growth (base 2022)}
-\label{tab:event}
-\begin{tabular}{lrr@{\hskip 2em}lrr}
-\toprule
-Year & Coef. & SE & Year & Coef. & SE \\
-\midrule
-2015 & $-0.138^{**}$  & 0.068 & 2021 & $-0.232^{***}$ & 0.066 \\
-2016 & $-0.187^{***}$ & 0.065 & 2022 & base & --- \\
-2017 & $-0.162^{***}$ & 0.062 & \textbf{2023} & $\mathbf{-0.220^{***}}$ & 0.069 \\
-2018 & $-0.189^{***}$ & 0.072 & 2024 & $-0.069$ & 0.076 \\
-2019 & $-0.252^{***}$ & 0.070 & 2025 & $-0.191^{***}$ & 0.064 \\
-2020 & $-0.211^{***}$ & 0.057 &      &  &  \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-Figure~\ref{fig:events} plots these coefficients across the full event-study
-window.
-
-\begin{figure}[htbp]
-\begin{singlespace}
-\centering
-\includegraphics[width=\textwidth]{figs/event_studies.pdf}
-\caption{Event studies of exposure interacted with year, with firm and year
-effects and 95\% confidence intervals clustered by firm. The dashed line marks
-the treatment date. Coefficients are non-zero well before treatment and do not
-shift at it.}
-\label{fig:events}
-\end{singlespace}
-\end{figure}
-
-Figure~\ref{fig:events} makes the point visually. Firms with more short-term
-debt grow debt more slowly in every year from 2015
-onward, and the coefficient at treatment is statistically indistinguishable from
-those seven years earlier. The Vietnamese EBIT-margin result has the same
-character, drifting from $+0.020$ ($p<0.01$) in 2015 to $-0.011$ ($p<0.10$) in
-2025 and passing smoothly through the treatment year. These are persistent
-differences between firm types, not responses to monetary policy. What a
-conventional two-year window would report is the difference between the 2022
-base and the 2023--25 average---a difference that exists, is significant, and
-means nothing causal.
-
-\subsection{Cross-country evidence: dose-response and pooled exposure}
-\label{sec:dose}
-
-The two-country design identifies the exposure gradient cleanly but leaves
-open whether its absence is a T\"{u}rkiye-and-Vietnam idiosyncrasy or a general
-property of listed emerging-market firms. We extend the price validation of
-Section~\ref{sec:measure} and the exposure test of this section to the
-five-country, 2021--2025 sample described in Section~\ref{sec:dataonly}, spanning
-tightening doses from T\"{u}rkiye's 36.0 percentage points to Vietnam's 1.5.
-Table~\ref{tab:dose} reports the resulting cross-country comparison.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Dose-response across five countries, 2022 to 2023--24}
-\label{tab:dose}
-\begin{tabular}{lrrrrr}
-\toprule
-Country & Dose (pp) & Firms & $\Delta$ Implied rate (pp) & ICR pre & ICR post \\
-\midrule
-T\"{u}rkiye & 36.00 & 559 & 10.59 & 3.36 & 2.45 \\
-Poland      &  5.00 & 521 &  1.59 & 4.72 & 2.91 \\
-Israel      &  4.65 & 274 &  1.90 & 4.81 & 3.29 \\
-South Korea &  2.50 & 290 &  1.56 & 6.19 & 4.16 \\
-Vietnam     &  1.51 & 570 &  0.13 & 2.91 & 2.23 \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-The change in implied borrowing cost correlates with policy dose at
-$r=0.995$ across the five countries, and median interest coverage falls in
-every single one, from T\"{u}rkiye's 36.0-point tightening down to Vietnam's
-1.5. Figure~\ref{fig:dose} plots the relationship.
-
-\begin{figure}[htbp]
-\begin{singlespace}
-\centering
-\includegraphics[width=0.62\textwidth]{figs/dose_response.pdf}
-\caption{Change in median implied borrowing cost against policy tightening
-dose, five countries, 2022 to 2023--24. The measure is constructed from firm
-statements alone.}
-\label{fig:dose}
-\end{singlespace}
-\end{figure}
-
-A correlation of $0.995$ on five points warrants an immediate caveat rather
-than a boast, and we give it here rather than let the reader discover it
-independently. With $n=5$, a very high correlation is close to mechanical:
-four of the five points already sit on an economically reasonable line, and a
-fifth far enough from the others (T\"{u}rkiye) will produce a high $r$
-regardless of the details of the middle three. We therefore read
-Table~\ref{tab:dose} qualitatively---interest coverage deteriorates in every
-country, in rough proportion to tightening severity, and the pattern is
-consistent with the four additional markets assembled but not carried into
-this table (Section~\ref{sec:dataonly})---rather than
-treating $0.995$ as a precisely estimated population parameter. The
-qualitative claim is the one this design can support; the correlation
-coefficient illustrates it and should not be read as more than that.
-
-We then pool all five countries and estimate the triple interaction
-\begin{equation}
-Y_{ict} \;=\; \beta_1\bigl(E_i P_t\bigr) \;+\;
-\beta_2\bigl(E_i P_t \cdot \mathrm{Dose}_c\bigr) \;+\;
-\alpha_i \;+\; \lambda_{ct} \;+\; \varepsilon_{ict},
-\label{eq:tripledose}
-\end{equation}
-with $E_i$ the pre-period short-term debt share (the only exposure proxy
-constructible on a four-year panel), $\mathrm{Dose}_c$ the country's
-standardised tightening severity, and $\lambda_{ct}$ country-by-year effects.
-If the exposure gradient were real and simply underpowered in
-Section~\ref{sec:mainresults}'s two-country test, $\beta_2$ should be positive and
-significant on distress outcomes as dose rises. Table~\ref{tab:dosegrad}
-reports the estimates.
-
-\begin{table}[htbp]
-\begin{singlespace}
-\centering
-\caption{Pooled exposure $\times$ dose interaction, five countries}
-\label{tab:dosegrad}
-\begin{tabular}{lrrrr}
-\toprule
-Outcome & Firms & $\beta_1$ ($p$) & $\beta_2$ ($p$) \\
-\midrule
-Interest coverage  & 598 & $-0.977$ (0.071) & $\phantom{-}0.050$ (0.840) \\
-EBIT margin        & 598 & $-0.008$ (0.136) & $-0.009$ (0.414) \\
-Implied rate       & 604 & $\phantom{-}0.008$ (0.073) & $\phantom{-}0.032$ (0.047) \\
-\bottomrule
-\end{tabular}
-\end{singlespace}
-\end{table}
-
-The dose interaction is null on both distress outcomes: interest coverage
-($p=0.840$) and EBIT margin ($p=0.414$) show no evidence that the exposure
-gradient steepens with tightening severity. It is significant only for the
-implied rate itself ($p=0.047$)---the mechanical restatement, at firm level,
-of the aggregate result already established in Table~\ref{tab:dose}, not a new
-finding about cross-sectional exposure. Scaling the test across a range of
-monetary shocks that spans more than an order of magnitude produces the same
-conclusion as the two-country design: the price of debt responds to dose, the
-firm-level exposure gradient does not.
-
-We emphasise the limits of this extension. The short-term debt share is the
-proxy shown in Section~\ref{sec:exposure} to conflate repricing exposure with
-credit quality, and the four-year panel available for Poland, Israel and
-South Korea is, by the feasibility condition of Proposition~\ref{prop:feas},
-too short to support the reliability-tested repricing beta of
-Section~\ref{sec:exposure}. This subsection therefore corroborates the
-two-country null under a cruder exposure measure and a wider dose range; it
-does not repeat the decade-long identification test, which remains specific
-to T\"{u}rkiye and Vietnam. Nor have these three countries been
-cross-validated against an independent second source in the manner of
-Section~\ref{sec:measure}'s reconciliation exercise, which was performed only
-for Vietnam and T\"{u}rkiye; their statement quality is assumed rather than
-independently verified, a limitation the two-country panels do not share.
-
-A further limitation concerns whether the three extension countries share the
-structural preconditions---bank-dominated corporate finance, thin corporate
-bond markets---that motivate expecting a floating-rate channel in T\"{u}rkiye
-and Vietnam at all. They plausibly do not to the same degree: South Korea in
-particular has a corporate bond market that BIS assessments of Asia-Pacific
-fixed-income markets describe as comparable in depth to advanced economies',
-materially deeper than T\"{u}rkiye's or Vietnam's, and Israel's is likewise
-more developed than either anchor country's. Firms with ready bond-market
-access can term out interest-rate risk that a bank-dependent firm cannot,
-so if the channel is structurally weaker in these markets for reasons
-unrelated to measurement, the pooled five-country null is consistent with
-external invalidity in three of five countries as well as with the
-measurement failure this paper documents; the two are not distinguishable
-from the aggregate test alone, and only the two-country decade-long design
-(where both countries are surveyed to share the relevant structural
-features) speaks to measurement failure specifically. We also flag a data
-quality concern in the same spirit as Section~\ref{sec:dataonly}'s: the
-short-term debt share used as the pooled proxy has a South Korean median of
-essentially $1.0$ in the reported panel, and closer inspection shows most of
-that mass is firms with a missing long-term-debt field rather than firms
-genuinely carrying no long-term debt---a construction artefact of the
-Yahoo-sourced multi-country build, not a verified institutional fact, and a
-further reason to read the three-country extension as corroborating rather
-than adding independent countries' worth of evidence.
-
-\subsection{Robustness}
-\label{sec:robust}
-
-
-
-\paragraph{Placebo treatment.} Assigning a false treatment at 2018 and
-restricting to 2015--2021 returns nothing for Vietnam: $-0.791$ ($p=0.19$) on
-interest coverage and $+0.004$ ($p=0.51$) on EBIT margin. The design is not
-mechanically generating significance, which supports reading
-Section~\ref{sec:mainresults}'s significant coefficients as genuine pre-existing
-trends.
-
-\paragraph{Sample-size stability.} The Turkish estimates were computed at three
-sample sizes as collection proceeded. At 83 firms the specification returned
-$+0.886$ on the Altman $Z''$ score ($p=0.045$) with significant pre-trends; at
-158 firms both vanished; at 585 firms the estimates are those of
-Table~\ref{tab:main}. Roughly a third of the eventual sample produced a
-significant wrong-signed result with apparent pre-trend violation.
-
-\paragraph{Alternative specifications.} Results are unchanged under
-winsorisation at 1\%/99\% rather than 2\%/98\%; exposure measured at 2020 or as
-the 2020--21 mean; exclusion of the smallest asset tercile; and exclusion of
-2022 to guard against restated comparatives.
-
-\paragraph{What would overturn the null.} Table~\ref{tab:decomp} is explicit
-that quarterly estimation would shrink $\sigma^2_u$ and leave $\sigma^2_\nu$
-untouched; for Vietnam that component was never close to the binding
-constraint, and for T\"{u}rkiye it is a third of dispersion but still the
-minority share, so a higher-frequency panel would narrow the gap without
-closing it. Portfolio sorting would average away the transitory component at
-the cost of the heterogeneity that motivates the exercise. Machine-readable
-disclosure of repricing basis would remove the problem entirely.
-
-\section{Discussion and conclusion}
+\section{Conclusion}
 \label{sec:conclusion}
 
-\subsection{Why a null of this kind is informative}
-\label{sec:whyinformative}
+Inflation accounting makes the two columns of one annual report comparable. It also
+means that columns taken from different reports are not comparable, and most
+databases are built from columns of different reports. In Turkish data this creates a
+spurious boom in 2022 and a spurious slump afterwards, raises measured borrowing
+costs and hides part of their increase. Regressions with firm and year effects are
+largely protected unless the treatment is related to which firms restate, and
+whether it is can be checked directly.
 
-Null results invite the suspicion of low power, and we address it directly.
-Over the analysis three separate significant results appeared and each was shown
-to be an artefact: a Turkish effect of $+0.886$ ($p=0.045$) that vanished when
-the sample doubled; the FX results, which were accounting restatement; and the
-final flow-based coefficients, which were pre-existing trend. Each was caught by
-a diagnostic---sample expansion, an accounting-mechanics argument, an extended
-event window---that a conventional specification would not have run. A design
-generating three false positives before generating a null is informative about
-the design.
-
-\subsection{Implications for practice}
-\label{sec:implications}
-
-
-\emph{Validate the price measure against the policy path.} A measure that cannot
-reproduce a known aggregate should not be used to estimate an unknown
-cross-section; this test is what exposed the bundled-expense problem.
-
-\emph{Report split-half reliability whenever exposure is estimated.} By
-Proposition~\ref{prop:split} it is the attenuation factor itself, not merely a
-diagnostic correlated with it, and by Proposition~\ref{prop:decomp} it separates
-imprecision from impermanence. Standard errors and power calculations cannot:
-in our data they indicated reliabilities of 0.664--0.923 where the split-half
-estimate of the true permanent share was under 6\%.
-
-\emph{In inflation-accounting regimes, prefer flows.} By
-Proposition~\ref{prop:restate} the contamination enters as an interaction and
-fixed effects do not address it; by Proposition~\ref{prop:flow} ratios of flows
-escape it, with the qualification of Remark~\ref{rem:monetarygainloss}: a flow
-outcome that itself bundles the IAS~29 net monetary gain or loss is only
-partially protected.
-
-\emph{Extend the pre-period until parallel trends can genuinely be tested.}
-Restricting to outcomes with long history revealed that our significant
-coefficients were decade-long trends; a two-year window would have produced a
-publishable false positive.
-
-The four points above address researchers designing statement-based studies.
-A supervisor or financial-stability unit asking a related question---how
-exposed is my banking system's corporate borrower base to further
-tightening?---needs a different translation of the same findings.
-
-\emph{Do not build a firm-level early-warning ranking from an estimated
-repricing beta.} Section~\ref{sec:exposure}'s decomposition shows the
-dispersion in $\widehat{\theta}$ is overwhelmingly transitory: a supervisor
-ranking firms by this quarter's estimated sensitivity would be ranking mostly
-noise, and the ranking would not survive to the next quarter it was meant to
-inform.
-
-\emph{Do not use the short-term debt share alone as a cross-country stress
-proxy.} Section~\ref{sec:balanceproxies} shows it conflates repricing
-exposure with credit quality and residualising against a standard
-credit-quality index (Altman $Z''$) does not fix this; a high short-term
-share can mean rollover risk or can mean a strong borrower rolling cheap
-paper, and the two markets in our sample sit on opposite sides of that
-ambiguity.
-
-\emph{Use the validated implied borrowing cost as a surveillance indicator
-where registry data is unavailable.} It is the one measure in this paper
-that recovers a known aggregate from statements alone, and does so cheaply,
-across countries, and without requiring supervisory access.
-
-\emph{Treat repricing-basis disclosure as a data gap worth closing, not an
-unusual ask.} The European Central Bank's AnaCredit credit-registry
-framework and the Basel Committee's interest-rate-risk-in-the-banking-book
-(IRRBB) standard both already require or enable exactly this
-breakdown---by regulatory reporting and by supervisory return
-respectively---for the banking systems that hold this debt; extending an
-equivalent disclosure to the borrowing firms themselves, or compiling a
-debt-at-risk metric from it in the manner surveyed in the IMF's Global
-Financial Stability Report, would close the gap this paper's null
-identifies directly, and cheaply relative to building a registry from
-scratch.
-
-\subsection{Conclusion}
-\label{sec:concl}
-
-
-Published financial statements support a genuine, validated measure of the price
-of corporate debt, and it recovers monetary policy paths in a severe Turkish
-tightening and a mild Vietnamese one. Using it we document pass-through of
-roughly one-third, a halving of median Turkish interest coverage, and a data field
-that conflates currency shocks with interest costs.
-
-Statements do not support a measure of which firms are contractually exposed to
-repricing. Our framework explains why in a form that is testable rather than
-rhetorical: the estimand is attenuated by the reliability of the exposure
-proxy, and that reliability is identified by a split-half correlation
-indistinguishable from zero. We take Vietnam as the primary evidence for this,
-since its estimate is built on an interest-expense history we can validate
-throughout; T\"{u}rkiye's matching result corroborates it but carries the data
-caveat of Remark~\ref{rem:datacaveat}, and we report it as such rather than
-as independent confirmation. In both countries the dispersion in estimated
-sensitivities is overwhelmingly transitory rather than permanent (87\% and
-62\%)---so the failure is predominantly impermanence, which more data narrows
-only partially in T\"{u}rkiye and, for Vietnam, essentially not at all.
-
-A sceptical reading of this null deserves airing rather than dismissal. The
-panel we estimate exposure from is not a random sample of firms subject to
-monetary tightening; it is the sample of firms that were listed, filed
-statements, and survived long enough to enter a decade-plus estimation window.
-If the firms most exposed to repricing risk are disproportionately the ones
-that delisted, merged or failed before or during the tightening we study---the
-attrition problem flagged as an open limitation in
-Section~\ref{sec:dataonly}---then a genuine cross-sectional exposure gradient
-could exist in the population of Turkish and Vietnamese firms while being
-invisible in the surviving, listed subset we observe. We cannot rule this out
-with the data at hand, and we doubt it can be ruled out by any design built
-solely on published statements: the same institutional gap that keeps
-contractual exposure from being observed also keeps the researcher from
-characterising who is missing from the observed sample. This is a second,
-independent route to caution about the null, distinct from the measurement-
-reliability argument above---not a reason to doubt that argument, but a reason
-not to over-read the null as proof the exposure channel is dormant rather than
-merely unobservable from where we stand.
-
-The implication is not that the channel fails to operate; our aggregate evidence
-is consistent with its operating forcefully in T\"{u}rkiye. It is that the
-cross-sectional question---\emph{which} firms bear the adjustment---requires
-contractual data. Researchers without registry access should direct effort
-toward the aggregate and price-side questions statements can answer, and toward
-making repricing terms disclosable, rather than toward proxies that cannot carry
-the weight placed on them.
-
-A result independent of either verdict deserves its own emphasis before
-closing. The inflation-accounting confound we formalise
-(Proposition~\ref{prop:restate}) and its remedy
-(Proposition~\ref{prop:flow}) are not specific to T\"{u}rkiye's tightening or
-to floating-rate exposure. Any difference-in-differences design that combines
-a treatment date with an accounting regime restating non-monetary items by a
-vintage-dependent factor---IAS~29/TMS~29 hyperinflation accounting, but
-equally a large one-off revaluation elsewhere---inherits the same
-exposure-by-post interaction that two-way fixed effects cannot absorb, and the
-same fix: outcomes built from a ratio of two flows are invariant to it, in
-logs. We regard this as the paper's most exportable methodological result,
-independent of what a reader concludes about the exposure-measurement question
-above, and applicable well beyond the two countries and the specific channel
-studied here.
+The problem can be detected with two lines of the cash-flow statement and corrected
+with a published price index. We suggest that this check become routine for firm data
+from economies with high inflation, and that vendors state the measuring unit of
+each column.
 
 \backmatter
 
@@ -1819,6 +854,9 @@ interests.
 
 \noindent\textbf{Funding.} This research received no specific grant from any
 funding agency in the public, commercial, or not-for-profit sectors.
+
+\noindent\textbf{Ethics approval.} Not applicable. The study uses published company
+accounts and official statistics.
 
 \noindent\textbf{Data and code availability.} The data and code that support
 the findings of this study are available in a public replication repository,
@@ -1838,57 +876,28 @@ article.
 \section{Proofs}
 \label{app:proofs}
 
-\begin{proof}[Proof of Proposition~\ref{prop:atten}]
-Write the regressor as $X_{it}=\widehat{\theta}_iP_t$ and let $\tilde{X}$ denote
-its residual after projecting out firm and year effects. Because $P_t$ varies
-only over time and $\widehat{\theta}_i$ only across firms, the within
-transformation yields
-$\tilde{X}_{it}=(\widehat{\theta}_i-\bar{\theta})(P_t-\bar{P})$. Using
-\eqref{eq:proxy} and $u_i\perp\theta_i$,
-\[
-\Cov(\tilde{Y},\tilde{X})=\beta\,\sigma_\theta^2\,\Var(P),
-\qquad
-\Var(\tilde{X})=(\sigma_\theta^2+\sigma_u^2)\,\Var(P).
-\]
-The ratio is $\lambda\beta$.
+\begin{proof}[Proof of Proposition~\ref{prop:cash}]
+Let $m$ be the nominal cash balance at the end of year $t-1$. A figure that is
+nominal at date $s$ and stated at price level $P$ is multiplied by $P/C_s$, so
+closing cash in column $t-1$ is delivered as $mP_{i,t-1}/C_{t-1}$. In a nominal
+column $t$, opening cash is $m$, and the ratio is $C_{t-1}/P_{i,t-1}$. In a column
+restated to date $u$, opening cash is $mC_u/C_{t-1}$, and the ratio is
+$C_u/P_{i,t-1}$. In a nominal column scaled as a whole from date $t$ to date $u$,
+opening cash is $mC_u/C_t$, and the ratio is $(C_{t-1}/P_{i,t-1})(C_u/C_t)$.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{prop:split}]
-$\Cov(\widehat{\theta}^{(1)},\widehat{\theta}^{(2)})
-=\Var(\theta)=\sigma_\theta^2$ since the errors are mutually independent and
-independent of $\theta$. Each variance is $\sigma_\theta^2+\sigma_u^2$.
+\begin{proof}[Proof of Proposition~\ref{prop:bias}]
+Since $\log X_{it}=\log(X_{it}/P_{it})+\log P_{it}$ and least-squares coefficients
+are linear in the dependent variable for given regressors and observations, the
+coefficient in the first regression is the sum of the coefficients in the other
+two.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{prop:feas}]
-Substitute \eqref{eq:sampvar} into \eqref{eq:lambda} and solve the inequality
-$\sigma^2_\theta/(\sigma^2_\theta+\sigma^2_u)\ge\lambda^{*}$ for $T$.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:decomp}]
-The variance decomposition is immediate from independence. The covariance across
-windows is $\Var(\theta)=\sigma^2_\theta$ because both $\nu$ and $u$ are
-window-specific. Rearranging gives $\sigma^2_\nu$.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:r2}]
-Standard: under the null the explained and residual sums of squares are
-independent $\chi^2$ variates with $k$ and $T-k-1$ degrees of freedom, so their
-normalised ratio is Beta distributed with the stated parameters, whose mean is
-$k/(T-1)$.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:restate}]
-Substituting \eqref{eq:restate},
-$\ell^{*}_{it}=\ell_{it}-c_t\one\{t\ge t_0\}-\delta_i c_t\one\{t\ge t_0\}$. The
-second term varies only with $t$ and is absorbed by $\lambda_t$. The third term
-varies across firms and only after $t_0$; it is therefore collinear with the
-regressor $\theta_iP_t$ to the extent that $\delta_i$ covaries with $\theta_i$,
-and projecting it onto $\theta_iP_t$ yields the stated bias. Firm effects
-$\alpha_i$ cannot absorb it because it is zero before $t_0$ and non-zero after.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:flow}]
-Immediate from $X^{*}=\psi_tX$, $Z^{*}=\psi_tZ$ and $D^{*}=D$.
+\begin{proof}[Proof of Proposition~\ref{prop:ratio}]
+Lagged debt in the unit of column $t$ is $kD_{i,t-1}$. The numerator is the same in
+both versions, so the ratio of the two is
+$(D_{it}+kD_{i,t-1})/(D_{it}+D_{i,t-1})$, a weighted average of $1$ and $k$ with
+positive weights.
 \end{proof}
 
 \end{appendices}
