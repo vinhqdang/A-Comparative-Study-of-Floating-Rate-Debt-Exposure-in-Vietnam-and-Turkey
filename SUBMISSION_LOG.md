@@ -262,3 +262,30 @@ Orbis; 12-31% of firm-years undecoded; 34 never-restated firms.
 Before submitting: choose a journal (no APC, no submission fee, Q1/Q2, checked
 on the journal's own page), put its name in `cover-letter.tex`, check its
 abstract limit (now about 230 words) and add the repository link.
+
+## 2026-12-23 (formatted for Emerald *Journal of Financial Reporting and Accounting*)
+
+Prepared the complete submission package in `paper/jfra/` via
+`src/build_jfra_manuscript.py` (every table value read directly from
+`results/units/*.csv`), tailored to *Journal of Financial Reporting and
+Accounting* (JFRA, Emerald Publishing) guidelines:
+
+- **Article type & word count**: Research Paper; 4,412 words of text, appendix
+  and references + 9 exhibits (6 tables, 3 figures × 280 words = 2,520) =
+  **6,932 words total** (within the 8,000-word limit).
+- **Structured abstract**: 241 words total including mandatory Emerald
+  sub-headings (*Purpose*, *Design/methodology/approach*, *Findings*,
+  *Practical implications*, *Originality/value*), 6 keywords and paper type
+  (within the 250-word limit).
+- **Double-anonymous peer review**: Separated into `manuscript_anonymized.docx`,
+  `tables.docx` (Tables I–VI in Roman numerals, combining related panels so no
+  empirical result is lost), `figures/Figure_1..3.{tif,jpeg}` (300 DPI) +
+  `figures_captions.docx`, `title_page_and_author_details.docx` (author
+  details, biography, ORCID, funding/AI/data declarations) and
+  `cover_letter.docx`. Verified zero author-identifying text or `.docx`
+  metadata in all anonymized files.
+- **Referencing**: Converted all 25 cited references to Emerald Harvard style
+  (italicised *et al.*, lowercase after colons/dashes in article titles, DOIs
+  included).
+- Ready for ScholarOne upload to JFRA.
+
