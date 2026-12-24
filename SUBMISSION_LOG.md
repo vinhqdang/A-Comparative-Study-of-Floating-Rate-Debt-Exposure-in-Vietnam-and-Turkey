@@ -341,3 +341,13 @@ Before pressing submit
 Author contributions and the ethics statement are entered in the submission form
 only; the journal asks that they appear in no uploaded file, so they were removed
 from the title page.
+
+## 2026-12-24 (submitted to *Eurasian Economic Review*, Springer)
+
+Submitted, as reported by the corresponding author. Manuscript number: not yet recorded.
+
+- Authors: Quang-Vinh Dang (corresponding), Thi-Hong-Hanh Nguyen.
+- Files prepared: `manuscript-source.zip`, `manuscript.pdf`, `title-page.pdf`,
+  `cover-letter.pdf`, `Online_Resource_1.zip`, built by `make_upload.sh`.
+- Do not submit this paper, or the `paper/jfra/` version, anywhere else until a decision.
+- On acceptance: add a public repository link; choose subscription publishing (no charge).

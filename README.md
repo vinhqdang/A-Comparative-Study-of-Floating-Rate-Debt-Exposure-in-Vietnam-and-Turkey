@@ -60,7 +60,7 @@ title page, cover letter, and an anonymous copy of the replication files.
 
 ## Submission status
 
-Being prepared for *Eurasian Economic Review* (Springer); not yet submitted.
+Submitted to *Eurasian Economic Review* (Springer) on 24 December 2026; awaiting a decision.
 `paper/jfra/` holds an unused package for another journal. The earlier version was
 rejected by *Empirical Economics* (EMEC-D-26-02164) with comments that proved
 correct, and the paper was rebuilt in December 2026 (see `SUBMISSION_LOG.md`).
