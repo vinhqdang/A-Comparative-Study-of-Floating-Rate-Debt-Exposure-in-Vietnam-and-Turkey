@@ -337,3 +337,6 @@ Before pressing submit
 1. Read the whole paper; the AI statement says the authors reviewed and edited it.
 2. Build with `AI_TOOL="name and version" sh paper/tex/make_upload.sh`.
 3. Stop if the system asks for a submission payment.
+
+Author contributions are entered in the submission form only; the journal asks that
+they appear in no uploaded file, so they were removed from the title page.
